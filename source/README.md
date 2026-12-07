@@ -32,18 +32,19 @@ For an existing data release, `exvius/build_release_data.py --add-client-assets 
 
 For a new release, upload the new data parts and APK as release assets, then update `data/latest.json` with their exact URLs, sizes, checksums and increasing version numbers. Keep the APK in `release/` as well for a direct repository download. The app only checks this static manifest; gameplay does not require a hosted game server.
 
-## Simplified Chinese Options preview
+## Simplified Chinese UI preview
 
-The preview builder takes the published `release/exvius-offline-v0.1.93.apk` and adds a Simplified Chinese choice to the game's language picker. With `--options-text`, the preview also loads Simplified Chinese captions and text in Options and the language dialogs. English and any keys without a translation use the original resources. This preview uses the same game data as the published build.
+The preview builder takes the published `release/exvius-offline-v0.1.93.apk` and adds a Simplified Chinese choice to the game's language picker. `--options-text` supplies the Options and language dialog translations. `--navigation-text` supplies the shared navigation, main menu, and first-level screen translations. English and any keys without a translation use the original resources. This preview uses the same game data as the published build.
 
 From the repository root in PowerShell, install the assembler with `python -m pip install keystone-engine==0.9.2`. Set `FFBE_PREVIEW_SIGNING_PASSWORD` to the password for a local test key. The example uses Android SDK Build-Tools 36.0.0 and Java on `PATH`.
 
 ```powershell
 python source/exvius/build_zh_cn_preview.py release/exvius-offline-v0.1.93.apk `
   --options-text ../FFBE_localization/locales/zh-CN/options.json `
-  --output D:/ffbe-local/exvius-zh-cn-options.apk `
+  --navigation-text ../FFBE_localization/locales/zh-CN/navigation.json `
+  --output D:/ffbe-local/exvius-zh-cn-navigation.apk `
   --build-tools "$env:ANDROID_HOME/build-tools/36.0.0" `
   --keystore D:/ffbe-local/test.jks --key-alias ffbe-test
 ```
 
-Omit `--options-text` to build the picker-only preview. Install the locally signed APK on a test emulator. Updates signed with the same local key can reuse the existing preview's downloaded data and language preference. Use **Options → Language Settings** to verify both choices and check the selected language after restarting the app.
+Omit both catalog flags to build the picker-only preview. Install the locally signed APK on a test emulator. Updates signed with the same local key can reuse the existing preview's downloaded data and language preference. Use **Options → Language Settings** to verify both choices. Open each footer destination to check its navigation and first-level labels.

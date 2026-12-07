@@ -1,4 +1,4 @@
-"""Build a locally signed v0.1.93 APK for testing Simplified Chinese Options."""
+"""Build a locally signed v0.1.93 APK for testing Simplified Chinese UI."""
 
 import argparse
 import hashlib
@@ -19,11 +19,13 @@ LIB_HASH = 'dc5ca54ba0fce486b52a2367aaf73a7d04ef6c69e269dcbc3b9baabc20f8d2aa'
 LIB_ENTRY = 'lib/arm64-v8a/libgame.so'
 ASSEMBLY = Path(__file__).with_name('zh_cn_preview_arm64.s')
 OPTIONS_ASSEMBLY = Path(__file__).with_name('zh_cn_options_arm64.s')
+NAVIGATION_ASSEMBLY = Path(__file__).with_name('zh_cn_navigation_arm64.s')
 PREVIEW_LABEL = '简体中文'.encode('utf-8') + b'\0'
 LANGUAGE_KEY_OFFSET = 0x03dbf7a9
 LANGUAGE_LIST_OFFSET = LANGUAGE_KEY_OFFSET + 0x50
 PROGRAM_HEADER = struct.Struct('<IIQQQQQQ')
 GAME_SCENE_GET_TEXT = 0x0132ec50
+TEXT_MANAGER_GET_TEXT = 0x0137ca80
 GAME_SPRITE_FROM_FRAME = 0x0130c340
 LAYOUT_SPRITE_FROM_FRAME = 0x0130c080
 LAYOUT_SPRITE_FROM_NAME = 0x01344130
@@ -35,6 +37,34 @@ OPTIONS_ENTRY_LABELS = (
     'options_get_text', 'options_language_notice', 'options_sprite',
     'options_batch_frame', 'options_batch_named', 'options_back_sprite', 'options_account_label',
 )
+NAVIGATION_ENTRY_LABELS = (
+    'navigation_text_manager', 'navigation_footer_sprite', 'navigation_home_carousel_frame',
+    'navigation_summon_tab_frame', 'navigation_archive_selected', 'navigation_archive_row',
+)
+NAVIGATION_CODE_RANGES = (
+    (0x01e63c48, 0x01e65694),  # Global shop layout.
+    (0x01e65694, 0x01e65794),  # Shop heading.
+    (0x01e6745c, 0x01e68a24),  # Alternate shop layout.
+    (0x020988b8, 0x0209a284),  # Shared upper status bar.
+    (0x020ed48c, 0x020eda48),  # Friends menu layout used by the offline wrapper.
+    (0x020edfc4, 0x020ee0c4),  # Friends heading.
+    (0x0211fa0c, 0x0211fb0c),  # Summon heading.
+    (0x02122ac0, 0x02122adc),  # Empty summons list message.
+    (0x021fa6e4, 0x021fb280),  # Items page and heading.
+    (0x022bdac8, 0x022bf74c),  # Main menu and heading.
+    (0x022c0620, 0x022c077c),  # Main menu button captions.
+    (0x026e7630, 0x026e77dc),  # Party heading.
+    (0x026e7ec0, 0x026e8844),  # Units menu layout.
+)
+FOOTER_SPRITE_SITES = (
+    0x020947f4, 0x02094820,  # Home, idle and pressed.
+    0x020948f0, 0x0209491c,  # Units.
+    0x020949ec, 0x02094a18,  # Items.
+    0x02094ae8, 0x02094b14,  # Shop.
+    0x02094be4, 0x02094c10,  # Summon.
+    0x02094ce0, 0x02094d10,  # Friends.
+)
+SUMMON_TAB_FRAME_SITES = (0x02123d20, 0x02123d58, 0x02123d78, 0x02123da8, 0x02123de4, 0x02123e04)
 
 
 def assemble(assembler, source, address):
@@ -51,17 +81,17 @@ def byte_directive(data):
                      for start in range(0, len(data), 24))
 
 
-def options_catalog(path):
+def read_catalog(path):
     if path is None:
         return {}
     text = json.loads(path.read_text(encoding='utf-8'))
     if not isinstance(text, dict) or not text:
-        raise ValueError('The Options catalog must be a nonempty JSON object')
+        raise ValueError(f'The UI catalog must be a nonempty JSON object: {path}')
     for key, value in text.items():
-        if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_.]{0,95}', key):
-            raise ValueError(f'Invalid Options text key: {key}')
+        if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_. -]{0,95}', key):
+            raise ValueError(f'Invalid UI text key: {key}')
         if not isinstance(value, str) or not value or '\0' in value or len(value.encode('utf-8')) > 1024:
-            raise ValueError(f'Invalid Options text value for {key}')
+            raise ValueError(f'Invalid UI text value for {key}')
     notice = text.get('LANGUAGE_NOTICE')
     if notice is not None and (notice.count('%s') != 1 or '%' in notice.replace('%s', '')
                                or len(notice.encode('utf-8')) > 256):
@@ -70,6 +100,7 @@ def options_catalog(path):
 
 
 def encode_catalog(text):
+    # Each row stores two lengths followed by the key and its NUL-terminated value.
     rows = bytearray()
     for key, value in sorted(text.items()):
         key_bytes = key.encode('ascii')
@@ -77,24 +108,33 @@ def encode_catalog(text):
         rows.extend(struct.pack('<HH', len(key_bytes), len(value_bytes)))
         rows.extend(key_bytes + value_bytes + b'\0')
     rows.extend(b'\0\0')
-    return byte_directive(rows)
+    return rows
 
 
-def options_call_sites(library, targets):
+def code_offset(segments, address, size):
+    for offset, base, length in segments:
+        if base <= address and address + size <= base + length:
+            return offset + address - base
+    raise ValueError(f'UI instruction range lies outside an executable segment: {address:#x}')
+
+
+def ui_call_sites(library, segments, ranges, targets):
     # Patch call sites within the settings screens because other screens use
     # many of the same text keys and sprite names.
-    for start, end in OPTIONS_CODE_RANGES:
-        for offset, (word,) in enumerate(struct.iter_unpack('<I', library[start:end])):
+    for start, end in ranges:
+        file_start = code_offset(segments, start, end - start)
+        region = library[file_start:file_start + end - start]
+        for offset, (word,) in enumerate(struct.iter_unpack('<I', region)):
             if word >> 26 != 0b100101:
                 continue
             address = start + offset * 4
             displacement = ((word & 0x03ffffff) ^ 0x02000000) - 0x02000000
             target = address + displacement * 4
             if target in targets:
-                yield address, targets[target]
+                yield address, file_start + offset * 4, targets[target]
 
 
-def patch_library(original, options_text=None):
+def patch_library(original, options_text=None, navigation_text=None):
     if hashlib.sha256(original).hexdigest() != LIB_HASH:
         raise ValueError('The native library differs from the supported v0.1.93 build')
 
@@ -102,6 +142,9 @@ def patch_library(original, options_text=None):
     phoff = struct.unpack_from('<Q', original, 0x20)[0]
     entsize, count = struct.unpack_from('<HH', original, 0x36)
     load_headers = [phoff + i * entsize for i in range(count)]
+    text_segments = [(file, virtual, size) for kind, flags, file, virtual, _, size, _, _ in
+                     (PROGRAM_HEADER.unpack_from(original, offset) for offset in load_headers)
+                     if kind == 1 and flags & 1]
     code_header = next(offset for offset in load_headers if PROGRAM_HEADER.unpack_from(original, offset)[:4] ==
                        (1, 5, 0x0399c000, 0x03f10000))
     _, _, file_start, virtual_start, _, file_size, mem_size, _ = PROGRAM_HEADER.unpack_from(original, code_header)
@@ -111,23 +154,42 @@ def patch_library(original, options_text=None):
     patch_virtual = virtual_start + file_size
     patched = bytearray(original)
     source = read_assembly(ASSEMBLY).replace('@SIMPLIFIED_LABEL@', byte_directive(PREVIEW_LABEL))
-    if options_text:
+    text = dict(options_text or {})
+    for key, value in (navigation_text or {}).items():
+        if key in text and text[key] != value:
+            raise ValueError(f'Conflicting UI translations for {key}')
+        text[key] = value
+
+    entry_labels = OPTIONS_ENTRY_LABELS + (NAVIGATION_ENTRY_LABELS if navigation_text else ())
+    if text:
         state_header = next(offset for offset in load_headers if PROGRAM_HEADER.unpack_from(original, offset)[:4] ==
                             (1, 6, 0x03de4000, 0x04710000))
-        _, _, _, state_start, _, _, state_size, _ = PROGRAM_HEADER.unpack_from(original, state_header)
-        state_address = (state_start + state_size + 7) & ~7
+        _, _, state_file, state_start, _, state_filesize, state_memsize, _ = PROGRAM_HEADER.unpack_from(original, state_header)
+        if state_file + state_filesize != len(original) or state_filesize > state_memsize:
+            raise ValueError('The UI catalog requires the verified final writable segment')
+        state_offset = (state_memsize + 7) & ~7
         # An initialization guard followed by one 24-byte libc++ string per key.
-        state_end = state_address + 8 + 24 * len(options_text)
-        struct.pack_into('<Q', patched, state_header + 40, state_end - state_start)
-        source = source.replace('@OPTIONS_ENTRIES@', '\n'.join(f'b {name}' for name in OPTIONS_ENTRY_LABELS))
+        catalog_offset = state_offset + 8 + 24 * len(text)
+        catalog = encode_catalog(text)
+        size = catalog_offset + len(catalog)
+        # Preserve the existing zero-filled memory and store the catalog outside the code padding.
+        patched.extend(bytes(catalog_offset - state_filesize))
+        patched.extend(catalog)
+        struct.pack_into('<QQ', patched, state_header + 32, size, size)
+        state_address = state_start + state_offset
+        catalog_address = state_start + catalog_offset
+        source = source.replace('@OPTIONS_ENTRIES@', '\n'.join(f'b {name}' for name in entry_labels))
         source = source.replace('@OPTIONS_INITIALIZE@', 'bl initialize_options_text')
         options_source = (read_assembly(OPTIONS_ASSEMBLY)
                           .replace('@OPTIONS_STATE_PAGE@', hex(state_address & ~0xfff))
-                          .replace('@OPTIONS_STATE_OFFSET@', hex(state_address & 0xfff)))
-        options_code, catalog_label, options_data = options_source.partition('\noptions_catalog:')
+                          .replace('@OPTIONS_STATE_OFFSET@', hex(state_address & 0xfff))
+                          .replace('@UI_CATALOG_PAGE@', hex(catalog_address & ~0xfff))
+                          .replace('@UI_CATALOG_OFFSET@', hex(catalog_address & 0xfff)))
+        options_code, data_label, options_data = options_source.partition('\noptions_caption_font:')
+        if navigation_text:
+            options_code += '\n' + read_assembly(NAVIGATION_ASSEMBLY)
         source = source.replace('@OPTIONS_CODE@', options_code)
-        options_data = options_data.replace('@OPTIONS_CATALOG@', encode_catalog(options_text))
-        source = source.replace('@OPTIONS_DATA@', catalog_label + options_data)
+        source = source.replace('@OPTIONS_DATA@', data_label + options_data)
     else:
         for placeholder in ('@OPTIONS_ENTRIES@', '@OPTIONS_INITIALIZE@', '@OPTIONS_CODE@', '@OPTIONS_DATA@'):
             source = source.replace(placeholder, '')
@@ -155,26 +217,44 @@ def patch_library(original, options_text=None):
         destination = patch_virtual + index * 4
         patched[address:address + 4] = assemble(assembler, f'{branch} #{destination:#x}', address)
 
-    if options_text:
-        options_entries = {name: patch_virtual + index * 4
-                           for index, name in enumerate(OPTIONS_ENTRY_LABELS, start=len(entries))}
+    if text:
+        ui_entries = {name: patch_virtual + index * 4 for index, name in enumerate(entry_labels, start=len(entries))}
         targets = {GAME_SCENE_GET_TEXT: 'options_get_text', GAME_SPRITE_FROM_FRAME: 'options_sprite',
                    LAYOUT_SPRITE_FROM_FRAME: 'options_batch_frame', LAYOUT_SPRITE_FROM_NAME: 'options_batch_named'}
-        for address, name in options_call_sites(original, targets):
-            patched[address:address + 4] = assemble(assembler, f'bl #{options_entries[name]:#x}', address)
+        ranges = OPTIONS_CODE_RANGES if options_text else ()
+        if navigation_text:
+            ranges += NAVIGATION_CODE_RANGES
+            targets[TEXT_MANAGER_GET_TEXT] = 'navigation_text_manager'
+        for address, offset, name in ui_call_sites(original, text_segments, ranges, targets):
+            patched[offset:offset + 4] = assemble(assembler, f'bl #{ui_entries[name]:#x}', address)
+        back_hook = 'options_batch_named' if navigation_text else 'options_back_sprite'
         specific_sites = [
-            (0x01e8064c, 'bl', LAYOUT_SPRITE_FROM_NAME, 'options_back_sprite'),
-            (0x01e80698, 'bl', LAYOUT_SPRITE_FROM_NAME, 'options_back_sprite'),
-            (0x0233e9c8, 'b', LAYOUT_SPRITE_FROM_NAME, 'options_batch_named'),
-            (0x0233e664, 'bl', GAME_SCENE_GET_TEXT, 'options_account_label'),
+            (0x01e8064c, 'bl', LAYOUT_SPRITE_FROM_NAME, back_hook),
+            (0x01e80698, 'bl', LAYOUT_SPRITE_FROM_NAME, back_hook),
         ]
-        if 'LANGUAGE_NOTICE' in options_text:
-            specific_sites.append((0x02322c0c, 'bl', 0x01375d10, 'options_language_notice'))
+        if options_text:
+            specific_sites.extend((
+                (0x0233e9c8, 'b', LAYOUT_SPRITE_FROM_NAME, 'options_batch_named'),
+                (0x0233e664, 'bl', GAME_SCENE_GET_TEXT, 'options_account_label'),
+            ))
+            if 'LANGUAGE_NOTICE' in options_text:
+                specific_sites.append((0x02322c0c, 'bl', 0x01375d10, 'options_language_notice'))
+        if navigation_text:
+            specific_sites.extend((address, 'bl', LAYOUT_SPRITE_FROM_NAME, 'navigation_footer_sprite')
+                                  for address in FOOTER_SPRITE_SITES)
+            specific_sites.extend((address, 'bl', 0x0137bc70, 'navigation_summon_tab_frame')
+                                  for address in SUMMON_TAB_FRAME_SITES)
+            specific_sites.extend((
+                (0x04012e0c, 'bl', 0x013768a0, 'navigation_home_carousel_frame'),
+                (0x041b008c, 'bl', 0x04190ae4, 'navigation_archive_selected'),
+                (0x041b4498, 'bl', 0x03fc35b4, 'navigation_archive_row'),
+            ))
         for address, branch, target, name in specific_sites:
+            offset = code_offset(text_segments, address, 4)
             old = assemble(assembler, f'{branch} #{target:#x}', address)
-            if original[address:address + 4] != old:
-                raise ValueError(f'Unexpected Options instruction at {address:#x} for {name}')
-            patched[address:address + 4] = assemble(assembler, f'{branch} #{options_entries[name]:#x}', address)
+            if original[offset:offset + 4] != old:
+                raise ValueError(f'Unexpected UI instruction at {address:#x} for {name}')
+            patched[offset:offset + 4] = assemble(assembler, f'{branch} #{ui_entries[name]:#x}', address)
 
     language_key = b'P_GS_ACTIVE_LANGUAGES\0'
     if original[LANGUAGE_KEY_OFFSET:LANGUAGE_KEY_OFFSET + len(language_key)] != language_key:
@@ -198,7 +278,8 @@ def build_apk(args):
     if args.apk.resolve() == args.output.resolve():
         raise ValueError('Choose a separate output path for the preview APK')
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    text = options_catalog(args.options_text)
+    options_text = read_catalog(args.options_text)
+    navigation_text = read_catalog(args.navigation_text)
     zipalign = args.build_tools / ('zipalign.exe' if os.name == 'nt' else 'zipalign')
     apksigner = args.build_tools / 'lib' / 'apksigner.jar'
     password = 'env:FFBE_PREVIEW_SIGNING_PASSWORD'
@@ -213,7 +294,7 @@ def build_apk(args):
                     continue
                 contents = source.read(member)
                 if member.filename == LIB_ENTRY:
-                    contents = patch_library(contents, text)
+                    contents = patch_library(contents, options_text, navigation_text)
                 output.writestr(member, contents)
         subprocess.run([zipalign, '-P', '16', '4', unaligned, aligned], check=True)
         sign = [args.java, '-jar', apksigner, 'sign', '--ks', args.keystore, '--ks-key-alias', args.key_alias,
@@ -233,6 +314,7 @@ def main():
     parser.add_argument('--keystore', type=Path, required=True)
     parser.add_argument('--key-alias', required=True)
     parser.add_argument('--options-text', type=Path, help='Simplified Chinese Options translation catalog')
+    parser.add_argument('--navigation-text', type=Path, help='Simplified Chinese navigation translation catalog')
     parser.add_argument('--java', default='java', help='Path to Java used by apksigner')
     args = parser.parse_args()
     if not os.environ.get('FFBE_PREVIEW_SIGNING_PASSWORD'):

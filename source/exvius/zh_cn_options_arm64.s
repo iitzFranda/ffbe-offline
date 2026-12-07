@@ -10,7 +10,8 @@ add x19, x19, #@OPTIONS_STATE_OFFSET@
 mov x0, x19
 bl #0x01329b00
 cbz w0, options_initialized
-adr x20, options_catalog
+adrp x20, #@UI_CATALOG_PAGE@
+add x20, x20, #@UI_CATALOG_OFFSET@
 add x21, x19, #8
 initialize_options_row:
 ldrh w8, [x20]
@@ -46,12 +47,14 @@ ret
 
 // x1 points to the lookup key. Leave it intact for the original call on a miss.
 find_options_text:
+cbz x1, no_options_text
 adrp x9, #0x03977000
 ldr x9, [x9, #0xb70]
 ldr w9, [x9, #0x160]
 cmp w9, #2
 b.ne no_options_text
-adr x12, options_catalog
+adrp x12, #@UI_CATALOG_PAGE@
+add x12, x12, #@UI_CATALOG_OFFSET@
 adrp x13, #@OPTIONS_STATE_PAGE@
 add x13, x13, #@OPTIONS_STATE_OFFSET@
 ldarb w9, [x13]
@@ -254,26 +257,48 @@ ret
 
 make_options_caption:
 cbz x0, return_missing_sprite
+stp x19, x20, [sp, #-48]!
+str d8, [sp, #16]
+stp x29, x30, [sp, #32]
+add x29, sp, #32
+mov x19, x0
+mov x20, x1
+bl #0x013391b0
+scvtf s8, w0
+mov x0, x19
+bl #0x01358900
+scvtf s1, w0
+fmov s0, s8
+mov x0, x20
+bl create_ui_caption
+cmp x0, #0
+csel x0, x0, x19, ne
+ldp x29, x30, [sp, #32]
+ldr d8, [sp, #16]
+ldp x19, x20, [sp], #48
+return_missing_sprite:
+ret
+
+// Build a centered caption with the requested width and height in points.
+// x0 points to the catalog string. A rendering failure returns null.
+create_ui_caption:
+fcmp s0, #0.0
+b.le missing_ui_caption
+fcmp s1, #0.0
+b.le missing_ui_caption
 sub sp, sp, #96
 stp x29, x30, [sp, #80]
 add x29, sp, #80
 stp x19, x20, [sp, #32]
 str x21, [sp, #48]
 stp d8, d9, [sp, #64]
-mov x19, x0
-ldrb w8, [x1]
-ldr x9, [x1, #16]
+mov x19, xzr
+fmov s8, s0
+fmov s9, s1
+ldrb w8, [x0]
+ldr x9, [x0, #16]
 tst w8, #1
-csinc x20, x9, x1, ne
-bl #0x013391b0
-scvtf s8, w0
-mov x0, x19
-bl #0x01358900
-scvtf s9, w0
-fcmp s8, #0.0
-b.le return_made_caption
-fcmp s9, #0.0
-b.le return_made_caption
+csinc x20, x9, x0, ne
 mov w0, #0xa0
 bl #0x013261d0
 mov x21, x0
@@ -324,25 +349,21 @@ mov x0, x21
 fmov s0, s8
 fmov s1, s9
 bl #0x01f208a8
-cmp x0, #0
-csel x19, x0, x19, ne
+mov x19, x0
 release_caption_texture:
 mov x0, x21
 bl #0x02ae03f4
-return_made_caption:
 mov x0, x19
 ldp x19, x20, [sp, #32]
 ldr x21, [sp, #48]
 ldp d8, d9, [sp, #64]
 ldp x29, x30, [sp, #80]
 add sp, sp, #96
-return_missing_sprite:
+ret
+missing_ui_caption:
+mov x0, xzr
 ret
 
-// Each row starts with the key and value lengths, then the key bytes and a
-// NUL-terminated UTF-8 value. A zero key length marks the end of the catalog.
-options_catalog:
-@OPTIONS_CATALOG@
 options_caption_font:
 .asciz "sans-serif"
 options_unbound_key:
