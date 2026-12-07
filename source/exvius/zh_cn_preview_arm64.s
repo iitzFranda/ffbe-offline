@@ -4,6 +4,7 @@ b select_resources
 b draw_language_button
 b confirmation_language_name
 b draw_current_language
+@OPTIONS_ENTRIES@
 
 // At the end of LocalizationEnum's constructor, reuse its temporary LangSchema.
 // Read the existing English enum value and copy its schema for the preview's fallback.
@@ -47,6 +48,7 @@ mov x1, x0
 mov x0, x20
 mov x2, x19
 bl #0x01a615d0
+@OPTIONS_INITIALIZE@
 finish_registration:
 mov x0, x19
 ldp x19, x20, [sp, #16]
@@ -167,6 +169,7 @@ ret
 native_caption_position:
 br x8
 
+@OPTIONS_CODE@
 preference_name:
 .asciz "LANGUAGE_SIMPLIFIED_CHINESE"
 language_code:
@@ -175,3 +178,4 @@ english_code:
 .asciz "en"
 simplified_label:
 @SIMPLIFIED_LABEL@
+@OPTIONS_DATA@
