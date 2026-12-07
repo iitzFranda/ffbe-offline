@@ -1,0 +1,177 @@
+// These entries are called from the v0.1.93 instructions checked by the builder.
+b register_simplified_chinese
+b select_resources
+b draw_language_button
+b confirmation_language_name
+b draw_current_language
+
+// At the end of LocalizationEnum's constructor, reuse its temporary LangSchema.
+// Read the existing English enum value and copy its schema for the preview's fallback.
+register_simplified_chinese:
+stp x29, x30, [sp, #-48]!
+mov x29, sp
+stp x19, x20, [sp, #16]
+mov x20, x19
+mov x19, x0
+ldr x8, [x20, #0x10]
+ldr w10, [x20, #0x24]
+find_english:
+cbz x8, finish_registration
+ldr w9, [x8, #0x20]
+cmp w9, w10
+b.eq copy_english
+b.gt look_left
+ldr x8, [x8, #8]
+b find_english
+look_left:
+ldr x8, [x8]
+b find_english
+copy_english:
+mov x0, x19
+add x1, x8, #0x28
+bl #0x013235a0
+add x0, x19, #8
+adr x1, preference_name
+mov x2, #27
+bl #0x01325f30
+add x0, x19, #0x20
+adr x1, language_code
+mov x2, #5
+bl #0x01325f30
+// LangSchema refers to its enum value by pointer. The singleton owns this value
+// for the process lifetime, just like its built-in language members.
+mov w0, #4
+bl #0x013261d0
+str x0, [x19]
+mov x1, x0
+mov x0, x20
+mov x2, x19
+bl #0x01a615d0
+finish_registration:
+mov x0, x19
+ldp x19, x20, [sp, #16]
+ldp x29, x30, [sp], #48
+b #0x01344ae0
+
+// Keep the saved name and enum distinct. Use English resource paths for v0.1.93's
+// preview so that both choices can run against the existing downloaded data.
+select_resources:
+cmp w20, #2
+b.ne native_schema_assignment
+stp x0, x30, [sp, #-16]!
+bl #0x013235a0
+ldr x0, [sp]
+add x0, x0, #0x20
+adr x1, english_code
+mov x2, #2
+bl #0x01325f30
+ldp x0, x30, [sp], #16
+ret
+native_schema_assignment:
+b #0x013235a0
+
+// Use the native button background and touch handler. Draw the new label in the
+// same scene layer because the stock sprite atlas has no Simplified Chinese tile.
+draw_language_button:
+cmp w2, #102
+b.ne native_language_button
+sub sp, sp, #80
+stp x29, x30, [sp, #64]
+add x29, sp, #64
+stp x19, x0, [sp, #40]
+str x4, [sp, #56]
+fcvtzs w9, s0
+fcvtzs w10, s1
+stp w9, w10, [sp, #24]
+str w1, [sp, #32]
+mov x4, xzr
+mov x6, xzr
+bl #0x0130af10
+mov x19, x0
+// The original caption was created before the button. Hide the unused sprite.
+ldr x0, [sp, #56]
+cbz x0, draw_simplified_label
+mov w1, wzr
+bl #0x0133bd50
+draw_simplified_label:
+mov x0, sp
+adr x1, simplified_label
+bl #0x01334aa0
+ldr x0, [sp, #48]
+ldr w1, [sp, #32]
+mov x2, sp
+ldp w3, w4, [sp, #24]
+mov w5, w20
+mov w6, w23
+bl #0x01377f10
+mov x0, x19
+ldr x19, [sp, #40]
+ldp x29, x30, [sp, #64]
+add sp, sp, #80
+ret
+native_language_button:
+b #0x0130af10
+
+confirmation_language_name:
+cmp w1, #2
+b.ne native_confirmation_name
+mov x0, x8
+adr x1, simplified_label
+b #0x01334aa0
+native_confirmation_name:
+sub sp, sp, #0x1b0
+b #0x023226a0
+
+// Options paints the currently selected language in a separate caption. For the
+// preview locale, use that caption's bounds and the Options content layer.
+draw_current_language:
+adrp x9, #0x03977000
+ldr x9, [x9, #0xb70]
+ldr w9, [x9, #0x160]
+cmp w9, #2
+b.ne native_caption_position
+ldr w10, [sp, #0x8c]
+sub sp, sp, #80
+stp x29, x30, [sp, #64]
+add x29, sp, #64
+stp x19, x20, [sp, #48]
+mov x19, x0
+fcvtzs w9, s0
+fcvtzs w11, s1
+stp w9, w11, [sp, #24]
+str w10, [sp, #32]
+blr x8
+mov x0, x19
+mov w1, wzr
+bl #0x0133bd50
+mov x0, x19
+bl #0x013391b0
+mov w20, w0
+mov x0, x19
+bl #0x01358900
+str w0, [sp, #36]
+mov x0, sp
+adr x1, simplified_label
+bl #0x01334aa0
+mov x0, xzr
+ldr w1, [sp, #32]
+mov x2, sp
+ldp w3, w4, [sp, #24]
+mov w5, w20
+ldr w6, [sp, #36]
+bl #0x01377f10
+ldp x19, x20, [sp, #48]
+ldp x29, x30, [sp, #64]
+add sp, sp, #80
+ret
+native_caption_position:
+br x8
+
+preference_name:
+.asciz "LANGUAGE_SIMPLIFIED_CHINESE"
+language_code:
+.asciz "zh-CN"
+english_code:
+.asciz "en"
+simplified_label:
+@SIMPLIFIED_LABEL@

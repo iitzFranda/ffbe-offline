@@ -31,3 +31,18 @@ Original APK artwork, fonts and startup resources are in the downloaded `game-as
 For an existing data release, `exvius/build_release_data.py --add-client-assets --tag v0.1.1 --revision 2` adds this resource pack while reusing the unchanged large data parts.
 
 For a new release, upload the new data parts and APK as release assets, then update `data/latest.json` with their exact URLs, sizes, checksums and increasing version numbers. Keep the APK in `release/` as well for a direct repository download. The app only checks this static manifest; gameplay does not require a hosted game server.
+
+## Simplified Chinese picker preview
+
+The preview builder takes the published `release/exvius-offline-v0.1.93.apk` and adds a Simplified Chinese choice to the game's language picker. The preview saves the selected language separately and loads the existing English resources for both choices. It uses the same game data as the published build.
+
+From the repository root in PowerShell, install the assembler with `python -m pip install keystone-engine==0.9.2`. Set `FFBE_PREVIEW_SIGNING_PASSWORD` to the password for a local test key. The example uses Android SDK Build-Tools 36.0.0 and Java on `PATH`.
+
+```powershell
+python source/exvius/build_zh_cn_preview.py release/exvius-offline-v0.1.93.apk `
+  --output D:/ffbe-local/exvius-zh-cn-preview.apk `
+  --build-tools "$env:ANDROID_HOME/build-tools/36.0.0" `
+  --keystore D:/ffbe-local/test.jks --key-alias ffbe-test
+```
+
+Install the locally signed APK on a test emulator. For an emulator with downloaded game data, copy the installed data into the test app before launch. Use **Options → Language Settings** to verify both choices and check the selected language after restarting the app.
