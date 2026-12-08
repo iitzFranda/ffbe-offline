@@ -48,3 +48,5 @@ python source/exvius/build_zh_cn_preview.py release/exvius-offline-v0.1.93.apk `
 ```
 
 Omit both catalog flags to build the picker-only preview. Install the locally signed APK on a test emulator. Updates signed with the same local key can reuse the existing preview's downloaded data and language preference. Use **Options → Language Settings** to verify both choices. Open each footer destination to check its navigation and first-level labels.
+
+Add `--story-column 8` to make Simplified Chinese map/event scripts read the tenth `^` field (the appended CN translation). The same build also enables an English fallback when that field is absent and keeps character teller names on the English column. Story CPKs are prepared by `FFBE_localization/scripts/patch_story_zh_cn.py` and copied into the test install with `source/exvius/deploy_zh_cn_story.py`; both scripts leave the original CN APK, patched CPKs and saves outside Git.

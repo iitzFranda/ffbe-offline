@@ -134,7 +134,7 @@ def ui_call_sites(library, segments, ranges, targets):
                 yield address, file_start + offset * 4, targets[target]
 
 
-def patch_library(original, options_text=None, navigation_text=None):
+def patch_library(original, options_text=None, navigation_text=None, story_column=None):
     if hashlib.sha256(original).hexdigest() != LIB_HASH:
         raise ValueError('The native library differs from the supported v0.1.93 build')
 
@@ -154,6 +154,14 @@ def patch_library(original, options_text=None, navigation_text=None):
     patch_virtual = virtual_start + file_size
     patched = bytearray(original)
     source = read_assembly(ASSEMBLY).replace('@SIMPLIFIED_LABEL@', byte_directive(PREVIEW_LABEL))
+    story_code = ''
+    if story_column is not None:
+        if not 0 <= story_column < 16:
+            raise ValueError('The story text column must be between 0 and 15')
+        story_code = (f'ldr x9, [sp]\n'
+                      f'mov w10, #{story_column}\n'
+                      f'str w10, [x9, #0xe8]')
+    source = source.replace('@STORY_COLUMN@', story_code)
     text = dict(options_text or {})
     for key, value in (navigation_text or {}).items():
         if key in text and text[key] != value:
@@ -209,13 +217,16 @@ def patch_library(original, options_text=None, navigation_text=None):
         (0x02323eec, 'bl #0x0130af10', 'bl', 'draw the preview button'),
         (0x0232269c, 'sub sp, sp, #0x1b0', 'b', 'label the confirmation dialog'),
         (0x023260f0, 'blr x8', 'bl', 'label the current language in Options'),
+        (0x01a34f9c, 'cbz x9, #0x1a34e94', 'bl', 'fall back to English for untranslated story text'),
+        (0x01a35298, 'and w1, w22, #1', 'mov w1, #0', 'use the English teller-name column'),
     ]
     for index, (address, instruction, branch, purpose) in enumerate(entries):
         old = assemble(assembler, instruction, address)
         if original[address:address + 4] != old:
             raise ValueError(f'Unexpected instruction for {purpose} at {address:#x}')
         destination = patch_virtual + index * 4
-        patched[address:address + 4] = assemble(assembler, f'{branch} #{destination:#x}', address)
+        code = f'{branch} #{destination:#x}' if branch in ('bl', 'b') else branch
+        patched[address:address + 4] = assemble(assembler, code, address)
 
     if text:
         ui_entries = {name: patch_virtual + index * 4 for index, name in enumerate(entry_labels, start=len(entries))}
@@ -294,7 +305,7 @@ def build_apk(args):
                     continue
                 contents = source.read(member)
                 if member.filename == LIB_ENTRY:
-                    contents = patch_library(contents, options_text, navigation_text)
+                    contents = patch_library(contents, options_text, navigation_text, args.story_column)
                 output.writestr(member, contents)
         subprocess.run([zipalign, '-P', '16', '4', unaligned, aligned], check=True)
         sign = [args.java, '-jar', apksigner, 'sign', '--ks', args.keystore, '--ks-key-alias', args.key_alias,
@@ -315,6 +326,8 @@ def main():
     parser.add_argument('--key-alias', required=True)
     parser.add_argument('--options-text', type=Path, help='Simplified Chinese Options translation catalog')
     parser.add_argument('--navigation-text', type=Path, help='Simplified Chinese navigation translation catalog')
+    parser.add_argument('--story-column', type=int,
+                        help='Zero-based text column (after the row ID) for map/event story text')
     parser.add_argument('--java', default='java', help='Path to Java used by apksigner')
     args = parser.parse_args()
     if not os.environ.get('FFBE_PREVIEW_SIGNING_PASSWORD'):

@@ -4,6 +4,8 @@ b select_resources
 b draw_language_button
 b confirmation_language_name
 b draw_current_language
+b story_text_fallback
+b teller_name_column_patch
 @OPTIONS_ENTRIES@
 
 // At the end of LocalizationEnum's constructor, reuse its temporary LangSchema.
@@ -57,6 +59,8 @@ b #0x01344ae0
 
 // Keep the saved name and enum distinct. Use English resource paths for v0.1.93's
 // preview so that both choices can run against the existing downloaded data.
+// When a story column is requested, point this language's map/event text at the
+// appended column while leaving the UI resource suffix on English.
 select_resources:
 cmp w20, #2
 b.ne native_schema_assignment
@@ -67,10 +71,32 @@ add x0, x0, #0x20
 adr x1, english_code
 mov x2, #2
 bl #0x01325f30
+@STORY_COLUMN@
 ldp x0, x30, [sp], #16
 ret
 native_schema_assignment:
 b #0x013235a0
+
+// The parser has already extracted the row ID, English text and selected text.
+// If the selected story column is missing (an unpatched pack), reuse the English
+// text so the scene falls back to the source language instead of showing the key.
+story_text_fallback:
+cbnz x9, story_text_fallback_done
+ldrb w8, [sp, #0x38]
+ldp x10, x9, [sp, #0x40]
+tst w8, #1
+lsr x11, x8, #1
+add x1, sp, #0x39
+csel x1, x9, x1, ne
+csel x2, x11, x10, eq
+add x0, sp, #0x20
+bl #0x01325f30
+story_text_fallback_done:
+b #0x01a34fa0
+
+// Unused landing slot for the direct teller-name instruction patch.
+teller_name_column_patch:
+b #0x01a3529c
 
 // Use the native button background and touch handler. Draw the new label in the
 // same scene layer because the stock sprite atlas has no Simplified Chinese tile.
