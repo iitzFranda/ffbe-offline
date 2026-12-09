@@ -6,6 +6,7 @@ b confirmation_language_name
 b draw_current_language
 b story_text_fallback
 b teller_name_column_patch
+@BATTLE_ENTRY@
 @OPTIONS_ENTRIES@
 
 // At the end of LocalizationEnum's constructor, reuse its temporary LangSchema.
@@ -196,6 +197,7 @@ native_caption_position:
 br x8
 
 @OPTIONS_CODE@
+@BATTLE_CODE@
 preference_name:
 .asciz "LANGUAGE_SIMPLIFIED_CHINESE"
 language_code:

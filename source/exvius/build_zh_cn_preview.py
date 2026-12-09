@@ -18,6 +18,7 @@ from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 
 APK_HASH = 'e839a805b8736d8a529ac3d0c3d7ddf535b23aa2ead5a9639d1461b30862602e'
 BOOTSTRAP_DEX = 'classes8.dex'
+BATTLE_TABLE = 'native/localized_texts/en/Ver127_dhR7sSxt.dat'
 ANDROID_SOURCE = Path(__file__).resolve().parents[1] / 'memorial/android/src/main/java'
 STORY_PACK_PATH = re.compile(r'common_lang/sd/(?:event|map)/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_]+\.cpk')
 LIB_HASH = 'dc5ca54ba0fce486b52a2367aaf73a7d04ef6c69e269dcbc3b9baabc20f8d2aa'
@@ -139,7 +140,7 @@ def ui_call_sites(library, segments, ranges, targets):
                 yield address, file_start + offset * 4, targets[target]
 
 
-def patch_library(original, options_text=None, navigation_text=None, story_column=None):
+def patch_library(original, options_text=None, navigation_text=None, story_column=None, battle_dialogue=False):
     if hashlib.sha256(original).hexdigest() != LIB_HASH:
         raise ValueError('The native library differs from the supported v0.1.93 build')
 
@@ -167,6 +168,9 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                       f'mov w10, #{story_column}\n'
                       f'str w10, [x9, #0xe8]')
     source = source.replace('@STORY_COLUMN@', story_code)
+    source = source.replace('@BATTLE_ENTRY@', 'b select_battle_dialogue' if battle_dialogue else '')
+    battle_code = read_assembly(ASSEMBLY.with_name('zh_cn_battle_arm64.s')) if battle_dialogue else ''
+    source = source.replace('@BATTLE_CODE@', battle_code)
     text = dict(options_text or {})
     for key, value in (navigation_text or {}).items():
         if key in text and text[key] != value:
@@ -225,6 +229,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         (0x01a34f9c, 'cbz x9, #0x1a34e94', 'bl', 'fall back to English for untranslated story text'),
         (0x01a35298, 'and w1, w22, #1', 'mov w1, #0', 'use the English teller-name column'),
     ]
+    if battle_dialogue:
+        entries.append((0x01cde784, 'mov x0, x20', 'b', 'select the battle dialogue language'))
     for index, (address, instruction, branch, purpose) in enumerate(entries):
         old = assemble(assembler, instruction, address)
         if original[address:address + 4] != old:
@@ -288,7 +294,7 @@ def apk_signing_entry(name):
     return directory == 'META-INF' and (filename == 'MANIFEST.MF' or filename.endswith(('.SF', '.RSA', '.DSA', '.EC')))
 
 
-def pack_story_data(patch_tar, staging):
+def pack_story_data(patch_tar, staging, battle_patch=None):
     archive = staging / 'story-preview.zip'
     unpacked_size = 0
     names = set()
@@ -302,6 +308,9 @@ def pack_story_data(patch_tar, staging):
             unpacked_size += member.size
             with source.extractfile(member) as contents, output.open(f'native/{member.name}', 'w') as entry:
                 shutil.copyfileobj(contents, entry)
+        if battle_patch:
+            unpacked_size += battle_patch.stat().st_size
+            output.write(battle_patch, BATTLE_TABLE)
     if not names:
         raise ValueError('The story patch archive contains no CPK files')
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
@@ -360,7 +369,7 @@ def build_apk(args):
         aligned = staging / 'aligned.apk'
         signed = staging / 'signed.apk'
         if args.story_patch:
-            story_archive, story_metadata = pack_story_data(args.story_patch, staging)
+            story_archive, story_metadata = pack_story_data(args.story_patch, staging, args.battle_patch)
             bootstrap_dex = rebuild_bootstrap_dex(args, staging)
         with zipfile.ZipFile(args.apk) as source, zipfile.ZipFile(unaligned, 'w') as output:
             for member in source.infolist():
@@ -368,7 +377,8 @@ def build_apk(args):
                     continue
                 contents = source.read(member)
                 if member.filename == LIB_ENTRY:
-                    contents = patch_library(contents, options_text, navigation_text, args.story_column)
+                    contents = patch_library(contents, options_text, navigation_text, args.story_column,
+                                             battle_dialogue=args.battle_patch is not None)
                 elif args.story_patch and member.filename == BOOTSTRAP_DEX:
                     contents = bootstrap_dex
                 output.writestr(member, contents)
@@ -397,6 +407,7 @@ def main():
     parser.add_argument('--story-column', type=int,
                         help='Zero-based text column (after the row ID) for map/event story text')
     parser.add_argument('--story-patch', type=Path, help='Local TAR containing patched r39 story CPKs')
+    parser.add_argument('--battle-patch', type=Path, help='Local bilingual r39 battle dialogue DAT')
     parser.add_argument('--android-jar', type=Path, help='Android SDK platform android.jar for a bundled story build')
     parser.add_argument('--apktool', type=Path, help='apktool 3.0.3 JAR for a bundled story build')
     parser.add_argument('--javac', default='javac', help='Path to the Java compiler for a bundled story build')
@@ -406,6 +417,8 @@ def main():
         parser.error('Set FFBE_PREVIEW_SIGNING_PASSWORD to the password for the local test key')
     if args.story_patch and (args.story_column != 8 or not args.android_jar or not args.apktool):
         parser.error('--story-patch requires --story-column 8, --android-jar and --apktool')
+    if args.battle_patch and not args.story_patch:
+        parser.error('--battle-patch requires --story-patch')
     build_apk(args)
 
 
