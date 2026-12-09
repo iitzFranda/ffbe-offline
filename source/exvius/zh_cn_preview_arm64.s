@@ -14,6 +14,7 @@ b teller_name_column_patch
 @VORTEX_TITLE_ENTRY@
 @SUMMON_BUTTON_ENTRY@
 @SUMMON_FREE_PRICE_ENTRY@
+@SUMMON_FREE_POSSESSION_ENTRY@
 @OPTIONS_ENTRIES@
 
 // At the end of LocalizationEnum's constructor, reuse its temporary LangSchema.

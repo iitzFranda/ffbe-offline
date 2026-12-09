@@ -374,20 +374,41 @@ b read_ui_tile_catalog
 // GachaDetailMst::getUseCostValue returns 1 for absent cost entries.
 // Skip the detail-screen price when the free step-up button already labels it.
 skip_free_summon_price:
-ldrb w8, [sp, #0x50]
-cmp w8, #32 // 16-byte libc++ short string
-b.ne compare_summon_price
-adr x8, free_summon_button_base
-ldp x8, x9, [x8]
-ldur x10, [sp, #0x51]
-ldur x11, [sp, #0x59]
-cmp x8, x10
-ccmp x9, x11, #0, eq
+add x8, sp, #0x50
+bl compare_free_summon_button
 b.ne compare_summon_price
 b #0x0214439c // Continue with the panel and button setup.
 compare_summon_price:
 cmp w23, #1
 b #0x02144298
+
+// No cost item is attached to a free step. Bypass the possession label and
+// use zero row height. The normal cleanup and remaining-limit layout follow.
+skip_free_summon_possession:
+cbz x0, check_free_summon_possession
+b #0x021350c0
+check_free_summon_possession:
+ldr x8, [x19, #0x640]
+add x8, x8, #0xa8
+bl compare_free_summon_button
+b.ne show_summon_possession
+fmov s8, wzr
+b #0x02133a10
+show_summon_possession:
+b #0x021337f4
+
+compare_free_summon_button:
+ldrb w9, [x8]
+cmp w9, #32 // 16-byte libc++ short string
+b.ne free_summon_compare_done
+ldur x10, [x8, #1]
+ldur x11, [x8, #9]
+adr x8, free_summon_button_base
+ldp x8, x9, [x8]
+cmp x8, x10
+ccmp x9, x11, #0, eq
+free_summon_compare_done:
+ret
 
 .p2align 3
 free_summon_button_base:
