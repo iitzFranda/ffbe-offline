@@ -77,6 +77,10 @@ movz w11, #0x6172 // "raid"
 movk w11, #0x6469, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6167 // "gach"
+movk w11, #0x6863, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x6f74 // "town"
 movk w11, #0x6e77, lsl #16
 cmp w12, w11
