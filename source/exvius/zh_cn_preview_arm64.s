@@ -7,6 +7,7 @@ b draw_current_language
 b story_text_fallback
 b teller_name_column_patch
 @BATTLE_ENTRY@
+@NPC_NAME_ENTRY@
 @OPTIONS_ENTRIES@
 
 // At the end of LocalizationEnum's constructor, reuse its temporary LangSchema.
@@ -95,9 +96,29 @@ bl #0x01325f30
 story_text_fallback_done:
 b #0x01a34fa0
 
-// Unused landing slot for the direct teller-name instruction patch.
+// The teller loader uses the story column. Older packs can omit the appended field.
 teller_name_column_patch:
-b #0x01a3529c
+cbz w1, parse_teller_name
+sub sp, sp, #0x20
+stp x0, x2, [sp]
+stp x3, x30, [sp, #0x10]
+bl #0x01a36cd0
+ldr x3, [sp, #0x10]
+ldrb w8, [x3]
+ldr x9, [x3, #8]
+lsr x10, x8, #1
+tst w8, #1
+csel x8, x10, x9, eq
+ldr x30, [sp, #0x18]
+cbnz x8, teller_name_parsed
+ldp x0, x2, [sp]
+mov w1, wzr
+add sp, sp, #0x20
+parse_teller_name:
+b #0x01a36cd0
+teller_name_parsed:
+add sp, sp, #0x20
+ret
 
 // Use the native button background and touch handler. Draw the new label in the
 // same scene layer because the stock sprite atlas has no Simplified Chinese tile.

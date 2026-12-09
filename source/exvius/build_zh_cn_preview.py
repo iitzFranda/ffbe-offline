@@ -140,7 +140,8 @@ def ui_call_sites(library, segments, ranges, targets):
                 yield address, file_start + offset * 4, targets[target]
 
 
-def patch_library(original, options_text=None, navigation_text=None, story_column=None, battle_dialogue=False):
+def patch_library(original, options_text=None, navigation_text=None, story_column=None, battle_dialogue=False,
+                  npc_names=None):
     if hashlib.sha256(original).hexdigest() != LIB_HASH:
         raise ValueError('The native library differs from the supported v0.1.93 build')
 
@@ -171,8 +172,9 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     source = source.replace('@BATTLE_ENTRY@', 'b select_battle_dialogue' if battle_dialogue else '')
     battle_code = read_assembly(ASSEMBLY.with_name('zh_cn_battle_arm64.s')) if battle_dialogue else ''
     source = source.replace('@BATTLE_CODE@', battle_code)
+    source = source.replace('@NPC_NAME_ENTRY@', 'b npc_name_lookup' if npc_names else '')
     text = dict(options_text or {})
-    for key, value in (navigation_text or {}).items():
+    for key, value in [*(navigation_text or {}).items(), *(npc_names or {}).items()]:
         if key in text and text[key] != value:
             raise ValueError(f'Conflicting UI translations for {key}')
         text[key] = value
@@ -227,10 +229,14 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         (0x0232269c, 'sub sp, sp, #0x1b0', 'b', 'label the confirmation dialog'),
         (0x023260f0, 'blr x8', 'bl', 'label the current language in Options'),
         (0x01a34f9c, 'cbz x9, #0x1a34e94', 'bl', 'fall back to English for untranslated story text'),
-        (0x01a35298, 'and w1, w22, #1', 'mov w1, #0', 'use the English teller-name column'),
+        ((0x01a35364, 'bl #0x01a36cd0', 'bl', 'select localized teller names with English fallback')
+         if story_column is not None else
+         (0x01a35298, 'and w1, w22, #1', 'mov w1, #0', 'use the English teller-name column')),
     ]
     if battle_dialogue:
         entries.append((0x01cde784, 'mov x0, x20', 'b', 'select the battle dialogue language'))
+    if npc_names:
+        entries.append((0x01d02d60, 'bl #0x01326670', 'bl', 'select localized dialogue NPC names'))
     for index, (address, instruction, branch, purpose) in enumerate(entries):
         old = assemble(assembler, instruction, address)
         if original[address:address + 4] != old:
@@ -360,6 +366,9 @@ def build_apk(args):
     args.output.parent.mkdir(parents=True, exist_ok=True)
     options_text = read_catalog(args.options_text)
     navigation_text = read_catalog(args.navigation_text)
+    npc_names = read_catalog(args.npc_names)
+    if any(not re.fullmatch(r'MST_NPC_NAME_[0-9]+', name) for name in npc_names):
+        raise ValueError('The dialogue NPC catalogue can only contain NPC name keys')
     zipalign = args.build_tools / ('zipalign.exe' if os.name == 'nt' else 'zipalign')
     apksigner = args.build_tools / 'lib' / 'apksigner.jar'
     password = 'env:FFBE_PREVIEW_SIGNING_PASSWORD'
@@ -378,7 +387,7 @@ def build_apk(args):
                 contents = source.read(member)
                 if member.filename == LIB_ENTRY:
                     contents = patch_library(contents, options_text, navigation_text, args.story_column,
-                                             battle_dialogue=args.battle_patch is not None)
+                                             battle_dialogue=args.battle_patch is not None, npc_names=npc_names)
                 elif args.story_patch and member.filename == BOOTSTRAP_DEX:
                     contents = bootstrap_dex
                 output.writestr(member, contents)
@@ -408,6 +417,7 @@ def main():
                         help='Zero-based text column (after the row ID) for map/event story text')
     parser.add_argument('--story-patch', type=Path, help='Local TAR containing patched r39 story CPKs')
     parser.add_argument('--battle-patch', type=Path, help='Local bilingual r39 battle dialogue DAT')
+    parser.add_argument('--npc-names', type=Path, help='Local Simplified Chinese dialogue NPC catalogue')
     parser.add_argument('--android-jar', type=Path, help='Android SDK platform android.jar for a bundled story build')
     parser.add_argument('--apktool', type=Path, help='apktool 3.0.3 JAR for a bundled story build')
     parser.add_argument('--javac', default='javac', help='Path to the Java compiler for a bundled story build')

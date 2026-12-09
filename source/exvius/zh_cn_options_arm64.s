@@ -45,6 +45,13 @@ ldr x30, [sp, #8]
 add sp, sp, #16
 ret
 
+npc_name_lookup:
+stp x0, x30, [sp, #-16]!
+bl find_options_text
+cbnz x0, return_options_text
+ldp x0, x30, [sp], #16
+b #0x01326670
+
 // x1 points to the lookup key. Leave it intact for the original call on a miss.
 find_options_text:
 cbz x1, no_options_text
