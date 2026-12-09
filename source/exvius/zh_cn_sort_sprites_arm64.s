@@ -81,6 +81,14 @@ movz w11, #0x6968 // "hint"
 movk w11, #0x746e, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6874 // "then"
+movk w11, #0x6e65, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6163 // "camp"
+movk w11, #0x706d, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 cmp x9, #8
 b.lo stock_sort_frame
 movz w11, #0x7571 // "ques"
@@ -134,6 +142,10 @@ cmp w12, w11
 b.eq search_ui_frames
 movz w11, #0x5f74 // "t_wa"
 movk w11, #0x6177, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x5f74 // "t_ra"
+movk w11, #0x6172, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
 movz w11, #0x5f74 // "t_st"

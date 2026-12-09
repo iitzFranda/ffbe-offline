@@ -419,3 +419,18 @@ b.eq stock_text_name_format
 b #0x0136aa70
 stock_text_name_format:
 b #0x0134b270
+
+// The Chinese badge leaves its number slot between two groups of lettering.
+navigation_rank_bonus_number:
+adrp x9, #0x03977000
+ldr x9, [x9, #0xb70]
+ldr w9, [x9, #0x160]
+cmp w9, #2
+b.ne stock_rank_bonus_number
+mov w9, #0x42780000 // 62 atlas units left of the English number.
+fmov s5, w9
+fsub s0, s0, s5
+fmov s5, #0.625
+fmul s4, s4, s5
+stock_rank_bonus_number:
+b #0x01347230

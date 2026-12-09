@@ -48,6 +48,7 @@ NAVIGATION_ENTRY_LABELS = (
     'navigation_footer_sprite', 'navigation_home_carousel_frame',
     'navigation_summon_tab_frame', 'navigation_archive_selected', 'navigation_archive_row',
     'navigation_town_confirm', 'navigation_recipe_scene', 'navigation_recipe_text',
+    'navigation_rank_bonus_number',
 )
 NAVIGATION_CODE_RANGES = (
     (0x019f0edc, 0x019f1368),  # Shared Quest Report button and progress count.
@@ -293,7 +294,8 @@ def pack_sort_sprites(path):
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
                                 r'|achievedetail|rewards|set|medals|complete|current)'
-                                r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?)'
+                                r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?|rankbonus)'
+                                r'|thenumberof_(?:area|stage)|campaign_(?:rank|stamina)'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
@@ -506,6 +508,11 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                     (0x019ee474, 'bl', 0x0134b270, 'navigation_recipe_text'),
                     (0x020b90e8, 'bl', 0x0136aa70, 'navigation_recipe_scene'),
                 ))
+            if b'quest_rankbonus.png\0' in sort_sprites:
+                specific_sites.extend(
+                    (address, 'bl', 0x01347230, 'navigation_rank_bonus_number')
+                    for address in (0x021a5d58, 0x02267690, 0x025a5698)
+                )
         for address, branch, target, name in specific_sites:
             offset = code_offset(text_segments, address, 4)
             old = assemble(assembler, f'{branch} #{target:#x}', address)
