@@ -77,6 +77,11 @@ UNIT_UI_CODE_RANGES = (
     (0x0220e0f8, 0x0220e564),  # Inventory list titles and sort heading.
     (0x0220eadc, 0x0220efb8),  # Inventory sell and sort/filter buttons.
     (0x02210ba0, 0x02211830),  # Item slot frame and caption.
+    (0x02221ec8, 0x02222410),  # Equipment filter bottom buttons.
+    (0x0222a630, 0x0222a8d4),  # Item filter bottom buttons.
+    (0x0222b52c, 0x0222ba74),  # Ability filter bottom buttons.
+    (0x0222f3d0, 0x0222f674),  # Material filter bottom buttons.
+    (0x0253a1a0, 0x0253a3c0),  # Shared filter confirmation.
     (0x025c2e54, 0x025c4e5c),  # Shared unit header.
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
     (0x025f323c, 0x025fa9c0),  # Detailed unit statistics.
@@ -160,8 +165,42 @@ def ui_call_sites(library, segments, ranges, targets):
                 yield address, file_start + offset * 4, targets[target]
 
 
+def pack_sort_sprites(path):
+    if path is None:
+        return b''
+    # Pixel rectangle, atlas size, payload offsets, then last uploaded GPU texture and locale.
+    record = struct.Struct('<4f2H5IQ')
+    with zipfile.ZipFile(path) as bundle:
+        frames = json.loads(bundle.read('frames.json'))
+        if not isinstance(frames, dict) or not 1 <= len(frames) <= 128:
+            raise ValueError('Expected between 1 and 128 sorter frames')
+        table = bytearray(struct.pack('<II', len(frames), 0))
+        payload_base = len(table) + len(frames) * record.size
+        pixels = bytearray()
+        for name, frame in sorted(frames.items()):
+            if not re.fullmatch(r'sort_[a-z0-9_]+\.png', name):
+                raise ValueError(f'Unsupported sorter frame: {name}')
+            left, top, width, height = frame['rect']
+            atlas_width, atlas_height = frame['atlas']
+            if not (0 < width <= 512 and 0 < height <= 512 and 0 <= left and 0 <= top
+                    and left + width <= atlas_width <= 4096 and top + height <= atlas_height <= 4096):
+                raise ValueError(f'Invalid pixel rectangle for {name}')
+            name_offset = payload_base + len(pixels)
+            pixels.extend(name.encode('ascii') + b'\0')
+            english_offset = payload_base + len(pixels)
+            for locale in ('en', 'cn'):
+                member = f'{locale}/{name}.rgba'
+                if bundle.getinfo(member).file_size != width * height * 4:
+                    raise ValueError(f'Invalid RGBA tile size: {member}')
+                pixels.extend(bundle.read(member))
+            table.extend(record.pack(left, top, width, height, atlas_width, atlas_height,
+                                     name_offset, english_offset, english_offset + width * height * 4,
+                                     0, 0, 0))
+    return table + pixels
+
+
 def patch_library(original, options_text=None, navigation_text=None, story_column=None, battle_dialogue=False,
-                  npc_names=None, mst_text=None, unit_ui=None):
+                  npc_names=None, mst_text=None, unit_ui=None, sort_sprites=b''):
     if hashlib.sha256(original).hexdigest() != LIB_HASH:
         raise ValueError('The native library differs from the supported v0.1.93 build')
 
@@ -195,6 +234,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     source = source.replace('@NPC_NAME_ENTRY@', 'b npc_name_lookup' if npc_names else '')
     source = source.replace('@MST_TEXT_ENTRY@', 'b mst_text_lookup' if mst_text else '')
     source = source.replace('@UNIT_UI_ENTRY@', 'b options_batch_named' if unit_ui else '')
+    source = source.replace('@SORT_SPRITE_ENTRY@', 'b localize_sort_frame' if sort_sprites else '')
     text = dict(options_text or {})
     for key, value in [*(navigation_text or {}).items(), *(npc_names or {}).items(), *(mst_text or {}).items(),
                        *(unit_ui or {}).items()]:
@@ -205,7 +245,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     entry_labels = OPTIONS_ENTRY_LABELS + (NAVIGATION_ENTRY_LABELS if navigation_text else ())
     if unit_ui:
         entry_labels += ('unit_layout_caption', 'inventory_refresh_caption')
-    if text:
+    if text or sort_sprites:
         state_header = next(offset for offset in load_headers if PROGRAM_HEADER.unpack_from(original, offset)[:4] ==
                             (1, 6, 0x03de4000, 0x04710000))
         _, _, state_file, state_start, _, state_filesize, state_memsize, _ = PROGRAM_HEADER.unpack_from(original, state_header)
@@ -216,15 +256,27 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         index_offset = state_offset + 8 + 24 * len(text)
         index, catalog = encode_catalog(text)
         catalog_offset = index_offset + len(index)
-        size = catalog_offset + len(catalog)
+        sort_offset = catalog_offset + len(catalog)
+        if sort_sprites:
+            sort_offset = (sort_offset + 7) & ~7
+        size = sort_offset + len(sort_sprites)
         # Preserve the existing zero-filled memory and store the catalog outside the code padding.
         patched.extend(bytes(index_offset - state_filesize))
         patched.extend(index)
         patched.extend(catalog)
+        patched.extend(bytes(sort_offset - catalog_offset - len(catalog)))
+        patched.extend(sort_sprites)
         struct.pack_into('<QQ', patched, state_header + 32, size, size)
         state_address = state_start + state_offset
         catalog_address = state_start + catalog_offset
         index_address = state_start + index_offset
+        sort_code = ''
+        if sort_sprites:
+            sort_address = state_start + sort_offset
+            sort_code = (read_assembly(ASSEMBLY.with_name('zh_cn_sort_sprites_arm64.s'))
+                         .replace('@SORT_SPRITE_PAGE@', hex(sort_address & ~0xfff))
+                         .replace('@SORT_SPRITE_OFFSET@', hex(sort_address & 0xfff)))
+        source = source.replace('@SORT_SPRITE_CODE@', sort_code)
         source = source.replace('@OPTIONS_ENTRIES@', '\n'.join(f'b {name}' for name in entry_labels))
         source = source.replace('@OPTIONS_INITIALIZE@', 'bl initialize_options_text')
         options_source = (read_assembly(OPTIONS_ASSEMBLY)
@@ -240,7 +292,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         source = source.replace('@OPTIONS_CODE@', options_code)
         source = source.replace('@OPTIONS_DATA@', data_label + options_data)
     else:
-        for placeholder in ('@OPTIONS_ENTRIES@', '@OPTIONS_INITIALIZE@', '@OPTIONS_CODE@', '@OPTIONS_DATA@'):
+        for placeholder in ('@OPTIONS_ENTRIES@', '@OPTIONS_INITIALIZE@', '@OPTIONS_CODE@', '@OPTIONS_DATA@',
+                            '@SORT_SPRITE_CODE@'):
             source = source.replace(placeholder, '')
     blob = assemble(assembler, source, patch_virtual)
     end = patch_file + len(blob)
@@ -271,6 +324,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         entries.append((0x041b957c, 'stp x29, x30, [sp, #-0x20]!', 'b', 'select localized item and unit data'))
     if unit_ui:
         entries.append((0x01a453b8, 'b #0x01344130', 'b', 'localize named layout captions'))
+    if sort_sprites:
+        entries.append((0x02a8f070, 'sub sp, sp, #0x70', 'b', 'localize approved sorter sprite frames'))
     for index, (address, instruction, branch, purpose) in enumerate(entries):
         offset = code_offset(text_segments, address, 4)
         old = assemble(assembler, instruction, address)
@@ -412,6 +467,7 @@ def build_apk(args):
     npc_names = read_catalog(args.npc_names)
     mst_text = read_catalog(args.mst_text, max_bytes=8192)
     unit_ui = read_catalog(args.unit_ui)
+    sort_sprites = pack_sort_sprites(args.sort_sprites)
     if any(not name.startswith('MST_') for name in mst_text):
         raise ValueError('The master text catalogue can only contain MST keys')
     if any(not re.fullmatch(r'MST_NPC_NAME_[0-9]+', name) for name in npc_names):
@@ -435,7 +491,7 @@ def build_apk(args):
                 if member.filename == LIB_ENTRY:
                     contents = patch_library(contents, options_text, navigation_text, args.story_column,
                                              battle_dialogue=args.battle_patch is not None, npc_names=npc_names,
-                                             mst_text=mst_text, unit_ui=unit_ui)
+                                             mst_text=mst_text, unit_ui=unit_ui, sort_sprites=sort_sprites)
                 elif args.story_patch and member.filename == BOOTSTRAP_DEX:
                     contents = bootstrap_dex
                 output.writestr(member, contents)
@@ -468,6 +524,7 @@ def main():
     parser.add_argument('--npc-names', type=Path, help='Local Simplified Chinese dialogue NPC catalogue')
     parser.add_argument('--mst-text', type=Path, help='Local Simplified Chinese master text catalogue')
     parser.add_argument('--unit-ui', type=Path, help='Simplified Chinese unit detail and equipment captions')
+    parser.add_argument('--sort-sprites', type=Path, help='Local bundle of matched English and Chinese sorter sprites')
     parser.add_argument('--android-jar', type=Path, help='Android SDK platform android.jar for a bundled story build')
     parser.add_argument('--apktool', type=Path, help='apktool 3.0.3 JAR for a bundled story build')
     parser.add_argument('--javac', default='javac', help='Path to the Java compiler for a bundled story build')

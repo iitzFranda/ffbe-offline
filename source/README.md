@@ -66,3 +66,5 @@ Activity scene CPKs produced with `patch_story_zh_cn.py --story-events` can go i
 To include speaker labels, build the story TAR with `patch_teller_zh_cn.py` and give the battle table builder `--speakers locales/zh-CN/speaker-names.json`. Pass the generated dialogue NPC catalogue to this APK builder with `--npc-names`.
 
 Use `--unit-ui locales/zh-CN/unit-ui.json` with the catalogue from `FFBE_localization` to localize unit detail and equipment captions. For unit, item, equipment and ability names and descriptions, pass the local JSON from `FFBE_localization/scripts/build_unit_item_zh_cn.py` via `--mst-text`. The client looks up these entries only in Simplified Chinese and uses its original text for unmatched keys.
+
+Use `--sort-sprites` with the local ZIP from `FFBE_localization/scripts/extract_sort_ui_zh_cn.py` to display matching official Simplified Chinese sorting and filter artwork. The preview keeps the native button geometry and uses the stock art for unmatched frames.

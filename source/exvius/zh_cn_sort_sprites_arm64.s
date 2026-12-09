@@ -1,0 +1,117 @@
+// SpriteFrameCache normally returns a frame backed by an existing batch atlas.
+// Upload a matched tile into that atlas so the frame, batch and button state
+// remain valid for both initial rendering and later sprite changes.
+localize_sort_frame:
+ldrb w9, [x1]
+tbz w9, #0, short_sort_frame_key
+ldp x9, x10, [x1, #8]
+b check_sort_frame_key
+short_sort_frame_key:
+lsr w9, w9, #1
+add x10, x1, #1
+check_sort_frame_key:
+cmp x9, #5
+b.lo stock_sort_frame
+ldr w9, [x10]
+movz w11, #0x6f73 // "sort"
+movk w11, #0x7472, lsl #16
+cmp w9, w11
+b.ne stock_sort_frame
+
+stp x29, x30, [sp, #-80]!
+mov x29, sp
+stp x19, x20, [sp, #16]
+stp x21, x22, [sp, #32]
+stp x23, x24, [sp, #48]
+str x25, [sp, #64]
+mov x20, x10
+bl stock_sort_frame
+mov x19, x0
+cbz x19, return_sort_frame
+adrp x21, #@SORT_SPRITE_PAGE@
+add x21, x21, #@SORT_SPRITE_OFFSET@
+ldr w23, [x21]
+add x22, x21, #8
+find_sort_tile:
+ldr w1, [x22, #20]
+add x1, x21, x1
+mov x0, x20
+bl #0x0130e4b0 // strcmp
+cbz w0, matched_sort_tile
+add x22, x22, #48
+subs w23, w23, #1
+b.ne find_sort_tile
+b return_sort_frame
+
+matched_sort_tile:
+adrp x9, #0x03977000
+ldr x9, [x9, #0xb70]
+ldr w9, [x9, #0x160]
+cmp w9, #2
+cset w23, eq
+cbnz w23, validate_sort_frame
+ldr w8, [x22, #32]
+cbz w8, return_sort_frame // No Chinese pixels to restore.
+validate_sort_frame:
+ldrb w8, [x19, #0x58] // SpriteFrame::_rotated
+cbnz w8, return_sort_frame
+ldp x8, x9, [x19, #0x48] // SpriteFrame::_rectInPixels
+ldp x10, x11, [x22]
+cmp x8, x10
+ccmp x9, x11, #0, eq
+b.ne return_sort_frame
+mov x0, x19
+bl #0x02a8b2a0 // SpriteFrame::getTexture()
+cbz x0, return_sort_frame
+mov x24, x0
+ldr w8, [x24, #0x24] // Texture2D pixel format
+cmp w8, #2 // RGBA8888
+b.ne return_sort_frame
+ldrb w8, [x24, #0x44] // Texture2D premultiplied alpha flag
+cbz w8, return_sort_frame
+ldp w8, w9, [x24, #0x28] // Texture2D pixel dimensions
+ldrh w10, [x22, #16]
+ldrh w11, [x22, #18]
+cmp w8, w10
+ccmp w9, w11, #0, eq
+b.ne return_sort_frame
+ldr w25, [x24, #0x30] // GL texture name
+ldp w8, w9, [x22, #32]
+ldr x10, [x22, #40]
+cmp w8, w23
+ccmp w9, w25, #0, eq
+ccmp x10, x24, #0, eq
+b.eq return_sort_frame
+cbnz w23, upload_sort_tile
+// On returning to English, leave a newly loaded stock atlas alone.
+cmp w9, w25
+ccmp x10, x24, #0, eq
+b.ne return_sort_frame
+upload_sort_tile:
+ldp w8, w9, [x22, #24]
+cmp w23, #0
+csel w8, w9, w8, ne
+add x1, x21, x8
+ldp s0, s1, [x22]
+ldp s2, s3, [x22, #8]
+fcvtzs w2, s0
+fcvtzs w3, s1
+fcvtzs w4, s2
+fcvtzs w5, s3
+mov x0, x24
+bl #0x02b1753c // Texture2D::updateWithData
+cbz w0, return_sort_frame
+stp w23, w25, [x22, #32]
+str x24, [x22, #40]
+return_sort_frame:
+mov x0, x19
+ldp x19, x20, [sp, #16]
+ldp x21, x22, [sp, #32]
+ldp x23, x24, [sp, #48]
+ldr x25, [sp, #64]
+ldp x29, x30, [sp], #80
+ret
+
+stock_sort_frame:
+sub sp, sp, #0x70
+b #0x02a8f074

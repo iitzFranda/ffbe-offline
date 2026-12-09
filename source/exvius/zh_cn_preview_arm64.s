@@ -10,6 +10,7 @@ b teller_name_column_patch
 @NPC_NAME_ENTRY@
 @MST_TEXT_ENTRY@
 @UNIT_UI_ENTRY@
+@SORT_SPRITE_ENTRY@
 @OPTIONS_ENTRIES@
 
 // At the end of LocalizationEnum's constructor, reuse its temporary LangSchema.
@@ -220,6 +221,7 @@ native_caption_position:
 br x8
 
 @OPTIONS_CODE@
+@SORT_SPRITE_CODE@
 @BATTLE_CODE@
 preference_name:
 .asciz "LANGUAGE_SIMPLIFIED_CHINESE"
