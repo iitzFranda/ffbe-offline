@@ -45,6 +45,14 @@ ldr x30, [sp, #8]
 add sp, sp, #16
 ret
 
+// The shared top bar and sort utilities call TextManager directly.
+options_text_manager:
+stp x0, x30, [sp, #-16]!
+bl find_options_text
+cbnz x0, return_options_text
+ldp x0, x30, [sp], #16
+b #0x0137ca80
+
 npc_name_lookup:
 stp x0, x30, [sp, #-16]!
 bl find_options_text

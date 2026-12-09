@@ -42,9 +42,10 @@ OPTIONS_CODE_RANGES = (
 OPTIONS_ENTRY_LABELS = (
     'options_get_text', 'options_language_notice', 'options_sprite',
     'options_batch_frame', 'options_batch_named', 'options_back_sprite', 'options_account_label',
+    'options_text_manager',
 )
 NAVIGATION_ENTRY_LABELS = (
-    'navigation_text_manager', 'navigation_footer_sprite', 'navigation_home_carousel_frame',
+    'navigation_footer_sprite', 'navigation_home_carousel_frame',
     'navigation_summon_tab_frame', 'navigation_archive_selected', 'navigation_archive_row',
 )
 NAVIGATION_CODE_RANGES = (
@@ -79,6 +80,7 @@ FOOTER_SPRITE_SITES = (
 )
 SUMMON_TAB_FRAME_SITES = (0x02123d20, 0x02123d58, 0x02123d78, 0x02123da8, 0x02123de4, 0x02123e04)
 UNIT_UI_CODE_RANGES = (
+    (0x019cdbfc, 0x019ce4f8),  # Active unit sort criterion.
     (0x0202ddbc, 0x0202fae0),  # Battle menu headings and controls.
     (0x021ffd5c, 0x02202000),  # Equipment item details.
     (0x0220ba68, 0x0220bdac),  # Empty inventory messages.
@@ -98,6 +100,7 @@ UNIT_UI_CODE_RANGES = (
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
     (0x025f323c, 0x025fa9c0),  # Detailed unit statistics.
     (0x0260c764, 0x0260ca38),  # Unit equipment slot content.
+    (0x0269424c, 0x026944fc),  # Unit list sort caption.
     (0x02697d3c, 0x02697de0),  # Owned unit list heading.
     (0x0269b0fc, 0x0269c218),  # Unit filter bottom controls.
     (0x0269de28, 0x026a60a4),  # Unit filter section headings.
@@ -194,6 +197,7 @@ def pack_sort_sprites(path):
         pixels = bytearray()
         for name, frame in sorted(frames.items()):
             if not re.fullmatch(r'(?:sort_[a-z0-9_]+|unit_equip_category_[a-z0-9_]+'
+                                r'|unit_tab_(?:normal|other|all)_[12]'
                                 r'|battle_com_[a-z]+_btn[12]|battle_list_return_btn[12]'
                                 r'|battlenum_(?:battle|turn)|escape_icon[12]'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo)'
@@ -361,14 +365,14 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
 
     if text:
         ui_entries = {name: patch_virtual + index * 4 for index, name in enumerate(entry_labels, start=len(entries))}
-        targets = {GAME_SCENE_GET_TEXT: 'options_get_text', GAME_SPRITE_FROM_FRAME: 'options_sprite',
+        targets = {GAME_SCENE_GET_TEXT: 'options_get_text', TEXT_MANAGER_GET_TEXT: 'options_text_manager',
+                   GAME_SPRITE_FROM_FRAME: 'options_sprite',
                    LAYOUT_SPRITE_FROM_FRAME: 'options_batch_frame', LAYOUT_SPRITE_FROM_NAME: 'options_batch_named'}
         ranges = OPTIONS_CODE_RANGES if options_text else ()
         if unit_ui:
             ranges += UNIT_UI_CODE_RANGES
         if navigation_text:
             ranges += NAVIGATION_CODE_RANGES
-            targets[TEXT_MANAGER_GET_TEXT] = 'navigation_text_manager'
         for address, offset, name in ui_call_sites(original, text_segments, ranges, targets):
             patched[offset:offset + 4] = assemble(assembler, f'bl #{ui_entries[name]:#x}', address)
         if unit_ui:

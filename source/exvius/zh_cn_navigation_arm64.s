@@ -1,15 +1,3 @@
-// The shared top bar calls TextManager directly. Game scenes use GameScene::getText.
-navigation_text_manager:
-stp x0, x30, [sp, #-16]!
-bl find_options_text
-cbnz x0, return_navigation_text
-ldp x0, x30, [sp], #16
-b #0x0137ca80
-return_navigation_text:
-ldr x30, [sp, #8]
-add sp, sp, #16
-ret
-
 // The Home carousel stores the card label at +0x10 and its unlock state at
 // +0x30. Update the caption after the native carousel replaces the frame.
 navigation_home_carousel_frame:
