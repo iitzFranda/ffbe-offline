@@ -73,6 +73,9 @@ FOOTER_SPRITE_SITES = (
 SUMMON_TAB_FRAME_SITES = (0x02123d20, 0x02123d58, 0x02123d78, 0x02123da8, 0x02123de4, 0x02123e04)
 UNIT_UI_CODE_RANGES = (
     (0x021ffd5c, 0x02202000),  # Equipment item details.
+    (0x0220ba68, 0x0220bdac),  # Empty inventory messages.
+    (0x0220e0f8, 0x0220e564),  # Inventory list titles and sort heading.
+    (0x0220eadc, 0x0220efb8),  # Inventory sell and sort/filter buttons.
     (0x02210ba0, 0x02211830),  # Item slot frame and caption.
     (0x025c2e54, 0x025c4e5c),  # Shared unit header.
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
@@ -201,7 +204,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
 
     entry_labels = OPTIONS_ENTRY_LABELS + (NAVIGATION_ENTRY_LABELS if navigation_text else ())
     if unit_ui:
-        entry_labels += ('unit_layout_caption',)
+        entry_labels += ('unit_layout_caption', 'inventory_refresh_caption')
     if text:
         state_header = next(offset for offset in load_headers if PROGRAM_HEADER.unpack_from(original, offset)[:4] ==
                             (1, 6, 0x03de4000, 0x04710000))
@@ -298,6 +301,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             (0x01e8064c, 'bl', LAYOUT_SPRITE_FROM_NAME, back_hook),
             (0x01e80698, 'bl', LAYOUT_SPRITE_FROM_NAME, back_hook),
         ]
+        if unit_ui:
+            specific_sites.append((0x0220ed50, 'bl', 0x0137bc70, 'inventory_refresh_caption'))
         if options_text:
             specific_sites.extend((
                 (0x0233e9c8, 'b', LAYOUT_SPRITE_FROM_NAME, 'options_batch_named'),

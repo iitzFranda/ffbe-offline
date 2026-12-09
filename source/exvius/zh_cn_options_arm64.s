@@ -332,6 +332,38 @@ ldp x19, x20, [sp], #48
 return_missing_sprite:
 ret
 
+// The inventory refreshes its existing label after returning from the filter.
+// Change the frame in place so the button retains the same label object.
+inventory_refresh_caption:
+stp x29, x30, [sp, #-48]!
+mov x29, sp
+stp x19, x20, [sp, #16]
+str x1, [sp, #32]
+mov x19, x0
+bl find_options_text
+mov x20, x0
+mov x0, x19
+ldr x1, [sp, #32]
+bl #0x0137bc70
+cbz x20, inventory_caption_done
+mov x0, x19
+bl #0x02a88348
+cbnz x0, inventory_caption_done
+mov x0, x19
+mov x1, x20
+bl make_options_caption
+cmp x0, x19
+b.eq inventory_caption_done
+bl #0x02a88218
+cbz x0, inventory_caption_done
+mov x1, x0
+mov x0, x19
+bl #0x013768a0
+inventory_caption_done:
+ldp x19, x20, [sp, #16]
+ldp x29, x30, [sp], #48
+ret
+
 // Build a centered caption with the requested width and height in points.
 // x0 points to the catalog string. A rendering failure returns null.
 create_ui_caption:
