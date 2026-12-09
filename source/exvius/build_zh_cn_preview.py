@@ -78,6 +78,10 @@ NAVIGATION_CODE_RANGES = (
     (0x022e4d50, 0x022e4e50),  # Monster library title.
     (0x02401a6c, 0x02401fc8),  # Quest Report empty and filtered states.
     (0x02403634, 0x02404564),  # Quest Report window.
+    (0x0253ceac, 0x0253e54c),  # Quest progress and reward labels.
+    (0x0253e54c, 0x0253fa90),  # Daily quest progress and reward labels.
+    (0x02542a94, 0x02542b94),  # Quest list heading.
+    (0x0254dbac, 0x0254dcac),  # Quest menu heading.
     (0x026e7630, 0x026e77dc),  # Party heading.
     (0x026e7ec0, 0x026e8844),  # Units menu layout.
 )
@@ -305,6 +309,7 @@ def pack_sort_sprites(path):
                                 r'|achievedetail|rewards|set|medals|complete|current)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?|rankbonus)'
                                 r'|thenumberof_(?:area|stage)|campaign_(?:rank|stamina)'
+                                r'|mypage_icon_(?:dailyreward|eg)[12]|rule_icon[12]'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')

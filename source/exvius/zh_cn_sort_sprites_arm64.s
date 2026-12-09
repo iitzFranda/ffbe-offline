@@ -97,6 +97,14 @@ movz w11, #0x6163 // "camp"
 movk w11, #0x706d, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x796d // "mypa"
+movk w11, #0x6170, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x7572 // "rule"
+movk w11, #0x656c, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 cmp x9, #8
 b.lo stock_sort_frame
 movz w11, #0x7571 // "ques"
