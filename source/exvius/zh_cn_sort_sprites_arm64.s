@@ -21,6 +21,14 @@ movz w11, #0x7665 // "even"
 movk w11, #0x6e65, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x7365 // "esca"
+movk w11, #0x6163, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x696d // "midd"
+movk w11, #0x6464, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 cmp x9, #8
 b.lo stock_sort_frame
 movz w11, #0x6162 // "batt"
@@ -42,6 +50,14 @@ check_battle_frame_key:
 ldr w12, [x10, #4]
 movz w11, #0x656c // "le_c"
 movk w11, #0x635f, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x656c // "le_l"
+movk w11, #0x6c5f, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x656c // "lenu"
+movk w11, #0x756e, lsl #16
 cmp w12, w11
 b.ne stock_sort_frame
 

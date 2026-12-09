@@ -72,6 +72,7 @@ FOOTER_SPRITE_SITES = (
 )
 SUMMON_TAB_FRAME_SITES = (0x02123d20, 0x02123d58, 0x02123d78, 0x02123da8, 0x02123de4, 0x02123e04)
 UNIT_UI_CODE_RANGES = (
+    (0x0202ddbc, 0x0202fae0),  # Battle menu headings and controls.
     (0x021ffd5c, 0x02202000),  # Equipment item details.
     (0x0220ba68, 0x0220bdac),  # Empty inventory messages.
     (0x0220e0f8, 0x0220e564),  # Inventory list titles and sort heading.
@@ -179,7 +180,10 @@ def pack_sort_sprites(path):
         pixels = bytearray()
         for name, frame in sorted(frames.items()):
             if not re.fullmatch(r'(?:sort_[a-z0-9_]+|unit_equip_category_[a-z0-9_]+'
-                                r'|battle_com_[a-z]+_btn[12]|event_skip(?:button[12])?|event_pause-08)\.png', name):
+                                r'|battle_com_[a-z]+_btn[12]|battle_list_return_btn[12]'
+                                r'|battlenum_(?:battle|turn)|escape_icon[12]'
+                                r'|middlebutton_label_(?:option|yes|no)'
+                                r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
             left, top, width, height = frame['rect']
             atlas_width, atlas_height = frame['atlas']
@@ -359,6 +363,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         ]
         if unit_ui:
             specific_sites.append((0x0220ed50, 'bl', 0x0137bc70, 'inventory_refresh_caption'))
+            specific_sites.extend((address, 'bl', GAME_SCENE_GET_TEXT, 'options_get_text')
+                                  for address in (0x020302ec, 0x02030758))
         if options_text:
             specific_sites.extend((
                 (0x0233e9c8, 'b', LAYOUT_SPRITE_FROM_NAME, 'options_batch_named'),
