@@ -29,6 +29,10 @@ movz w11, #0x696d // "midd"
 movk w11, #0x6464, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x696d // "mini"
+movk w11, #0x696e, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x6f68 // "home"
 movk w11, #0x656d, lsl #16
 cmp w12, w11

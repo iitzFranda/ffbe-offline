@@ -59,6 +59,13 @@ NAVIGATION_CODE_RANGES = (
     (0x021fa6e4, 0x021fb280),  # Items page and heading.
     (0x022bdac8, 0x022bf74c),  # Main menu and heading.
     (0x022c0620, 0x022c077c),  # Main menu button captions.
+    (0x022ccde8, 0x022cd190),  # Shared library list title and sort heading.
+    (0x022d10a8, 0x022d11a8),  # Library title.
+    (0x022d34f0, 0x022d35f0),  # Recipe library title.
+    (0x022d9ddc, 0x022d9edc),  # Esper library title.
+    (0x022dd7ac, 0x022dd8ac),  # Item library title.
+    (0x022e170c, 0x022e180c),  # Material library title.
+    (0x022e4d50, 0x022e4e50),  # Monster library title.
     (0x026e7630, 0x026e77dc),  # Party heading.
     (0x026e7ec0, 0x026e8844),  # Units menu layout.
 )
@@ -189,6 +196,8 @@ def pack_sort_sprites(path):
                                 r'|middlebutton_label_(?:option|yes|no|return|next)'
                                 r'|quest_tab_mission_[12]|quest_mission_(?:cleared|achieving)'
                                 r'|(?:home|sp_dungeon)_icon[12]|largebutton_label_departure'
+                                r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
+                                r'|minibutton_label_(?:sortfilter|filtering)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
