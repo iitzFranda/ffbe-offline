@@ -71,11 +71,16 @@ NAVIGATION_CODE_RANGES = (
     (0x021b2338, 0x021b233c),  # Community event time remaining label.
     (0x0211fa0c, 0x0211fb0c),  # Summon heading.
     (0x02122ac0, 0x02122adc),  # Empty summons list message.
+    (0x021335b4, 0x021335b8),  # Offline total Lapis in the original paid-Lapis slot.
+    (0x02133608, 0x0213360c),  # Friend points owned in summon confirmation.
     (0x021336b0, 0x021336b4),  # Lapis owned in summon confirmation.
     (0x02133718, 0x0213371c),  # Currency name in summon confirmation.
     (0x02133770, 0x02133774),  # Owned currency count in summon confirmation.
+    (0x02133b64, 0x02133c0c),  # Remaining uses and laps in summon confirmation.
+    (0x0213506c, 0x02135070),  # Tickets owned in summon confirmation.
     (0x02136118, 0x0213611c),  # Owned count in multi-summon confirmation.
     (0x02136888, 0x0213688c),  # Owned count for alternate multi-summon layout.
+    (0x02137090, 0x0213712c),  # Remaining uses and laps in multi-summon confirmation.
     (0x0213a978, 0x0213a97c),  # Step-up summon currency label.
     (0x0213aeb4, 0x0213aeb8),  # Step-up summon owned count.
     (0x02140e78, 0x02140e7c),  # Summon detail ticket possession.
