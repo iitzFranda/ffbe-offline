@@ -362,27 +362,60 @@ ldp x29, x30, [sp, #112]
 add sp, sp, #128
 ret
 
-// Keep the town name argument and the indirect std::string result pointer.
+// These calls all pass one name plus an indirect std::string result pointer.
 navigation_town_confirm:
+mov w9, #0
+b navigation_format_name
+navigation_recipe_scene:
+mov w9, #1
+b navigation_format_name
+navigation_recipe_text:
+mov w9, #2
+navigation_format_name:
 stp x0, x30, [sp, #-48]!
 stp x1, x2, [sp, #16]
-str x8, [sp, #32]
+stp x8, x9, [sp, #32]
 bl find_options_text
-cbz x0, stock_town_confirm
+cbz x0, stock_name_format
+ldr w9, [sp, #40]
+cbz w9, localized_name_format
+
+// Missing item translations retain the complete English recipe title.
+// U+3400 through U+9FFF have UTF-8 lead bytes E3 through E9.
+ldr x10, [sp, #24]
+cbz x10, stock_name_format
+find_recipe_han:
+ldrb w11, [x10], #1
+cbz w11, stock_name_format
+cmp w11, #0xe3
+b.lo find_recipe_han
+cmp w11, #0xe9
+b.hi find_recipe_han
+cmp w11, #0xe3
+b.ne localized_name_format
+ldrb w11, [x10]
+cmp w11, #0x90
+b.lo find_recipe_han
+
+localized_name_format:
 ldrb w9, [x0]
-tbnz w9, #0, long_town_confirm_format
+tbnz w9, #0, long_name_format
 add x0, x0, #1
-b format_town_confirm
-long_town_confirm_format:
+b render_name_format
+long_name_format:
 ldr x0, [x0, #16]
-format_town_confirm:
+render_name_format:
 ldr x1, [sp, #24]
 ldr x8, [sp, #32]
 ldr x30, [sp, #8]
 add sp, sp, #48
 b #0x01308570 // cocos2d::StringUtils::format
-stock_town_confirm:
+stock_name_format:
 ldp x1, x2, [sp, #16]
-ldr x8, [sp, #32]
+ldp x8, x9, [sp, #32]
 ldp x0, x30, [sp], #48
+cmp w9, #2
+b.eq stock_text_name_format
 b #0x0136aa70
+stock_text_name_format:
+b #0x0134b270

@@ -47,7 +47,7 @@ OPTIONS_ENTRY_LABELS = (
 NAVIGATION_ENTRY_LABELS = (
     'navigation_footer_sprite', 'navigation_home_carousel_frame',
     'navigation_summon_tab_frame', 'navigation_archive_selected', 'navigation_archive_row',
-    'navigation_town_confirm',
+    'navigation_town_confirm', 'navigation_recipe_scene', 'navigation_recipe_text',
 )
 NAVIGATION_CODE_RANGES = (
     (0x019f0edc, 0x019f1368),  # Shared Quest Report button and progress count.
@@ -355,9 +355,10 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         if key in text and text[key] != value:
             raise ValueError(f'Conflicting UI translations for {key}')
         text[key] = value
-    town_format = (navigation_text or {}).get('TOWN_CONFIRM_JOIN')
-    if town_format is not None and (town_format.count('%s') != 1 or town_format.count('%') != 1):
-        raise ValueError('TOWN_CONFIRM_JOIN must contain exactly one %s placeholder')
+    for key in ('TOWN_CONFIRM_JOIN', 'TAIL_OF_RECIPE_ITEM_NAME'):
+        template = (navigation_text or {}).get(key)
+        if template is not None and (template.count('%s') != 1 or template.count('%') != 1):
+            raise ValueError(f'{key} must contain exactly one %s placeholder')
 
     entry_labels = OPTIONS_ENTRY_LABELS + (NAVIGATION_ENTRY_LABELS if navigation_text else ())
     if unit_ui:
@@ -494,8 +495,13 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                 (0x041b008c, 'bl', 0x04190ae4, 'navigation_archive_selected'),
                 (0x041b4498, 'bl', 0x03fc35b4, 'navigation_archive_row'),
             ))
-            if town_format is not None:
+            if 'TOWN_CONFIRM_JOIN' in navigation_text:
                 specific_sites.append((0x022994b8, 'bl', 0x0136aa70, 'navigation_town_confirm'))
+            if 'TAIL_OF_RECIPE_ITEM_NAME' in navigation_text:
+                specific_sites.extend((
+                    (0x019ee474, 'bl', 0x0134b270, 'navigation_recipe_text'),
+                    (0x020b90e8, 'bl', 0x0136aa70, 'navigation_recipe_scene'),
+                ))
         for address, branch, target, name in specific_sites:
             offset = code_offset(text_segments, address, 4)
             old = assemble(assembler, f'{branch} #{target:#x}', address)
