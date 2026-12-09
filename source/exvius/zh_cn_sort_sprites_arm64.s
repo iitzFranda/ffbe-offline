@@ -73,6 +73,10 @@ movz w11, #0x7261 // "aren"
 movk w11, #0x6e65, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6172 // "raid"
+movk w11, #0x6469, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x6f74 // "town"
 movk w11, #0x6e77, lsl #16
 cmp w12, w11
@@ -140,6 +144,10 @@ b search_ui_frames
 
 check_quest_frame_key:
 ldr w12, [x10, #4]
+movz w11, #0x5f74 // "t_ra"
+movk w11, #0x6172, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x5f74 // "t_cl"
 movk w11, #0x6c63, lsl #16
 cmp w12, w11

@@ -313,6 +313,8 @@ def pack_sort_sprites(path):
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
                                 r'|achievedetail|rewards|set|medals|complete|current)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?|rankbonus)'
+                                r'|quest_raid_(?:full|hp|info|levelbonus|lv|orbcost(?:_large)?|stamina_large)'
+                                r'|raid_gacha_icon[12]'
                                 r'|thenumberof_(?:area|stage)|campaign_(?:rank|stamina)'
                                 r'|mypage_icon_(?:dailyreward|eg)[12]|rule_icon[12]'
                                 r'|mypage_(?:craft|expedition|summon)[123]'
