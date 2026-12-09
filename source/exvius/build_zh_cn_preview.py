@@ -84,6 +84,8 @@ NAVIGATION_CODE_RANGES = (
     (0x02542a94, 0x02542b94),  # Quest list heading.
     (0x02544628, 0x02544ec0),  # Quest reward delivery note.
     (0x0254dbac, 0x0254dcac),  # Quest menu heading.
+    (0x02553514, 0x02553518),  # Special quest detail heading.
+    (0x02553d4c, 0x02553d50),  # Special quest detail Go button.
     (0x026e7630, 0x026e77dc),  # Party heading.
     (0x026e7ec0, 0x026e8844),  # Units menu layout.
 )
