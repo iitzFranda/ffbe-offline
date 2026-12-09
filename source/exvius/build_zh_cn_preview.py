@@ -173,13 +173,13 @@ def pack_sort_sprites(path):
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
         if not isinstance(frames, dict) or not 1 <= len(frames) <= 128:
-            raise ValueError('Expected between 1 and 128 sorter frames')
+            raise ValueError('Expected between 1 and 128 UI frames')
         table = bytearray(struct.pack('<II', len(frames), 0))
         payload_base = len(table) + len(frames) * record.size
         pixels = bytearray()
         for name, frame in sorted(frames.items()):
-            if not re.fullmatch(r'sort_[a-z0-9_]+\.png', name):
-                raise ValueError(f'Unsupported sorter frame: {name}')
+            if not re.fullmatch(r'(?:sort_|unit_equip_category_)[a-z0-9_]+\.png', name):
+                raise ValueError(f'Unsupported UI frame: {name}')
             left, top, width, height = frame['rect']
             atlas_width, atlas_height = frame['atlas']
             if not (0 < width <= 512 and 0 < height <= 512 and 0 <= left and 0 <= top
@@ -325,7 +325,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     if unit_ui:
         entries.append((0x01a453b8, 'b #0x01344130', 'b', 'localize named layout captions'))
     if sort_sprites:
-        entries.append((0x02a8f070, 'sub sp, sp, #0x70', 'b', 'localize approved sorter sprite frames'))
+        entries.append((0x02a8f070, 'sub sp, sp, #0x70', 'b', 'localize approved UI sprite frames'))
     for index, (address, instruction, branch, purpose) in enumerate(entries):
         offset = code_offset(text_segments, address, 4)
         old = assemble(assembler, instruction, address)
@@ -524,7 +524,8 @@ def main():
     parser.add_argument('--npc-names', type=Path, help='Local Simplified Chinese dialogue NPC catalogue')
     parser.add_argument('--mst-text', type=Path, help='Local Simplified Chinese master text catalogue')
     parser.add_argument('--unit-ui', type=Path, help='Simplified Chinese unit detail and equipment captions')
-    parser.add_argument('--sort-sprites', type=Path, help='Local bundle of matched English and Chinese sorter sprites')
+    parser.add_argument('--sort-sprites', '--ui-sprites', type=Path,
+                        help='Local bundle of matched English and Chinese sorting and equipment sprites')
     parser.add_argument('--android-jar', type=Path, help='Android SDK platform android.jar for a bundled story build')
     parser.add_argument('--apktool', type=Path, help='apktool 3.0.3 JAR for a bundled story build')
     parser.add_argument('--javac', default='javac', help='Path to the Java compiler for a bundled story build')

@@ -12,12 +12,24 @@ add x10, x1, #1
 check_sort_frame_key:
 cmp x9, #5
 b.lo stock_sort_frame
-ldr w9, [x10]
+ldr w12, [x10]
 movz w11, #0x6f73 // "sort"
 movk w11, #0x7472, lsl #16
-cmp w9, w11
+cmp w12, w11
+b.eq search_ui_frames
+cmp x9, #8
+b.lo stock_sort_frame
+movz w11, #0x6e75 // "unit"
+movk w11, #0x7469, lsl #16
+cmp w12, w11
+b.ne stock_sort_frame
+ldr w12, [x10, #4]
+movz w11, #0x655f // "_equ"
+movk w11, #0x7571, lsl #16
+cmp w12, w11
 b.ne stock_sort_frame
 
+search_ui_frames:
 stp x29, x30, [sp, #-80]!
 mov x29, sp
 stp x19, x20, [sp, #16]
