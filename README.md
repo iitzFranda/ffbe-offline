@@ -2,7 +2,11 @@
 
 **Play Final Fantasy Brave Exvius offline on Android.**
 
-**[Download the APK (41.6 MB)](https://github.com/Elvlin/exvius-offline/releases/download/v0.1.93/exvius-offline-v0.1.93.apk)**
+**[下载简体中文主线测试 APK（41.6 MB）](https://github.com/iitzFranda/ffbe-offline/releases/download/v0.1.93-zh-cn-story-preview/exvius-offline-v0.1.93-zh-cn-story.apk)**
+
+验收主线简中对白还需另行部署配套剧情 CPK 补丁。现有部署脚本需要 Android root 权限。
+
+**[Download the upstream APK (41.6 MB)](https://github.com/Elvlin/exvius-offline/releases/download/v0.1.93/exvius-offline-v0.1.93.apk)**
 
 This is a fan project built from the original Global game. Download the game data once, then play it offline.
 
