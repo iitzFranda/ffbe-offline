@@ -98,6 +98,7 @@ UNIT_UI_CODE_RANGES = (
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
     (0x025f323c, 0x025fa9c0),  # Detailed unit statistics.
     (0x0260c764, 0x0260ca38),  # Unit equipment slot content.
+    (0x02697d3c, 0x02697de0),  # Owned unit list heading.
     (0x0269b0fc, 0x0269c218),  # Unit filter bottom controls.
     (0x0269de28, 0x026a60a4),  # Unit filter section headings.
     (0x026a8e90, 0x026ad330),  # Unit menu and selection popup.
@@ -195,11 +196,11 @@ def pack_sort_sprites(path):
             if not re.fullmatch(r'(?:sort_[a-z0-9_]+|unit_equip_category_[a-z0-9_]+'
                                 r'|battle_com_[a-z]+_btn[12]|battle_list_return_btn[12]'
                                 r'|battlenum_(?:battle|turn)|escape_icon[12]'
-                                r'|middlebutton_label_(?:option|yes|no|return|next)'
+                                r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo)'
                                 r'|quest_tab_mission_[12]|quest_mission_(?:cleared|achieving)'
                                 r'|(?:home|sp_dungeon)_icon[12]|largebutton_label_departure'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
-                                r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear)'
+                                r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
