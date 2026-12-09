@@ -315,6 +315,7 @@ def pack_sort_sprites(path):
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?|rankbonus)'
                                 r'|thenumberof_(?:area|stage)|campaign_(?:rank|stamina)'
                                 r'|mypage_icon_(?:dailyreward|eg)[12]|rule_icon[12]'
+                                r'|mypage_(?:craft|expedition|summon)[123]'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
