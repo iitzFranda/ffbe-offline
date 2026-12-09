@@ -126,6 +126,8 @@ UNIT_UI_CODE_RANGES = (
     (0x0220e0f8, 0x0220e564),  # Inventory list titles and sort heading.
     (0x0220eadc, 0x0220efb8),  # Inventory sell and sort/filter buttons.
     (0x02210ba0, 0x02211830),  # Item slot frame and caption.
+    (0x0221a6b8, 0x0221ab20),  # Sell list header.
+    (0x0221affc, 0x0221c9f4),  # Town shop sell quantity.
     (0x02221ec8, 0x02222410),  # Equipment filter bottom buttons.
     (0x02222b40, 0x02224c8c),  # Equipment rarity, type, element and ailment headings.
     (0x02228078, 0x02228c58),  # Optimize equipment element headings.
@@ -134,6 +136,13 @@ UNIT_UI_CODE_RANGES = (
     (0x0222c2a4, 0x0222dc80),  # Ability rarity, kind, type and element headings.
     (0x0222f3d0, 0x0222f674),  # Material filter bottom buttons.
     (0x0226ce58, 0x0226d6a4),  # Challenge panel navigation.
+    (0x0229b2a8, 0x0229cc54),  # Town shop stock and held counts.
+    (0x022a02b8, 0x022a0520),  # Town shop quantity and total.
+    (0x022a2698, 0x022a45f0),  # Town shop equipment details.
+    (0x022a5ac8, 0x022a5f50),  # Town shop recipe types.
+    (0x022a7dc4, 0x022a947c),  # Town shop item details.
+    (0x022acc98, 0x022ade20),  # Town shop recipe details.
+    (0x022b0248, 0x022b0348),  # Town shop sell category header.
     (0x0226df20, 0x0226e3e0),  # Challenge panel reward headings.
     (0x02276890, 0x02277690),  # Companion list title and active sort criterion.
     (0x02277f4c, 0x02278e20),  # Companion selection alternatives.
@@ -273,6 +282,8 @@ def pack_sort_sprites(path):
                                 r'|spd_tab_(?:event|training|special|enemy)[12]'
                                 r'|sq_label_(?:quest|episode)[12]'
                                 r'|largebutton_label_create(?:equip|item|ability)'
+                                r'|largebutton_label_(?:buy|sell)_item'
+                                r'|largebutton_label_sell_category_(?:item|material|equip|ability)'
                                 r'|cre_label_(?:weapon|armor|accessory)_[12]'
                                 r'|achieve_tab_(?:achieve|quest|colosseum|arena|enemy|total)_[12]'
                                 r'|largebutton_label_(?:commentedit|changename|setemblem)'
