@@ -113,6 +113,17 @@ csel x1, x0, x1, ne
 ldp x0, x30, [sp], #16
 b #0x03fc35b4
 
+navigation_archive_filter:
+stp x0, x30, [sp, #-32]!
+str x1, [sp, #16]
+mov x1, x2
+bl find_options_text
+cmp x0, #0
+csel x2, x0, x2, ne
+ldr x1, [sp, #16]
+ldp x0, x30, [sp], #32
+b #0x041af820
+
 // Use the lower-left origin of the parent sprite's content rectangle.
 position_ui_caption:
 sub sp, sp, #48

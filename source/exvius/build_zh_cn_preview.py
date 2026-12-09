@@ -47,7 +47,7 @@ OPTIONS_ENTRY_LABELS = (
 )
 NAVIGATION_ENTRY_LABELS = (
     'navigation_footer_sprite', 'navigation_home_carousel_frame',
-    'navigation_summon_tab_frame', 'navigation_archive_selected', 'navigation_archive_row',
+    'navigation_summon_tab_frame', 'navigation_archive_selected', 'navigation_archive_row', 'navigation_archive_filter',
     'navigation_town_confirm', 'navigation_recipe_scene', 'navigation_recipe_text',
     'navigation_rank_bonus_number',
 )
@@ -545,6 +545,9 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             specific_sites.extend((
                 (0x04012e0c, 'bl', 0x013768a0, 'navigation_home_carousel_frame'),
                 (0x041b008c, 'bl', 0x04190ae4, 'navigation_archive_selected'),
+                (0x041afd08, 'bl', 0x04190ae4, 'navigation_archive_selected'),
+                (0x041b02c0, 'bl', 0x04190ae4, 'navigation_archive_selected'),
+                (0x041b0228, 'bl', 0x041af820, 'navigation_archive_filter'),
                 (0x041b4498, 'bl', 0x03fc35b4, 'navigation_archive_row'),
             ))
             if 'TOWN_CONFIRM_JOIN' in navigation_text:
