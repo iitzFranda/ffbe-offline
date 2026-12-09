@@ -45,6 +45,10 @@ movz w11, #0x616c // "larg"
 movk w11, #0x6772, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6170 // "part"
+movk w11, #0x7472, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 cmp x9, #8
 b.lo stock_sort_frame
 movz w11, #0x7571 // "ques"
@@ -76,6 +80,14 @@ b search_ui_frames
 
 check_quest_frame_key:
 ldr w12, [x10, #4]
+movz w11, #0x5f74 // "t_cl"
+movk w11, #0x6c63, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x5f74 // "t_un"
+movk w11, #0x6e75, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x5f74 // "t_ta"
 movk w11, #0x6174, lsl #16
 cmp w12, w11

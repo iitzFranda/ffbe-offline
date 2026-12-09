@@ -97,6 +97,7 @@ UNIT_UI_CODE_RANGES = (
     (0x0222f3d0, 0x0222f674),  # Material filter bottom buttons.
     (0x0226ce58, 0x0226d6a4),  # Challenge panel navigation.
     (0x0226df20, 0x0226e3e0),  # Challenge panel reward headings.
+    (0x0236912c, 0x0236948c),  # Mission departure carried items heading.
     (0x023694e4, 0x0236a554),  # Mission departure companion.
     (0x0236c980, 0x0236d478),  # Mission departure item list.
     (0x0253a1a0, 0x0253a3c0),  # Shared filter confirmation.
@@ -211,9 +212,11 @@ def pack_sort_sprites(path):
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo)'
                                 r'|quest_tab_mission_[12]|quest_mission_(?:cleared|achieving)'
                                 r'|(?:home|sp_dungeon)_icon[12]|largebutton_label_departure'
+                                r'|party_(?:load|save)_icon[12]'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close)'
-                                r'|quest_(?:level|wave|stamina(?:_large)?)'
+                                r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?)'
+                                r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
             left, top, width, height = frame['rect']
