@@ -85,10 +85,20 @@ FOOTER_SPRITE_SITES = (
 SUMMON_TAB_FRAME_SITES = (0x02123d20, 0x02123d58, 0x02123d78, 0x02123da8, 0x02123de4, 0x02123e04)
 UNIT_UI_CODE_RANGES = (
     (0x019cdbfc, 0x019ce4f8),  # Active unit sort criterion.
+    (0x019d5218, 0x019d5558),  # Friend activity time display.
     (0x019edeac, 0x019eeb78),  # Common reward text formatter.
     (0x019f5fdc, 0x019f658c),  # Reward item and currency names.
     (0x01a67f10, 0x01a68db8),  # Active equipment and ability sort criteria.
     (0x0202ddbc, 0x0202fae0),  # Battle menu headings and controls.
+    (0x02103520, 0x021046b4),  # Friend gift row labels.
+    (0x0210c72c, 0x0210cdb4),  # Friend list empty state.
+    (0x0210d268, 0x0210d8a8),  # Friend list heading and active sort criterion.
+    (0x0210f398, 0x021108b0),  # Friend row rank and activity labels.
+    (0x02111e4c, 0x02113bd0),  # Friend requests.
+    (0x021163ec, 0x021172a4),  # Friend search.
+    (0x021196dc, 0x021198a8),  # Suggested friend list heading.
+    (0x0211a6f0, 0x0211ab98),  # Suggested friend list messages.
+    (0x0211b478, 0x0211b7a0),  # Active suggested friend sort criterion.
     (0x021ffd5c, 0x02202000),  # Equipment item details.
     (0x0220ba68, 0x0220bdac),  # Empty inventory messages.
     (0x0220e0f8, 0x0220e564),  # Inventory list titles and sort heading.
