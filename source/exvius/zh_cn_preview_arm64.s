@@ -11,6 +11,7 @@ b teller_name_column_patch
 @MST_TEXT_ENTRY@
 @UNIT_UI_ENTRY@
 @SORT_SPRITE_ENTRY@
+@VORTEX_TITLE_ENTRY@
 @OPTIONS_ENTRIES@
 
 // At the end of LocalizationEnum's constructor, reuse its temporary LangSchema.
@@ -223,6 +224,10 @@ br x8
 @OPTIONS_CODE@
 @SORT_SPRITE_CODE@
 @BATTLE_CODE@
+vortex_texture_basename:
+.asciz "home_animation.png"
+vortex_title_key:
+.asciz "res_spd_title.png"
 preference_name:
 .asciz "LANGUAGE_SIMPLIFIED_CHINESE"
 language_code:

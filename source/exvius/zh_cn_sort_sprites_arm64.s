@@ -200,6 +200,8 @@ mov x20, x10
 bl stock_sort_frame
 mov x19, x0
 cbz x19, return_sort_frame
+mov x24, xzr
+read_ui_tile_catalog:
 adrp x21, #@SORT_SPRITE_PAGE@
 add x21, x21, #@SORT_SPRITE_OFFSET@
 ldr w23, [x21]
@@ -225,6 +227,7 @@ cbnz w23, validate_sort_frame
 ldr w8, [x22, #32]
 cbz w8, return_sort_frame // No Chinese pixels to restore.
 validate_sort_frame:
+cbnz x24, validate_ui_texture
 ldrb w8, [x19, #0x58] // SpriteFrame::_rotated
 cbnz w8, return_sort_frame
 ldp x8, x9, [x19, #0x48] // SpriteFrame::_rectInPixels
@@ -236,6 +239,7 @@ mov x0, x19
 bl #0x02a8b2a0 // SpriteFrame::getTexture()
 cbz x0, return_sort_frame
 mov x24, x0
+validate_ui_texture:
 ldr w8, [x24, #0x24] // Texture2D pixel format
 cmp w8, #2 // RGBA8888
 b.ne return_sort_frame
@@ -299,3 +303,38 @@ ret
 stock_sort_frame:
 sub sp, sp, #0x70
 b #0x02a8f074
+
+// SpriteStudio loads this atlas without going through SpriteFrameCache.
+// Keep the original texture and animation and update only the named title tile.
+localize_vortex_title:
+stp x29, x30, [sp, #-80]!
+mov x29, sp
+stp x19, x20, [sp, #16]
+stp x21, x22, [sp, #32]
+stp x23, x24, [sp, #48]
+str x25, [sp, #64]
+mov x20, x1
+bl #0x01f39248
+mov x19, x0
+cbz x19, return_sort_frame
+ldrb w9, [x20]
+ldp x10, x11, [x20, #8]
+lsr x12, x9, #1
+tst w9, #1
+add x0, x20, #1
+csel x0, x11, x0, ne
+csel x9, x10, x12, ne
+subs x9, x9, #18
+b.lo return_sort_frame
+add x0, x0, x9
+b.eq match_vortex_texture
+ldurb w10, [x0, #-1]
+cmp w10, #47
+b.ne return_sort_frame
+match_vortex_texture:
+adr x1, vortex_texture_basename
+bl #0x0130e4b0 // strcmp
+cbnz w0, return_sort_frame
+adr x20, vortex_title_key
+mov x24, x19
+b read_ui_tile_catalog

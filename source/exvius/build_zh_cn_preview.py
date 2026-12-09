@@ -316,6 +316,7 @@ def pack_sort_sprites(path):
                                 r'|thenumberof_(?:area|stage)|campaign_(?:rank|stamina)'
                                 r'|mypage_icon_(?:dailyreward|eg)[12]|rule_icon[12]'
                                 r'|mypage_(?:craft|expedition|summon)[123]'
+                                r'|res_spd_title'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
@@ -374,6 +375,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     source = source.replace('@MST_TEXT_ENTRY@', 'b mst_text_lookup' if mst_text else '')
     source = source.replace('@UNIT_UI_ENTRY@', 'b options_batch_named' if unit_ui else '')
     source = source.replace('@SORT_SPRITE_ENTRY@', 'b localize_sort_frame' if sort_sprites else '')
+    source = source.replace('@VORTEX_TITLE_ENTRY@', 'b localize_vortex_title' if sort_sprites else '')
     text = dict(options_text or {})
     for key, value in [*(navigation_text or {}).items(), *(npc_names or {}).items(), *(mst_text or {}).items(),
                        *(unit_ui or {}).items()]:
@@ -475,6 +477,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         entries.append((0x01a453b8, 'b #0x01344130', 'b', 'localize named layout captions'))
     if sort_sprites:
         entries.append((0x02a8f070, 'sub sp, sp, #0x70', 'b', 'localize approved UI sprite frames'))
+        entries.append((0x01ee51d4, 'bl #0x01f39248', 'bl', 'localize the home Vortex title'))
     for index, (address, instruction, branch, purpose) in enumerate(entries):
         offset = code_offset(text_segments, address, 4)
         old = assemble(assembler, instruction, address)
