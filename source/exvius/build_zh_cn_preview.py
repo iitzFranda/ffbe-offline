@@ -97,6 +97,8 @@ UNIT_UI_CODE_RANGES = (
     (0x0222f3d0, 0x0222f674),  # Material filter bottom buttons.
     (0x0226ce58, 0x0226d6a4),  # Challenge panel navigation.
     (0x0226df20, 0x0226e3e0),  # Challenge panel reward headings.
+    (0x02276890, 0x02277690),  # Companion list title and active sort criterion.
+    (0x02277f4c, 0x02278e20),  # Companion selection alternatives.
     (0x0236912c, 0x0236948c),  # Mission departure carried items heading.
     (0x023694e4, 0x0236a554),  # Mission departure companion.
     (0x0236c980, 0x0236d478),  # Mission departure item list.
@@ -211,6 +213,7 @@ def pack_sort_sprites(path):
                                 r'|battlenum_(?:battle|turn)|escape_icon[12]'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo)'
                                 r'|quest_tab_mission_[12]|quest_mission_(?:cleared|achieving)'
+                                r'|quest_tab_(?:favorite|(?:event|enemy)(?:1st|2nd))_[12]'
                                 r'|(?:home|sp_dungeon)_icon[12]|largebutton_label_departure'
                                 r'|party_(?:load|save)_icon[12]'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
