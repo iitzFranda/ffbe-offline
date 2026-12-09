@@ -71,6 +71,10 @@ NAVIGATION_CODE_RANGES = (
     (0x021b2338, 0x021b233c),  # Community event time remaining label.
     (0x0211fa0c, 0x0211fb0c),  # Summon heading.
     (0x02122ac0, 0x02122adc),  # Empty summons list message.
+    (0x0213a978, 0x0213a97c),  # Step-up summon currency label.
+    (0x0213aeb4, 0x0213aeb8),  # Step-up summon owned count.
+    (0x02140e78, 0x02140e7c),  # Summon detail ticket possession.
+    (0x0214284c, 0x02142850),  # Summon detail item possession.
     (0x021fa6e4, 0x021fb280),  # Items page and heading.
     (0x0228e424, 0x0228e964),  # Town menu confirmation dialogs.
     (0x022bdac8, 0x022bf74c),  # Main menu and heading.
@@ -316,7 +320,7 @@ def pack_sort_sprites(path):
                                 r'|largebutton_label_(?:commentedit|changename|setemblem)'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
-                                r'|achievedetail|rewards|set|medals|complete|current)'
+                                r'|achievedetail|rewards|set|medals|complete|current|percentage)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?|rankbonus)'
                                 r'|quest_raid_(?:full|hp|info|levelbonus|lv|orbcost(?:_large)?|stamina_large)'
                                 r'|raid_gacha_icon[12]'
