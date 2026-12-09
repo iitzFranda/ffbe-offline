@@ -71,6 +71,15 @@ FOOTER_SPRITE_SITES = (
     0x02094ce0, 0x02094d10,  # Friends.
 )
 SUMMON_TAB_FRAME_SITES = (0x02123d20, 0x02123d58, 0x02123d78, 0x02123da8, 0x02123de4, 0x02123e04)
+UNIT_UI_CODE_RANGES = (
+    (0x021ffd5c, 0x02202000),  # Equipment item details.
+    (0x02210ba0, 0x02211830),  # Item slot frame and caption.
+    (0x025c2e54, 0x025c4e5c),  # Shared unit header.
+    (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
+    (0x025f323c, 0x025fa9c0),  # Detailed unit statistics.
+    (0x0260c764, 0x0260ca38),  # Unit equipment slot content.
+    (0x026a8e90, 0x026ad330),  # Unit menu and selection popup.
+)
 
 
 def assemble(assembler, source, address):
@@ -87,7 +96,7 @@ def byte_directive(data):
                      for start in range(0, len(data), 24))
 
 
-def read_catalog(path):
+def read_catalog(path, max_bytes=1024):
     if path is None:
         return {}
     text = json.loads(path.read_text(encoding='utf-8'))
@@ -96,7 +105,7 @@ def read_catalog(path):
     for key, value in text.items():
         if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_. -]{0,95}', key):
             raise ValueError(f'Invalid UI text key: {key}')
-        if not isinstance(value, str) or not value or '\0' in value or len(value.encode('utf-8')) > 1024:
+        if not isinstance(value, str) or not value or '\0' in value or len(value.encode('utf-8')) > max_bytes:
             raise ValueError(f'Invalid UI text value for {key}')
     notice = text.get('LANGUAGE_NOTICE')
     if notice is not None and (notice.count('%s') != 1 or '%' in notice.replace('%s', '')
@@ -108,13 +117,21 @@ def read_catalog(path):
 def encode_catalog(text):
     # Each row stores two lengths followed by the key and its NUL-terminated value.
     rows = bytearray()
-    for key, value in sorted(text.items()):
+    index = []
+    for ordinal, (key, value) in enumerate(sorted(text.items())):
         key_bytes = key.encode('ascii')
         value_bytes = value.encode('utf-8')
+        hashed = 0xcbf29ce484222325
+        for byte in key_bytes:
+            hashed = ((hashed ^ byte) * 0x100000001b3) & 0xffffffffffffffff
+        index.append((hashed, len(rows), ordinal))
         rows.extend(struct.pack('<HH', len(key_bytes), len(value_bytes)))
         rows.extend(key_bytes + value_bytes + b'\0')
     rows.extend(b'\0\0')
-    return rows
+    if len({entry[0] for entry in index}) != len(index):
+        raise ValueError('Two text catalog keys have the same hash')
+    directory = struct.pack('<II', len(index), 0)
+    return directory + b''.join(struct.pack('<QII', *entry) for entry in sorted(index)), rows
 
 
 def code_offset(segments, address, size):
@@ -141,7 +158,7 @@ def ui_call_sites(library, segments, ranges, targets):
 
 
 def patch_library(original, options_text=None, navigation_text=None, story_column=None, battle_dialogue=False,
-                  npc_names=None):
+                  npc_names=None, mst_text=None, unit_ui=None):
     if hashlib.sha256(original).hexdigest() != LIB_HASH:
         raise ValueError('The native library differs from the supported v0.1.93 build')
 
@@ -173,13 +190,18 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     battle_code = read_assembly(ASSEMBLY.with_name('zh_cn_battle_arm64.s')) if battle_dialogue else ''
     source = source.replace('@BATTLE_CODE@', battle_code)
     source = source.replace('@NPC_NAME_ENTRY@', 'b npc_name_lookup' if npc_names else '')
+    source = source.replace('@MST_TEXT_ENTRY@', 'b mst_text_lookup' if mst_text else '')
+    source = source.replace('@UNIT_UI_ENTRY@', 'b options_batch_named' if unit_ui else '')
     text = dict(options_text or {})
-    for key, value in [*(navigation_text or {}).items(), *(npc_names or {}).items()]:
+    for key, value in [*(navigation_text or {}).items(), *(npc_names or {}).items(), *(mst_text or {}).items(),
+                       *(unit_ui or {}).items()]:
         if key in text and text[key] != value:
             raise ValueError(f'Conflicting UI translations for {key}')
         text[key] = value
 
     entry_labels = OPTIONS_ENTRY_LABELS + (NAVIGATION_ENTRY_LABELS if navigation_text else ())
+    if unit_ui:
+        entry_labels += ('unit_layout_caption',)
     if text:
         state_header = next(offset for offset in load_headers if PROGRAM_HEADER.unpack_from(original, offset)[:4] ==
                             (1, 6, 0x03de4000, 0x04710000))
@@ -188,20 +210,25 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             raise ValueError('The UI catalog requires the verified final writable segment')
         state_offset = (state_memsize + 7) & ~7
         # An initialization guard followed by one 24-byte libc++ string per key.
-        catalog_offset = state_offset + 8 + 24 * len(text)
-        catalog = encode_catalog(text)
+        index_offset = state_offset + 8 + 24 * len(text)
+        index, catalog = encode_catalog(text)
+        catalog_offset = index_offset + len(index)
         size = catalog_offset + len(catalog)
         # Preserve the existing zero-filled memory and store the catalog outside the code padding.
-        patched.extend(bytes(catalog_offset - state_filesize))
+        patched.extend(bytes(index_offset - state_filesize))
+        patched.extend(index)
         patched.extend(catalog)
         struct.pack_into('<QQ', patched, state_header + 32, size, size)
         state_address = state_start + state_offset
         catalog_address = state_start + catalog_offset
+        index_address = state_start + index_offset
         source = source.replace('@OPTIONS_ENTRIES@', '\n'.join(f'b {name}' for name in entry_labels))
         source = source.replace('@OPTIONS_INITIALIZE@', 'bl initialize_options_text')
         options_source = (read_assembly(OPTIONS_ASSEMBLY)
                           .replace('@OPTIONS_STATE_PAGE@', hex(state_address & ~0xfff))
                           .replace('@OPTIONS_STATE_OFFSET@', hex(state_address & 0xfff))
+                          .replace('@UI_INDEX_PAGE@', hex(index_address & ~0xfff))
+                          .replace('@UI_INDEX_OFFSET@', hex(index_address & 0xfff))
                           .replace('@UI_CATALOG_PAGE@', hex(catalog_address & ~0xfff))
                           .replace('@UI_CATALOG_OFFSET@', hex(catalog_address & 0xfff)))
         options_code, data_label, options_data = options_source.partition('\noptions_caption_font:')
@@ -237,24 +264,35 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         entries.append((0x01cde784, 'mov x0, x20', 'b', 'select the battle dialogue language'))
     if npc_names:
         entries.append((0x01d02d60, 'bl #0x01326670', 'bl', 'select localized dialogue NPC names'))
+    if mst_text:
+        entries.append((0x041b957c, 'stp x29, x30, [sp, #-0x20]!', 'b', 'select localized item and unit data'))
+    if unit_ui:
+        entries.append((0x01a453b8, 'b #0x01344130', 'b', 'localize named layout captions'))
     for index, (address, instruction, branch, purpose) in enumerate(entries):
+        offset = code_offset(text_segments, address, 4)
         old = assemble(assembler, instruction, address)
-        if original[address:address + 4] != old:
+        if original[offset:offset + 4] != old:
             raise ValueError(f'Unexpected instruction for {purpose} at {address:#x}')
         destination = patch_virtual + index * 4
         code = f'{branch} #{destination:#x}' if branch in ('bl', 'b') else branch
-        patched[address:address + 4] = assemble(assembler, code, address)
+        patched[offset:offset + 4] = assemble(assembler, code, address)
 
     if text:
         ui_entries = {name: patch_virtual + index * 4 for index, name in enumerate(entry_labels, start=len(entries))}
         targets = {GAME_SCENE_GET_TEXT: 'options_get_text', GAME_SPRITE_FROM_FRAME: 'options_sprite',
                    LAYOUT_SPRITE_FROM_FRAME: 'options_batch_frame', LAYOUT_SPRITE_FROM_NAME: 'options_batch_named'}
         ranges = OPTIONS_CODE_RANGES if options_text else ()
+        if unit_ui:
+            ranges += UNIT_UI_CODE_RANGES
         if navigation_text:
             ranges += NAVIGATION_CODE_RANGES
             targets[TEXT_MANAGER_GET_TEXT] = 'navigation_text_manager'
         for address, offset, name in ui_call_sites(original, text_segments, ranges, targets):
             patched[offset:offset + 4] = assemble(assembler, f'bl #{ui_entries[name]:#x}', address)
+        if unit_ui:
+            layout_target = {0x013621c0: 'unit_layout_caption'}
+            for address, offset, name in ui_call_sites(original, text_segments, UNIT_UI_CODE_RANGES, layout_target):
+                patched[offset:offset + 4] = assemble(assembler, f'bl #{ui_entries[name]:#x}', address)
         back_hook = 'options_batch_named' if navigation_text else 'options_back_sprite'
         specific_sites = [
             (0x01e8064c, 'bl', LAYOUT_SPRITE_FROM_NAME, back_hook),
@@ -367,6 +405,10 @@ def build_apk(args):
     options_text = read_catalog(args.options_text)
     navigation_text = read_catalog(args.navigation_text)
     npc_names = read_catalog(args.npc_names)
+    mst_text = read_catalog(args.mst_text, max_bytes=8192)
+    unit_ui = read_catalog(args.unit_ui)
+    if any(not name.startswith('MST_') for name in mst_text):
+        raise ValueError('The master text catalogue can only contain MST keys')
     if any(not re.fullmatch(r'MST_NPC_NAME_[0-9]+', name) for name in npc_names):
         raise ValueError('The dialogue NPC catalogue can only contain NPC name keys')
     zipalign = args.build_tools / ('zipalign.exe' if os.name == 'nt' else 'zipalign')
@@ -387,7 +429,8 @@ def build_apk(args):
                 contents = source.read(member)
                 if member.filename == LIB_ENTRY:
                     contents = patch_library(contents, options_text, navigation_text, args.story_column,
-                                             battle_dialogue=args.battle_patch is not None, npc_names=npc_names)
+                                             battle_dialogue=args.battle_patch is not None, npc_names=npc_names,
+                                             mst_text=mst_text, unit_ui=unit_ui)
                 elif args.story_patch and member.filename == BOOTSTRAP_DEX:
                     contents = bootstrap_dex
                 output.writestr(member, contents)
@@ -418,6 +461,8 @@ def main():
     parser.add_argument('--story-patch', type=Path, help='Local TAR containing patched r39 story CPKs')
     parser.add_argument('--battle-patch', type=Path, help='Local bilingual r39 battle dialogue DAT')
     parser.add_argument('--npc-names', type=Path, help='Local Simplified Chinese dialogue NPC catalogue')
+    parser.add_argument('--mst-text', type=Path, help='Local Simplified Chinese master text catalogue')
+    parser.add_argument('--unit-ui', type=Path, help='Simplified Chinese unit detail and equipment captions')
     parser.add_argument('--android-jar', type=Path, help='Android SDK platform android.jar for a bundled story build')
     parser.add_argument('--apktool', type=Path, help='apktool 3.0.3 JAR for a bundled story build')
     parser.add_argument('--javac', default='javac', help='Path to the Java compiler for a bundled story build')

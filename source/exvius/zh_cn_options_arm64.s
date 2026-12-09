@@ -52,6 +52,14 @@ cbnz x0, return_options_text
 ldp x0, x30, [sp], #16
 b #0x01326670
 
+mst_text_lookup:
+stp x0, x30, [sp, #-16]!
+bl find_options_text
+cbnz x0, return_options_text
+ldp x0, x30, [sp], #16
+stp x29, x30, [sp, #-0x20]!
+b #0x041b9580
+
 // x1 points to the lookup key. Leave it intact for the original call on a miss.
 find_options_text:
 cbz x1, no_options_text
@@ -60,8 +68,6 @@ ldr x9, [x9, #0xb70]
 ldr w9, [x9, #0x160]
 cmp w9, #2
 b.ne no_options_text
-adrp x12, #@UI_CATALOG_PAGE@
-add x12, x12, #@UI_CATALOG_OFFSET@
 adrp x13, #@OPTIONS_STATE_PAGE@
 add x13, x13, #@OPTIONS_STATE_OFFSET@
 ldarb w9, [x13]
@@ -71,33 +77,62 @@ ldrb w9, [x1]
 tbnz w9, #0, long_options_key
 lsr w10, w9, #1
 add x11, x1, #1
-b find_options_key
+b hash_options_key
 long_options_key:
 ldp x10, x11, [x1, #8]
+hash_options_key:
+cbz x10, no_options_text
+movz x14, #0x2325
+movk x14, #0x8422, lsl #16
+movk x14, #0x9ce4, lsl #32
+movk x14, #0xcbf2, lsl #48
+movz x15, #0x1b3
+movk x15, #0x100, lsl #32
+mov x16, xzr
+hash_options_byte:
+ldrb w9, [x11, x16]
+eor x14, x14, x9
+mul x14, x14, x15
+add x16, x16, #1
+cmp x16, x10
+b.lo hash_options_byte
+adrp x12, #@UI_INDEX_PAGE@
+add x12, x12, #@UI_INDEX_OFFSET@
+ldr w16, [x12], #8
+mov w15, wzr
 find_options_key:
-ldrh w14, [x12]
-cbz w14, no_options_text
-cmp x10, x14
-b.ne next_options_key
-add x15, x12, #4
+cmp w15, w16
+b.hs no_options_text
+add w17, w15, w16
+lsr w17, w17, #1
+add x9, x12, x17, lsl #4
+ldr x0, [x9]
+cmp x0, x14
+b.eq check_options_key
+csel w16, w17, w16, hi
+csinc w15, w15, w17, hi
+b find_options_key
+check_options_key:
+ldp w14, w15, [x9, #8]
+adrp x12, #@UI_CATALOG_PAGE@
+add x12, x12, #@UI_CATALOG_OFFSET@
+add x12, x12, x14
+ldrh w9, [x12]
+cmp x10, x9
+b.ne no_options_text
+add x12, x12, #4
 mov x16, xzr
 compare_options_key:
 ldrb w9, [x11, x16]
-ldrb w17, [x15, x16]
+ldrb w17, [x12, x16]
 cmp w9, w17
-b.ne next_options_key
+b.ne no_options_text
 add x16, x16, #1
 cmp x16, x10
 b.lo compare_options_key
-mov x0, x13
+add x15, x15, x15, lsl #1
+add x0, x13, x15, lsl #3
 ret
-next_options_key:
-ldrh w15, [x12, #2]
-add x12, x12, x14
-add x12, x12, x15
-add x12, x12, #5
-add x13, x13, #24
-b find_options_key
 no_options_text:
 mov x0, xzr
 ret
@@ -194,15 +229,23 @@ cmp x9, x10
 b.ne native_batch_named
 
 options_batch_named:
+mov x17, xzr
 adr x16, native_batch_named
 b options_batch_caption
 options_batch_frame:
+mov x17, xzr
 adr x16, native_batch_frame
+b options_batch_caption
+unit_layout_caption:
+mov w17, #1
+adr x16, native_unit_layout
 b options_batch_caption
 native_batch_named:
 b #0x01344130
 native_batch_frame:
 b #0x0130c080
+native_unit_layout:
+b #0x013621c0
 
 options_batch_caption:
 sub sp, sp, #96
@@ -210,12 +253,15 @@ stp x29, x30, [sp, #80]
 add x29, sp, #80
 stp x19, x20, [sp, #64]
 stp x21, x22, [sp, #48]
-str x0, [sp]
+stp x0, x1, [sp]
 mov x19, x16
 // The lookup is a leaf and only uses x0 and x9-x17.
+cbz x17, find_batch_caption
+mov x1, x0
+find_batch_caption:
 bl find_options_text
 mov x20, x0
-ldr x0, [sp]
+ldp x0, x1, [sp]
 blr x19
 mov x19, x0
 cbz x19, return_batch_caption

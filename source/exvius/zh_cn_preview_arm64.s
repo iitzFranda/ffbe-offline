@@ -8,6 +8,8 @@ b story_text_fallback
 b teller_name_column_patch
 @BATTLE_ENTRY@
 @NPC_NAME_ENTRY@
+@MST_TEXT_ENTRY@
+@UNIT_UI_ENTRY@
 @OPTIONS_ENTRIES@
 
 // At the end of LocalizationEnum's constructor, reuse its temporary LangSchema.
