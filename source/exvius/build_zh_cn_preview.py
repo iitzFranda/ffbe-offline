@@ -88,8 +88,11 @@ UNIT_UI_CODE_RANGES = (
     (0x0220eadc, 0x0220efb8),  # Inventory sell and sort/filter buttons.
     (0x02210ba0, 0x02211830),  # Item slot frame and caption.
     (0x02221ec8, 0x02222410),  # Equipment filter bottom buttons.
+    (0x02222b40, 0x02224c8c),  # Equipment rarity, type, element and ailment headings.
+    (0x02228078, 0x02228c58),  # Optimize equipment element headings.
     (0x0222a630, 0x0222a8d4),  # Item filter bottom buttons.
     (0x0222b52c, 0x0222ba74),  # Ability filter bottom buttons.
+    (0x0222c2a4, 0x0222dc80),  # Ability rarity, kind, type and element headings.
     (0x0222f3d0, 0x0222f674),  # Material filter bottom buttons.
     (0x0226ce58, 0x0226d6a4),  # Challenge panel navigation.
     (0x0226df20, 0x0226e3e0),  # Challenge panel reward headings.
@@ -100,11 +103,14 @@ UNIT_UI_CODE_RANGES = (
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
     (0x025f323c, 0x025fa9c0),  # Detailed unit statistics.
     (0x0260c764, 0x0260ca38),  # Unit equipment slot content.
+    (0x02611fdc, 0x026122f8),  # Change equipment availability heading.
+    (0x02612de8, 0x02613104),  # Change ability availability heading.
     (0x0269424c, 0x026944fc),  # Unit list sort caption.
     (0x02697d3c, 0x02697de0),  # Owned unit list heading.
     (0x0269b0fc, 0x0269c218),  # Unit filter bottom controls.
     (0x0269de28, 0x026a60a4),  # Unit filter section headings.
     (0x026a8e90, 0x026ad330),  # Unit menu and selection popup.
+    (0x02719800, 0x02719e30),  # Vision card element resistance heading.
 )
 
 
