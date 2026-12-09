@@ -315,12 +315,21 @@ b #0x02a8f074
 // SpriteStudio loads this atlas without going through SpriteFrameCache.
 // Keep the original texture and animation and update only the named title tile.
 localize_vortex_title:
+mov w8, wzr
+b localize_named_texture
+
+// Summon buttons are individual PNGs. Match their basename inside the
+// catalogue and update the native texture without changing its geometry.
+localize_summon_button:
+mov w8, #1
+localize_named_texture:
 stp x29, x30, [sp, #-80]!
 mov x29, sp
 stp x19, x20, [sp, #16]
 stp x21, x22, [sp, #32]
 stp x23, x24, [sp, #48]
 str x25, [sp, #64]
+mov w25, w8
 mov x20, x1
 bl #0x01f39248
 mov x19, x0
@@ -332,6 +341,7 @@ tst w9, #1
 add x0, x20, #1
 csel x0, x11, x0, ne
 csel x9, x10, x12, ne
+cbnz w25, find_button_basename
 subs x9, x9, #18
 b.lo return_sort_frame
 add x0, x0, x9
@@ -344,5 +354,19 @@ adr x1, vortex_texture_basename
 bl #0x0130e4b0 // strcmp
 cbnz w0, return_sort_frame
 adr x20, vortex_title_key
+mov x24, x19
+b read_ui_tile_catalog
+
+find_button_basename:
+add x20, x0, x9
+button_basename_scan:
+cmp x20, x0
+b.eq match_button_texture
+ldurb w10, [x20, #-1]
+cmp w10, #47
+b.eq match_button_texture
+sub x20, x20, #1
+b button_basename_scan
+match_button_texture:
 mov x24, x19
 b read_ui_tile_catalog

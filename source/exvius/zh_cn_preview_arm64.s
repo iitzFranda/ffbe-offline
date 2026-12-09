@@ -12,6 +12,7 @@ b teller_name_column_patch
 @UNIT_UI_ENTRY@
 @SORT_SPRITE_ENTRY@
 @VORTEX_TITLE_ENTRY@
+@SUMMON_BUTTON_ENTRY@
 @OPTIONS_ENTRIES@
 
 // At the end of LocalizationEnum's constructor, reuse its temporary LangSchema.

@@ -330,6 +330,8 @@ def pack_sort_sprites(path):
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?|rankbonus)'
                                 r'|quest_raid_(?:full|hp|info|levelbonus|lv|orbcost(?:_large)?|stamina_large)'
                                 r'|raid_gacha_icon[12]'
+                                r'|gacha_btn_(?:a_(?:default|multi)|c_(?:default|multi)'
+                                r'|n2?|n_default_[lr]|r|r_default_[lr]|r_ticket)_[12]'
                                 r'|thenumberof_(?:area|stage)|campaign_(?:rank|stamina)'
                                 r'|mypage_icon_(?:dailyreward|eg)[12]|rule_icon[12]'
                                 r'|mypage_(?:craft|expedition|summon)[123]'
@@ -393,6 +395,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     source = source.replace('@UNIT_UI_ENTRY@', 'b options_batch_named' if unit_ui else '')
     source = source.replace('@SORT_SPRITE_ENTRY@', 'b localize_sort_frame' if sort_sprites else '')
     source = source.replace('@VORTEX_TITLE_ENTRY@', 'b localize_vortex_title' if sort_sprites else '')
+    source = source.replace('@SUMMON_BUTTON_ENTRY@', 'b localize_summon_button' if sort_sprites else '')
     text = dict(options_text or {})
     for key, value in [*(navigation_text or {}).items(), *(npc_names or {}).items(), *(mst_text or {}).items(),
                        *(unit_ui or {}).items()]:
@@ -499,6 +502,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     if sort_sprites:
         entries.append((0x02a8f070, 'sub sp, sp, #0x70', 'b', 'localize approved UI sprite frames'))
         entries.append((0x01ee51d4, 'bl #0x01f39248', 'bl', 'localize the home Vortex title'))
+        summon_button_entry = patch_virtual + len(entries) * 4
+        entries.append((0x02144718, 'bl #0x01f39248', 'bl', 'localize the summon button'))
     for index, (address, instruction, branch, purpose) in enumerate(entries):
         offset = code_offset(text_segments, address, 4)
         old = assemble(assembler, instruction, address)
@@ -507,6 +512,13 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         destination = patch_virtual + index * 4
         code = f'{branch} #{destination:#x}' if branch in ('bl', 'b') else branch
         patched[offset:offset + 4] = assemble(assembler, code, address)
+
+    if sort_sprites:
+        for address in (0x02144758, 0x02134798, 0x021347d8):
+            offset = code_offset(text_segments, address, 4)
+            if original[offset:offset + 4] != assemble(assembler, 'bl #0x01f39248', address):
+                raise ValueError(f'Unexpected summon button texture call at {address:#x}')
+            patched[offset:offset + 4] = assemble(assembler, f'bl #{summon_button_entry:#x}', address)
 
     if quest_entry is not None:
         for index, address in enumerate((0x0255402c, 0x025540cc)):
