@@ -98,6 +98,8 @@ UNIT_UI_CODE_RANGES = (
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
     (0x025f323c, 0x025fa9c0),  # Detailed unit statistics.
     (0x0260c764, 0x0260ca38),  # Unit equipment slot content.
+    (0x0269b0fc, 0x0269c218),  # Unit filter bottom controls.
+    (0x0269de28, 0x026a60a4),  # Unit filter section headings.
     (0x026a8e90, 0x026ad330),  # Unit menu and selection popup.
 )
 
@@ -184,8 +186,8 @@ def pack_sort_sprites(path):
     record = struct.Struct('<4f2H5IQ')
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
-        if not isinstance(frames, dict) or not 1 <= len(frames) <= 128:
-            raise ValueError('Expected between 1 and 128 UI frames')
+        if not isinstance(frames, dict) or not 1 <= len(frames) <= 256:
+            raise ValueError('Expected between 1 and 256 UI frames')
         table = bytearray(struct.pack('<II', len(frames), 0))
         payload_base = len(table) + len(frames) * record.size
         pixels = bytearray()
@@ -197,7 +199,7 @@ def pack_sort_sprites(path):
                                 r'|quest_tab_mission_[12]|quest_mission_(?:cleared|achieving)'
                                 r'|(?:home|sp_dungeon)_icon[12]|largebutton_label_departure'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
-                                r'|minibutton_label_(?:sortfilter|filtering)'
+                                r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
