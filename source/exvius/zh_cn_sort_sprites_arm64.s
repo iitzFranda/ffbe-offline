@@ -29,6 +29,18 @@ movz w11, #0x696d // "midd"
 movk w11, #0x6464, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6f68 // "home"
+movk w11, #0x656d, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x7073 // "sp_d"
+movk w11, #0x645f, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x616c // "larg"
+movk w11, #0x6772, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 cmp x9, #8
 b.lo stock_sort_frame
 movz w11, #0x7571 // "ques"
@@ -58,6 +70,18 @@ cmp w12, w11
 b.eq search_ui_frames
 movz w11, #0x5f74 // "t_mi"
 movk w11, #0x696d, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x5f74 // "t_le"
+movk w11, #0x656c, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x5f74 // "t_wa"
+movk w11, #0x6177, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x5f74 // "t_st"
+movk w11, #0x7473, lsl #16
 cmp w12, w11
 b.ne stock_sort_frame
 b search_ui_frames
