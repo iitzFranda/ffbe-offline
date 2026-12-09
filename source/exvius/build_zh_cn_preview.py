@@ -64,6 +64,11 @@ NAVIGATION_CODE_RANGES = (
     (0x0219954c, 0x02199588),  # Vortex heading.
     (0x0219ed98, 0x0219edb4),  # Empty Vortex dungeon list.
     (0x021a7db4, 0x021a7ddc),  # Empty Vortex mission list.
+    (0x021ad218, 0x021ad21c),  # Raid level countdown heading.
+    (0x021ad328, 0x021ad32c),  # Raid time remaining label.
+    (0x021af574, 0x021af578),  # Wave battle time remaining label.
+    (0x021b0490, 0x021b0494),  # Challenge event time remaining label.
+    (0x021b2338, 0x021b233c),  # Community event time remaining label.
     (0x0211fa0c, 0x0211fb0c),  # Summon heading.
     (0x02122ac0, 0x02122adc),  # Empty summons list message.
     (0x021fa6e4, 0x021fb280),  # Items page and heading.
