@@ -178,7 +178,8 @@ def pack_sort_sprites(path):
         payload_base = len(table) + len(frames) * record.size
         pixels = bytearray()
         for name, frame in sorted(frames.items()):
-            if not re.fullmatch(r'(?:sort_|unit_equip_category_)[a-z0-9_]+\.png', name):
+            if not re.fullmatch(r'(?:sort_[a-z0-9_]+|unit_equip_category_[a-z0-9_]+'
+                                r'|battle_com_[a-z]+_btn[12]|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
             left, top, width, height = frame['rect']
             atlas_width, atlas_height = frame['atlas']
@@ -525,7 +526,7 @@ def main():
     parser.add_argument('--mst-text', type=Path, help='Local Simplified Chinese master text catalogue')
     parser.add_argument('--unit-ui', type=Path, help='Simplified Chinese unit detail and equipment captions')
     parser.add_argument('--sort-sprites', '--ui-sprites', type=Path,
-                        help='Local bundle of matched English and Chinese sorting and equipment sprites')
+                        help='Local bundle of matched English and Chinese UI sprites')
     parser.add_argument('--android-jar', type=Path, help='Android SDK platform android.jar for a bundled story build')
     parser.add_argument('--apktool', type=Path, help='apktool 3.0.3 JAR for a bundled story build')
     parser.add_argument('--javac', default='javac', help='Path to the Java compiler for a bundled story build')

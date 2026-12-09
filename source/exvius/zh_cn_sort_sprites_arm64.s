@@ -17,8 +17,16 @@ movz w11, #0x6f73 // "sort"
 movk w11, #0x7472, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x7665 // "even"
+movk w11, #0x6e65, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 cmp x9, #8
 b.lo stock_sort_frame
+movz w11, #0x6162 // "batt"
+movk w11, #0x7474, lsl #16
+cmp w12, w11
+b.eq check_battle_frame_key
 movz w11, #0x6e75 // "unit"
 movk w11, #0x7469, lsl #16
 cmp w12, w11
@@ -26,6 +34,14 @@ b.ne stock_sort_frame
 ldr w12, [x10, #4]
 movz w11, #0x655f // "_equ"
 movk w11, #0x7571, lsl #16
+cmp w12, w11
+b.ne stock_sort_frame
+b search_ui_frames
+
+check_battle_frame_key:
+ldr w12, [x10, #4]
+movz w11, #0x656c // "le_c"
+movk w11, #0x635f, lsl #16
 cmp w12, w11
 b.ne stock_sort_frame
 
@@ -100,6 +116,14 @@ cmp w9, w25
 ccmp x10, x24, #0, eq
 b.ne return_sort_frame
 upload_sort_tile:
+// The atlas loader can leave eight-byte unpack alignment. These RGBA tiles
+// are tightly packed, including odd-width frames such as the battle reload.
+mov w0, #0x0cf5 // GL_UNPACK_ALIGNMENT
+add x1, sp, #72
+bl #0x01330f10 // glGetIntegerv
+mov w0, #0x0cf5
+mov w1, #4
+bl #0x01338110 // glPixelStorei
 ldp w8, w9, [x22, #24]
 cmp w23, #0
 csel w8, w9, w8, ne
@@ -112,7 +136,11 @@ fcvtzs w4, s2
 fcvtzs w5, s3
 mov x0, x24
 bl #0x02b1753c // Texture2D::updateWithData
-cbz w0, return_sort_frame
+mov w20, w0
+mov w0, #0x0cf5
+ldr w1, [sp, #72]
+bl #0x01338110 // glPixelStorei
+cbz w20, return_sort_frame
 stp w23, w25, [x22, #32]
 str x24, [x22, #40]
 return_sort_frame:
