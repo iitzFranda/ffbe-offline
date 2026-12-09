@@ -85,6 +85,10 @@ NAVIGATION_CODE_RANGES = (
     (0x0213aeb4, 0x0213aeb8),  # Step-up summon owned count.
     (0x02140e78, 0x02140e7c),  # Summon detail ticket possession.
     (0x0214284c, 0x02142850),  # Summon detail item possession.
+    (0x021685ac, 0x021685b0),  # Ticket summon confirmation count.
+    (0x0216bc0c, 0x0216bc10),  # Ticket inventory row label.
+    (0x0216c0dc, 0x0216c0e0),  # Empty ticket inventory.
+    (0x0216c370, 0x0216c374),  # Ticket inventory heading.
     (0x0219197c, 0x02191980),  # Drop rates WebView heading.
     (0x021fa6e4, 0x021fb280),  # Items page and heading.
     (0x0228e424, 0x0228e964),  # Town menu confirmation dialogs.
