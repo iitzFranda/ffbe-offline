@@ -106,6 +106,9 @@ UNIT_UI_CODE_RANGES = (
     (0x020a93a8, 0x020aa17c),  # Recipe quantity and source hints.
     (0x020ab46c, 0x020ab658),  # Forge list sort heading.
     (0x020b1860, 0x020b1904),  # Empty recipe list.
+    (0x020b44c8, 0x020b5808),  # Crafting confirmation.
+    (0x020b81b4, 0x020b8be0),  # Common recipe detail.
+    (0x020b9584, 0x020ba7b4),  # Recipe material list and currency.
     (0x020bbab0, 0x020bd40c),  # Recipe list counts and availability.
     (0x020bd5d4, 0x020bdb4c),  # Refreshed recipe availability.
     (0x020bf3e0, 0x020bff84),  # Equipment recipe filters.
@@ -478,6 +481,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             specific_sites.append((0x0220ed50, 'bl', 0x0137bc70, 'inventory_refresh_caption'))
             specific_sites.extend((address, 'bl', GAME_SCENE_GET_TEXT, 'options_get_text')
                                   for address in (0x020302ec, 0x02030758))
+            specific_sites.append((0x01ab039c, 'bl', TEXT_MANAGER_GET_TEXT, 'options_text_manager'))
         if options_text:
             specific_sites.extend((
                 (0x0233e9c8, 'b', LAYOUT_SPRITE_FROM_NAME, 'options_batch_named'),
