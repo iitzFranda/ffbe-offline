@@ -258,7 +258,7 @@ def pack_sort_sprites(path):
                                 r'|unit_btn9_text_(?:all|buttlesupport|statussupport|special|magic)_[12]'
                                 r'|battle_com_[a-z]+_btn[12]|battle_list_return_btn[12]'
                                 r'|battlenum_(?:battle|turn)|escape_icon[12]'
-                                r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo)'
+                                r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward)'
                                 r'|quest_tab_mission_[12]|quest_mission_(?:cleared|achieving)'
                                 r'|quest_tab_(?:favorite|(?:event|enemy)(?:1st|2nd))_[12]'
                                 r'|(?:home|sp_dungeon)_icon[12]|largebutton_label_departure'
@@ -270,7 +270,7 @@ def pack_sort_sprites(path):
                                 r'|largebutton_label_(?:commentedit|changename|setemblem)'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
-                                r'|achievedetail|rewards|set)'
+                                r'|achievedetail|rewards|set|medals)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?)'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
