@@ -81,6 +81,7 @@ NAVIGATION_CODE_RANGES = (
     (0x0253ceac, 0x0253e54c),  # Quest progress and reward labels.
     (0x0253e54c, 0x0253fa90),  # Daily quest progress and reward labels.
     (0x02542a94, 0x02542b94),  # Quest list heading.
+    (0x02544628, 0x02544ec0),  # Quest reward delivery note.
     (0x0254dbac, 0x0254dcac),  # Quest menu heading.
     (0x026e7630, 0x026e77dc),  # Party heading.
     (0x026e7ec0, 0x026e8844),  # Units menu layout.
@@ -290,6 +291,7 @@ def pack_sort_sprites(path):
                                 r'|battlenum_(?:battle|turn)|escape_icon[12]'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
                                 r'|middlebutton_label_(?:buy|detail|trade)_town'
+                                r'|middlebutton_red_label_(?:details|receivingreward)'
                                 r'|quest_tab_mission_[12]|quest_mission_(?:cleared|achieving)'
                                 r'|quest_tab_(?:favorite|(?:event|enemy)(?:1st|2nd))_[12]'
                                 r'|(?:home|sp_dungeon)_icon[12]|largebutton_label_departure'
