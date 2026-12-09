@@ -65,6 +65,14 @@ movz w11, #0x6170 // "part"
 movk w11, #0x7472, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6f6e // "norm"
+movk w11, #0x6d72, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x7261 // "aren"
+movk w11, #0x6e65, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x6f74 // "town"
 movk w11, #0x6e77, lsl #16
 cmp w12, w11
@@ -114,6 +122,10 @@ cmp w12, w11
 b.eq search_ui_frames
 movz w11, #0x655f // "_equ"
 movk w11, #0x7571, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x705f // "_par"
+movk w11, #0x7261, lsl #16
 cmp w12, w11
 b.ne stock_sort_frame
 b search_ui_frames

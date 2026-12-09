@@ -95,6 +95,7 @@ UNIT_UI_CODE_RANGES = (
     (0x019d5218, 0x019d5558),  # Friend activity time display.
     (0x019edeac, 0x019eeb78),  # Common reward text formatter.
     (0x019f5fdc, 0x019f658c),  # Reward item and currency names.
+    (0x01aa02fc, 0x01aa05dc),  # Party preset default name.
     (0x01ff7c0c, 0x01ff9744),  # Record section headings.
     (0x01ff9800, 0x01ff9900),  # Records title.
     (0x01ffdd84, 0x01ffde84),  # Medal details title.
@@ -147,6 +148,13 @@ UNIT_UI_CODE_RANGES = (
     (0x022a7dc4, 0x022a947c),  # Town shop item details.
     (0x022acc98, 0x022ade20),  # Town shop recipe details.
     (0x022b0248, 0x022b0348),  # Town shop sell category header.
+    (0x023e93d8, 0x023e9fb4),  # Party preset availability.
+    (0x023ea6e4, 0x023ea8f0),  # Load preset confirmation.
+    (0x023eb6bc, 0x023eb81c),  # Save preset confirmation.
+    (0x023ed440, 0x023ed768),  # Party preset load result.
+    (0x023f0bd4, 0x023f0e78),  # Load party preset headings.
+    (0x023f0fec, 0x023f1508),  # Save party preset headings and empty notice.
+    (0x023f1bbc, 0x023f2d74),  # Party preset list.
     (0x0226df20, 0x0226e3e0),  # Challenge panel reward headings.
     (0x02276890, 0x02277690),  # Companion list title and active sort criterion.
     (0x02277f4c, 0x02278e20),  # Companion selection alternatives.
@@ -276,13 +284,14 @@ def pack_sort_sprites(path):
                                 r'|unit_btn9_text_(?:all|buttlesupport|statussupport|special|magic)_[12]'
                                 r'|battle_com_[a-z]+_btn[12]|battle_list_return_btn[12]'
                                 r'|battlenum_(?:battle|turn)|escape_icon[12]'
-                                r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward)'
+                                r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
                                 r'|middlebutton_label_(?:buy|detail|trade)_town'
                                 r'|quest_tab_mission_[12]|quest_mission_(?:cleared|achieving)'
                                 r'|quest_tab_(?:favorite|(?:event|enemy)(?:1st|2nd))_[12]'
                                 r'|(?:home|sp_dungeon)_icon[12]|largebutton_label_departure'
                                 r'|(?:townmenu|minimap|menu|worldmap|hint)_icon[12]'
                                 r'|party_(?:load|save)_icon[12]'
+                                r'|unit_party(?:load|save)|(?:normal|arena)_party_icon[12]'
                                 r'|spd_tab_(?:event|training|special|enemy)[12]'
                                 r'|sq_label_(?:quest|episode)[12]'
                                 r'|largebutton_label_create(?:equip|item|ability)'
