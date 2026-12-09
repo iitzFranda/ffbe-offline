@@ -4,7 +4,7 @@ const path = require('node:path');
 
 (async () => {
   const source = fs.readFileSync(path.join(__dirname, 'home_carousel.js'), 'utf8');
-  const {carouselItems, carouselRelease, carouselHit, homeMenuState} = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
+  const {carouselItems, carouselProjection, carouselRelease, carouselHit, homeMenuState} = await import('data:text/javascript;base64,' + Buffer.from(source).toString('base64'));
   assert.deepEqual(homeMenuState(0, 0), {espers: {visible: true, open: false}, expedition: {visible: false, open: false}},
     'No owned Esper keeps its locked icon visible; a disabled Expedition feature stays hidden');
   assert.deepEqual(homeMenuState(0, 1).expedition, {visible: true, open: false},
@@ -33,6 +33,16 @@ const path = require('node:path');
   }
   const halfway = carouselItems(1.5, 3, 640);
   assert.equal(halfway[1].scale, halfway[2].scale, 'Focus transfers continuously while dragging');
+  for (const count of [4, 5, 6]) {
+    assert.equal(carouselProjection(0, count, 640), 320);
+    assert.equal(carouselProjection(1, count, 640), 664);
+    assert.equal(carouselProjection(-1, count, 640), -24);
+    assert.ok(carouselProjection(1.00001, count, 640) - 664 < 0.02);
+    assert.equal(carouselProjection(1.5, count, 640), 1304);
+    assert.equal(carouselProjection(-1.5, count, 640), -664);
+    assert.ok(carouselProjection(2, count, 640) > carouselProjection(1.5, count, 640),
+      'Distant cards continue offscreen instead of returning behind the side cards');
+  }
   const cards = [
     {name: 'Arena', order: 1900, box: {x: 62, y: 1000, w: 258, h: 210}},
     {name: 'World', order: 2000, box: {x: 320, y: 1000, w: 344, h: 280}},

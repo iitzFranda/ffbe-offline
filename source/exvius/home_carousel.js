@@ -13,6 +13,18 @@ export function carouselItems(position, count, width) {
   });
 }
 
+export function carouselProjection(distance, count, width) {
+  const centre = width / 2;
+  const spacing = width * 344 / 640;
+  if (Math.abs(distance) > 1) {
+    const beyondNeighbour = Math.abs(distance) - 1;
+    return centre + Math.sign(distance) * (spacing + 2 * width * beyondNeighbour);
+  }
+  if (count <= 3) return centre + distance * spacing;
+  const step = 2 * Math.PI / count;
+  return centre + Math.sin(distance * step) * spacing / Math.sin(step);
+}
+
 export function carouselRelease(start, dx, width) {
   if (Math.abs(dx) < 14) return {position: Math.round(start), dragged: false};
   const movement = -dx / (width * 344 / 640);
@@ -621,8 +633,7 @@ export function installHomeCarousel(module, note, retained) {
       // The original renderer has separate front and dimmed rear paths.
       const angle = item.distance * 2 * Math.PI / carousel.length;
       const front = Math.cos(angle) >= 0;
-      const rawX = carousel.length > 3 ? w / 2 + Math.sin(angle) * w * 344 / 640 /
-        Math.sin(2 * Math.PI / carousel.length) : item.x;
+      const rawX = carouselProjection(item.distance, carousel.length, w);
       const order = (front ? 2000 : 1800) - Math.round(Math.abs(item.distance) * 50);
       card.order = order;
       if (card.animation) {

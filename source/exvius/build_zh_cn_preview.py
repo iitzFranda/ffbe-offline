@@ -447,6 +447,10 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         quest_entry = patch_virtual + len(blob)
         quest_source = read_assembly(ASSEMBLY.with_name('zh_cn_quest_detail_arm64.s'))
         blob += assemble(assembler, quest_source, quest_entry)
+    blob += bytes(-len(blob) % 8)
+    carousel_entry = patch_virtual + len(blob)
+    carousel_source = read_assembly(ASSEMBLY.with_name('home_carousel_projection_arm64.s'))
+    blob += assemble(assembler, carousel_source, carousel_entry)
     end = patch_file + len(blob)
     following_segment = min(PROGRAM_HEADER.unpack_from(original, offset)[2] for offset in load_headers
                             if PROGRAM_HEADER.unpack_from(original, offset)[2] > file_start)
@@ -493,6 +497,12 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             if original[offset:offset + 4] != assemble(assembler, 'sub sp, sp, #0x50', address):
                 raise ValueError('Unexpected special quest URL code')
             patched[offset:offset + 4] = assemble(assembler, f'b #{quest_entry + index * 4:#x}', address)
+
+    carousel_site = 0x040142cc
+    offset = code_offset(text_segments, carousel_site, 4)
+    if original[offset:offset + 4] != assemble(assembler, 'fabs d1, d8', carousel_site):
+        raise ValueError('Unexpected home carousel projection code')
+    patched[offset:offset + 4] = assemble(assembler, f'bl #{carousel_entry:#x}', carousel_site)
 
     if text:
         ui_entries = {name: patch_virtual + index * 4 for index, name in enumerate(entry_labels, start=len(entries))}
