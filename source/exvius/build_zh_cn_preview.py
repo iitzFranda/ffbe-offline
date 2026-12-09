@@ -55,6 +55,10 @@ NAVIGATION_CODE_RANGES = (
     (0x020988b8, 0x0209a284),  # Shared upper status bar.
     (0x020ed48c, 0x020eda48),  # Friends menu layout used by the offline wrapper.
     (0x020edfc4, 0x020ee0c4),  # Friends heading.
+    (0x02198ca0, 0x02198cbc),  # Empty Vortex category message.
+    (0x0219954c, 0x02199588),  # Vortex heading.
+    (0x0219ed98, 0x0219edb4),  # Empty Vortex dungeon list.
+    (0x021a7db4, 0x021a7ddc),  # Empty Vortex mission list.
     (0x0211fa0c, 0x0211fb0c),  # Summon heading.
     (0x02122ac0, 0x02122adc),  # Empty summons list message.
     (0x021fa6e4, 0x021fb280),  # Items page and heading.
@@ -218,6 +222,7 @@ def pack_sort_sprites(path):
                                 r'|quest_tab_(?:favorite|(?:event|enemy)(?:1st|2nd))_[12]'
                                 r'|(?:home|sp_dungeon)_icon[12]|largebutton_label_departure'
                                 r'|party_(?:load|save)_icon[12]'
+                                r'|spd_tab_(?:event|training|special|enemy)[12]'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?)'
