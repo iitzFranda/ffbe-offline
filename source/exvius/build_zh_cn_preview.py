@@ -47,8 +47,10 @@ OPTIONS_ENTRY_LABELS = (
 NAVIGATION_ENTRY_LABELS = (
     'navigation_footer_sprite', 'navigation_home_carousel_frame',
     'navigation_summon_tab_frame', 'navigation_archive_selected', 'navigation_archive_row',
+    'navigation_town_confirm',
 )
 NAVIGATION_CODE_RANGES = (
+    (0x019f0edc, 0x019f1368),  # Shared Quest Report button and progress count.
     (0x01e60244, 0x01e60338),  # Craft menu heading.
     (0x01e63c48, 0x01e65694),  # Global shop layout.
     (0x01e65694, 0x01e65794),  # Shop heading.
@@ -63,6 +65,7 @@ NAVIGATION_CODE_RANGES = (
     (0x0211fa0c, 0x0211fb0c),  # Summon heading.
     (0x02122ac0, 0x02122adc),  # Empty summons list message.
     (0x021fa6e4, 0x021fb280),  # Items page and heading.
+    (0x0228e424, 0x0228e964),  # Town menu confirmation dialogs.
     (0x022bdac8, 0x022bf74c),  # Main menu and heading.
     (0x022c0620, 0x022c077c),  # Main menu button captions.
     (0x022ccde8, 0x022cd190),  # Shared library list title and sort heading.
@@ -72,6 +75,8 @@ NAVIGATION_CODE_RANGES = (
     (0x022dd7ac, 0x022dd8ac),  # Item library title.
     (0x022e170c, 0x022e180c),  # Material library title.
     (0x022e4d50, 0x022e4e50),  # Monster library title.
+    (0x02401a6c, 0x02401fc8),  # Quest Report empty and filtered states.
+    (0x02403634, 0x02404564),  # Quest Report window.
     (0x026e7630, 0x026e77dc),  # Party heading.
     (0x026e7ec0, 0x026e8844),  # Units menu layout.
 )
@@ -266,13 +271,14 @@ def pack_sort_sprites(path):
                                 r'|(?:townmenu|minimap|menu|worldmap|hint)_icon[12]'
                                 r'|party_(?:load|save)_icon[12]'
                                 r'|spd_tab_(?:event|training|special|enemy)[12]'
+                                r'|sq_label_(?:quest|episode)[12]'
                                 r'|largebutton_label_create(?:equip|item|ability)'
                                 r'|cre_label_(?:weapon|armor|accessory)_[12]'
                                 r'|achieve_tab_(?:achieve|quest|colosseum|arena|enemy|total)_[12]'
                                 r'|largebutton_label_(?:commentedit|changename|setemblem)'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
-                                r'|achievedetail|rewards|set|medals)'
+                                r'|achievedetail|rewards|set|medals|complete|current)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?)'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
@@ -338,6 +344,9 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         if key in text and text[key] != value:
             raise ValueError(f'Conflicting UI translations for {key}')
         text[key] = value
+    town_format = (navigation_text or {}).get('TOWN_CONFIRM_JOIN')
+    if town_format is not None and (town_format.count('%s') != 1 or town_format.count('%') != 1):
+        raise ValueError('TOWN_CONFIRM_JOIN must contain exactly one %s placeholder')
 
     entry_labels = OPTIONS_ENTRY_LABELS + (NAVIGATION_ENTRY_LABELS if navigation_text else ())
     if unit_ui:
@@ -474,6 +483,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                 (0x041b008c, 'bl', 0x04190ae4, 'navigation_archive_selected'),
                 (0x041b4498, 'bl', 0x03fc35b4, 'navigation_archive_row'),
             ))
+            if town_format is not None:
+                specific_sites.append((0x022994b8, 'bl', 0x0136aa70, 'navigation_town_confirm'))
         for address, branch, target, name in specific_sites:
             offset = code_offset(text_segments, address, 4)
             old = assemble(assembler, f'{branch} #{target:#x}', address)

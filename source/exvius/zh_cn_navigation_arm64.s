@@ -361,3 +361,28 @@ ldr x23, [sp, #96]
 ldp x29, x30, [sp, #112]
 add sp, sp, #128
 ret
+
+// Keep the town name argument and the indirect std::string result pointer.
+navigation_town_confirm:
+stp x0, x30, [sp, #-48]!
+stp x1, x2, [sp, #16]
+str x8, [sp, #32]
+bl find_options_text
+cbz x0, stock_town_confirm
+ldrb w9, [x0]
+tbnz w9, #0, long_town_confirm_format
+add x0, x0, #1
+b format_town_confirm
+long_town_confirm_format:
+ldr x0, [x0, #16]
+format_town_confirm:
+ldr x1, [sp, #24]
+ldr x8, [sp, #32]
+ldr x30, [sp, #8]
+add sp, sp, #48
+b #0x01308570 // cocos2d::StringUtils::format
+stock_town_confirm:
+ldp x1, x2, [sp, #16]
+ldr x8, [sp, #32]
+ldp x0, x30, [sp], #48
+b #0x0136aa70
