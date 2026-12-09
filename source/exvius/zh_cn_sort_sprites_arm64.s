@@ -45,6 +45,10 @@ movz w11, #0x7073 // "spd_"
 movk w11, #0x5f64, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x7263 // "cre_"
+movk w11, #0x5f65, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x616c // "larg"
 movk w11, #0x6772, lsl #16
 cmp w12, w11

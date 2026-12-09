@@ -49,6 +49,7 @@ NAVIGATION_ENTRY_LABELS = (
     'navigation_summon_tab_frame', 'navigation_archive_selected', 'navigation_archive_row',
 )
 NAVIGATION_CODE_RANGES = (
+    (0x01e60244, 0x01e60338),  # Craft menu heading.
     (0x01e63c48, 0x01e65694),  # Global shop layout.
     (0x01e65694, 0x01e65794),  # Shop heading.
     (0x01e6745c, 0x01e68a24),  # Alternate shop layout.
@@ -88,8 +89,17 @@ UNIT_UI_CODE_RANGES = (
     (0x019d5218, 0x019d5558),  # Friend activity time display.
     (0x019edeac, 0x019eeb78),  # Common reward text formatter.
     (0x019f5fdc, 0x019f658c),  # Reward item and currency names.
-    (0x01a67f10, 0x01a68db8),  # Active equipment and ability sort criteria.
     (0x0202ddbc, 0x0202fae0),  # Battle menu headings and controls.
+    (0x0209d634, 0x0209d898),  # Craft recipe category headings.
+    (0x020a93a8, 0x020aa17c),  # Recipe quantity and source hints.
+    (0x020ab46c, 0x020ab658),  # Forge list sort heading.
+    (0x020b1860, 0x020b1904),  # Empty recipe list.
+    (0x020bbab0, 0x020bd40c),  # Recipe list counts and availability.
+    (0x020bd5d4, 0x020bdb4c),  # Refreshed recipe availability.
+    (0x020bf3e0, 0x020bff84),  # Equipment recipe filters.
+    (0x020c0548, 0x020c0980),  # Item recipe filters.
+    (0x020c12e0, 0x020c1718),  # Ability recipe filters.
+    (0x01a67f10, 0x01a68db8),  # Active equipment and ability sort criteria.
     (0x02103520, 0x021046b4),  # Friend gift row labels.
     (0x0210c72c, 0x0210cdb4),  # Friend list empty state.
     (0x0210d268, 0x0210d8a8),  # Friend list heading and active sort criterion.
@@ -227,8 +237,8 @@ def pack_sort_sprites(path):
     record = struct.Struct('<4f2H5IQ')
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
-        if not isinstance(frames, dict) or not 1 <= len(frames) <= 256:
-            raise ValueError('Expected between 1 and 256 UI frames')
+        if not isinstance(frames, dict) or not 1 <= len(frames) <= 512:
+            raise ValueError('Expected between 1 and 512 UI frames')
         table = bytearray(struct.pack('<II', len(frames), 0))
         payload_base = len(table) + len(frames) * record.size
         pixels = bytearray()
@@ -244,6 +254,8 @@ def pack_sort_sprites(path):
                                 r'|(?:home|sp_dungeon)_icon[12]|largebutton_label_departure'
                                 r'|party_(?:load|save)_icon[12]'
                                 r'|spd_tab_(?:event|training|special|enemy)[12]'
+                                r'|largebutton_label_create(?:equip|item|ability)'
+                                r'|cre_label_(?:weapon|armor|accessory)_[12]'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?)'
