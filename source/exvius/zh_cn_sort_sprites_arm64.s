@@ -61,6 +61,22 @@ movz w11, #0x6170 // "part"
 movk w11, #0x7472, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6f74 // "town"
+movk w11, #0x6e77, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x656d // "menu"
+movk w11, #0x756e, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6f77 // "worl"
+movk w11, #0x6c72, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6968 // "hint"
+movk w11, #0x746e, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 cmp x9, #8
 b.lo stock_sort_frame
 movz w11, #0x7571 // "ques"
