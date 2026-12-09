@@ -396,6 +396,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     source = source.replace('@SORT_SPRITE_ENTRY@', 'b localize_sort_frame' if sort_sprites else '')
     source = source.replace('@VORTEX_TITLE_ENTRY@', 'b localize_vortex_title' if sort_sprites else '')
     source = source.replace('@SUMMON_BUTTON_ENTRY@', 'b localize_summon_button' if sort_sprites else '')
+    source = source.replace('@SUMMON_FREE_PRICE_ENTRY@', 'b skip_free_summon_price' if sort_sprites else '')
     text = dict(options_text or {})
     for key, value in [*(navigation_text or {}).items(), *(npc_names or {}).items(), *(mst_text or {}).items(),
                        *(unit_ui or {}).items()]:
@@ -504,6 +505,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         entries.append((0x01ee51d4, 'bl #0x01f39248', 'bl', 'localize the home Vortex title'))
         summon_button_entry = patch_virtual + len(entries) * 4
         entries.append((0x02144718, 'bl #0x01f39248', 'bl', 'localize the summon button'))
+        entries.append((0x02144294, 'cmp w23, #1', 'b', 'skip duplicate price on the free summon button'))
     for index, (address, instruction, branch, purpose) in enumerate(entries):
         offset = code_offset(text_segments, address, 4)
         old = assemble(assembler, instruction, address)

@@ -370,3 +370,25 @@ b button_basename_scan
 match_button_texture:
 mov x24, x19
 b read_ui_tile_catalog
+
+// GachaDetailMst::getUseCostValue returns 1 for absent cost entries.
+// Skip the detail-screen price when the free step-up button already labels it.
+skip_free_summon_price:
+ldrb w8, [sp, #0x50]
+cmp w8, #32 // 16-byte libc++ short string
+b.ne compare_summon_price
+adr x8, free_summon_button_base
+ldp x8, x9, [x8]
+ldur x10, [sp, #0x51]
+ldur x11, [sp, #0x59]
+cmp x8, x10
+ccmp x9, x11, #0, eq
+b.ne compare_summon_price
+b #0x0214439c // Continue with the panel and button setup.
+compare_summon_price:
+cmp w23, #1
+b #0x02144298
+
+.p2align 3
+free_summon_button_base:
+.ascii "gacha_btn_r_free"
