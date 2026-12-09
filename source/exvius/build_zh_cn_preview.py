@@ -82,6 +82,8 @@ UNIT_UI_CODE_RANGES = (
     (0x0222a630, 0x0222a8d4),  # Item filter bottom buttons.
     (0x0222b52c, 0x0222ba74),  # Ability filter bottom buttons.
     (0x0222f3d0, 0x0222f674),  # Material filter bottom buttons.
+    (0x0226ce58, 0x0226d6a4),  # Challenge panel navigation.
+    (0x0226df20, 0x0226e3e0),  # Challenge panel reward headings.
     (0x0253a1a0, 0x0253a3c0),  # Shared filter confirmation.
     (0x025c2e54, 0x025c4e5c),  # Shared unit header.
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
@@ -182,7 +184,8 @@ def pack_sort_sprites(path):
             if not re.fullmatch(r'(?:sort_[a-z0-9_]+|unit_equip_category_[a-z0-9_]+'
                                 r'|battle_com_[a-z]+_btn[12]|battle_list_return_btn[12]'
                                 r'|battlenum_(?:battle|turn)|escape_icon[12]'
-                                r'|middlebutton_label_(?:option|yes|no)'
+                                r'|middlebutton_label_(?:option|yes|no|return|next)'
+                                r'|quest_tab_mission_[12]|quest_mission_(?:cleared|achieving)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
             left, top, width, height = frame['rect']

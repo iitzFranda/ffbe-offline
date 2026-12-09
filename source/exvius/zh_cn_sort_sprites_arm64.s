@@ -31,6 +31,10 @@ cmp w12, w11
 b.eq search_ui_frames
 cmp x9, #8
 b.lo stock_sort_frame
+movz w11, #0x7571 // "ques"
+movk w11, #0x7365, lsl #16
+cmp w12, w11
+b.eq check_quest_frame_key
 movz w11, #0x6162 // "batt"
 movk w11, #0x7474, lsl #16
 cmp w12, w11
@@ -42,6 +46,18 @@ b.ne stock_sort_frame
 ldr w12, [x10, #4]
 movz w11, #0x655f // "_equ"
 movk w11, #0x7571, lsl #16
+cmp w12, w11
+b.ne stock_sort_frame
+b search_ui_frames
+
+check_quest_frame_key:
+ldr w12, [x10, #4]
+movz w11, #0x5f74 // "t_ta"
+movk w11, #0x6174, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x5f74 // "t_mi"
+movk w11, #0x696d, lsl #16
 cmp w12, w11
 b.ne stock_sort_frame
 b search_ui_frames
