@@ -340,6 +340,7 @@ def pack_sort_sprites(path):
                                 r'|quest_raid_(?:full|hp|info|levelbonus|lv|orbcost(?:_large)?|stamina_large)'
                                 r'|raid_gacha_icon[12]'
                                 r'|gacha_(?:bondsinfo|arenaticketinfo|(?:lapis)?ticketinfo_[12])'
+                                r'|gacha_boxtab_(?:green|red)_[1-5]_[12]'
                                 r'|gacha_btn_(?:a_(?:default|multi)|c_(?:default|multi)'
                                 r'|n2?|n_default_[lr]|r|r_(?:default_[lr]|ticket|free|multi|[2-7]times))_[12]'
                                 r'|thenumberof_(?:area|stage)|campaign_(?:rank|stamina)'
