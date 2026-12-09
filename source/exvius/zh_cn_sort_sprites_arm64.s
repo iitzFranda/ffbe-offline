@@ -196,6 +196,10 @@ movz w11, #0x656c // "le_l"
 movk w11, #0x6c5f, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x656c // "le_u"
+movk w11, #0x755f, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x656c // "lenu"
 movk w11, #0x756e, lsl #16
 cmp w12, w11
