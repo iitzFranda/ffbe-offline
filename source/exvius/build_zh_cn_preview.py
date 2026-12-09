@@ -18,6 +18,7 @@ from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 
 APK_HASH = 'e839a805b8736d8a529ac3d0c3d7ddf535b23aa2ead5a9639d1461b30862602e'
 BOOTSTRAP_DEX = 'classes8.dex'
+WEBVIEW_DEX = 'classes.dex'
 BATTLE_TABLE = 'native/localized_texts/en/Ver127_dhR7sSxt.dat'
 ANDROID_SOURCE = Path(__file__).resolve().parents[1] / 'memorial/android/src/main/java'
 STORY_PACK_PATH = re.compile(r'common_lang/sd/(?:event|map)/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_]+\.cpk')
@@ -335,7 +336,7 @@ def pack_sort_sprites(path):
 
 
 def patch_library(original, options_text=None, navigation_text=None, story_column=None, battle_dialogue=False,
-                  npc_names=None, mst_text=None, unit_ui=None, sort_sprites=b''):
+                  npc_names=None, mst_text=None, unit_ui=None, sort_sprites=b'', quest_details=False):
     if hashlib.sha256(original).hexdigest() != LIB_HASH:
         raise ValueError('The native library differs from the supported v0.1.93 build')
 
@@ -435,6 +436,12 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                             '@SORT_SPRITE_CODE@'):
             source = source.replace(placeholder, '')
     blob = assemble(assembler, source, patch_virtual)
+    quest_entry = None
+    if quest_details:
+        blob += bytes(-len(blob) % 4)
+        quest_entry = patch_virtual + len(blob)
+        quest_source = read_assembly(ASSEMBLY.with_name('zh_cn_quest_detail_arm64.s'))
+        blob += assemble(assembler, quest_source, quest_entry)
     end = patch_file + len(blob)
     following_segment = min(PROGRAM_HEADER.unpack_from(original, offset)[2] for offset in load_headers
                             if PROGRAM_HEADER.unpack_from(original, offset)[2] > file_start)
@@ -473,6 +480,13 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         destination = patch_virtual + index * 4
         code = f'{branch} #{destination:#x}' if branch in ('bl', 'b') else branch
         patched[offset:offset + 4] = assemble(assembler, code, address)
+
+    if quest_entry is not None:
+        for index, address in enumerate((0x0255402c, 0x025540cc)):
+            offset = code_offset(text_segments, address, 4)
+            if original[offset:offset + 4] != assemble(assembler, 'sub sp, sp, #0x50', address):
+                raise ValueError('Unexpected special quest URL code')
+            patched[offset:offset + 4] = assemble(assembler, f'b #{quest_entry + index * 4:#x}', address)
 
     if text:
         ui_entries = {name: patch_virtual + index * 4 for index, name in enumerate(entry_labels, start=len(entries))}
@@ -575,20 +589,26 @@ def pack_story_data(patch_tar, staging, battle_patch=None):
     return archive, f'revision=39\nunpackedSize={unpacked_size}\nsha256={digest}\n'
 
 
-def rebuild_bootstrap_dex(args, staging):
-    # Only this dex contains the launcher. Keep the remaining APK dex files byte-identical.
+def decode_dex(args, staging, entry):
+    staging.mkdir()
     dex_apk = staging / 'bootstrap.apk'
     decoded = staging / 'bootstrap'
+    with zipfile.ZipFile(args.apk) as source, zipfile.ZipFile(dex_apk, 'w') as output:
+        output.writestr('AndroidManifest.xml', source.read('AndroidManifest.xml'))
+        output.writestr('classes.dex', source.read(entry))
+    apktool = [args.java, '-jar', args.apktool]
+    subprocess.run([*apktool, 'd', '-r', '-o', decoded, dex_apk], check=True)
+    return apktool, decoded
+
+
+def rebuild_bootstrap_dex(args, staging):
+    # Only this dex contains the launcher. Keep the other dex files intact.
+    apktool, decoded = decode_dex(args, staging, BOOTSTRAP_DEX)
     rebuilt = staging / 'stripped.apk'
     stripped_dex = staging / 'stripped.dex'
     classes = staging / 'classes'
     dex_output = staging / 'dex'
     dex_output.mkdir()
-    with zipfile.ZipFile(args.apk) as source, zipfile.ZipFile(dex_apk, 'w') as output:
-        output.writestr('AndroidManifest.xml', source.read('AndroidManifest.xml'))
-        output.writestr('classes.dex', source.read(BOOTSTRAP_DEX))
-    apktool = [args.java, '-jar', args.apktool]
-    subprocess.run([*apktool, 'd', '-r', '-o', decoded, dex_apk], check=True)
     launcher = decoded / 'smali/com/exvius/local'
     (launcher / 'DataDownloadActivity.smali').unlink()
     for synthetic in launcher.glob('DataDownloadActivity$*.smali'):
@@ -607,6 +627,43 @@ def rebuild_bootstrap_dex(args, staging):
     subprocess.run([args.java, '-cp', d8, 'com.android.tools.r8.D8', '--min-api', '24',
                     '--lib', args.android_jar, '--classpath', classes, '--output', dex_output,
                     stripped_dex, *replacements], check=True)
+    return (dex_output / 'classes.dex').read_bytes()
+
+
+def rebuild_webview_dex(args, staging):
+    apktool, decoded = decode_dex(args, staging, WEBVIEW_DEX)
+    client = decoded / 'smali/com/square_enix/android_googleplay/FFBEWW/webview/LapisWebViewClient.smali'
+    body = client.read_text(encoding='utf-8')
+    for register in ('p2', 'v0'):
+        original = (f'    invoke-static {{{register}}}, Lcom/exvius/local/DirectWeb;'
+                    '->webResource(Ljava/lang/String;)Landroid/webkit/WebResourceResponse;')
+        if body.count(original) != 1:
+            raise ValueError('Unexpected Android WebView interception code')
+        replacement = (
+            f'    invoke-static {{p1, {register}}}, Lcom/exvius/local/BundledQuestDetails;'
+            '->intercept(Landroid/webkit/WebView;Ljava/lang/String;)Landroid/webkit/WebResourceResponse;\n'
+            '    move-result-object p1\n'
+            '    if-eqz p1, :original_web_resource\n'
+            '    return-object p1\n'
+            '    :original_web_resource\n' + original
+        )
+        body = body.replace(original, replacement)
+    client.write_text(body, encoding='utf-8')
+
+    rebuilt = staging / 'webview.apk'
+    subprocess.run([*apktool, 'b', '-o', rebuilt, decoded], check=True)
+    webview_dex = staging / 'webview.dex'
+    with zipfile.ZipFile(rebuilt) as output:
+        webview_dex.write_bytes(output.read('classes.dex'))
+    classes = staging / 'classes'
+    activity = ANDROID_SOURCE / 'com/exvius/local/BundledQuestDetails.java'
+    subprocess.run([args.javac, '--release', '8', '-encoding', 'UTF-8', '-classpath', args.android_jar,
+                    '-d', classes, activity], check=True)
+    dex_output = staging / 'dex'
+    dex_output.mkdir()
+    subprocess.run([args.java, '-cp', args.build_tools / 'lib/d8.jar', 'com.android.tools.r8.D8',
+                    '--min-api', '24', '--lib', args.android_jar, '--output', dex_output,
+                    webview_dex, classes / 'com/exvius/local/BundledQuestDetails.class'], check=True)
     return (dex_output / 'classes.dex').read_bytes()
 
 
@@ -636,7 +693,9 @@ def build_apk(args):
         signed = staging / 'signed.apk'
         if args.story_patch:
             story_archive, story_metadata = pack_story_data(args.story_patch, staging, args.battle_patch)
-            bootstrap_dex = rebuild_bootstrap_dex(args, staging)
+            bootstrap_dex = rebuild_bootstrap_dex(args, staging / 'launcher')
+        if args.quest_details:
+            webview_dex = rebuild_webview_dex(args, staging / 'webview')
         with zipfile.ZipFile(args.apk) as source, zipfile.ZipFile(unaligned, 'w') as output:
             for member in source.infolist():
                 if apk_signing_entry(member.filename):
@@ -645,13 +704,18 @@ def build_apk(args):
                 if member.filename == LIB_ENTRY:
                     contents = patch_library(contents, options_text, navigation_text, args.story_column,
                                              battle_dialogue=args.battle_patch is not None, npc_names=npc_names,
-                                             mst_text=mst_text, unit_ui=unit_ui, sort_sprites=sort_sprites)
+                                             mst_text=mst_text, unit_ui=unit_ui, sort_sprites=sort_sprites,
+                                             quest_details=args.quest_details is not None)
                 elif args.story_patch and member.filename == BOOTSTRAP_DEX:
                     contents = bootstrap_dex
+                elif args.quest_details and member.filename == WEBVIEW_DEX:
+                    contents = webview_dex
                 output.writestr(member, contents)
             if args.story_patch:
                 output.write(story_archive, 'assets/story-preview.zip')
                 output.writestr('assets/story-preview.properties', story_metadata)
+            if args.quest_details:
+                output.write(args.quest_details, 'assets/quest-details.json', compress_type=zipfile.ZIP_DEFLATED)
         subprocess.run([zipalign, '-P', '16', '4', unaligned, aligned], check=True)
         sign = [args.java, '-jar', apksigner, 'sign', '--ks', args.keystore, '--ks-key-alias', args.key_alias,
                 '--ks-pass', password, '--key-pass', password, '--v4-signing-enabled', 'false',
@@ -677,12 +741,13 @@ def main():
     parser.add_argument('--battle-patch', type=Path, help='Local bilingual r39 battle dialogue DAT')
     parser.add_argument('--npc-names', type=Path, help='Local Simplified Chinese dialogue NPC catalogue')
     parser.add_argument('--mst-text', type=Path, help='Local Simplified Chinese master text catalogue')
+    parser.add_argument('--quest-details', type=Path, help='Local bilingual special quest detail catalogue')
     parser.add_argument('--unit-ui', type=Path, help='Simplified Chinese unit detail and equipment captions')
     parser.add_argument('--sort-sprites', '--ui-sprites', type=Path,
                         help='Local bundle of matched English and Chinese UI sprites')
-    parser.add_argument('--android-jar', type=Path, help='Android SDK platform android.jar for a bundled story build')
-    parser.add_argument('--apktool', type=Path, help='apktool 3.0.3 JAR for a bundled story build')
-    parser.add_argument('--javac', default='javac', help='Path to the Java compiler for a bundled story build')
+    parser.add_argument('--android-jar', type=Path, help='Android SDK platform android.jar for rebuilding Java code')
+    parser.add_argument('--apktool', type=Path, help='apktool 3.0.3 JAR for rebuilding Java code')
+    parser.add_argument('--javac', default='javac', help='Path to the Java compiler')
     parser.add_argument('--java', default='java', help='Path to Java used by apksigner')
     args = parser.parse_args()
     if not os.environ.get('FFBE_PREVIEW_SIGNING_PASSWORD'):
@@ -691,6 +756,8 @@ def main():
         parser.error('--story-patch requires --story-column 8, --android-jar and --apktool')
     if args.battle_patch and not args.story_patch:
         parser.error('--battle-patch requires --story-patch')
+    if args.quest_details and not (args.android_jar and args.apktool):
+        parser.error('--quest-details requires --android-jar and --apktool')
     build_apk(args)
 
 
