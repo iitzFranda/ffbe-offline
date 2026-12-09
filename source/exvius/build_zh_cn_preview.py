@@ -125,6 +125,17 @@ UNIT_UI_CODE_RANGES = (
     (0x0260c764, 0x0260ca38),  # Unit equipment slot content.
     (0x02611fdc, 0x026122f8),  # Change equipment availability heading.
     (0x02612de8, 0x02613104),  # Change ability availability heading.
+    (0x0261b098, 0x0261b6fc),  # Unit enhancement tabs.
+    (0x0261c6e8, 0x0261ca8c),  # Unit enhancement and awakening headings.
+    (0x026330b8, 0x02633328),  # Standard awakening menu action.
+    (0x0263517c, 0x026354f8),  # Awakening materials heading.
+    (0x02636dd8, 0x02637050),  # Awakening action button.
+    (0x0263748c, 0x026387b0),  # Awakening fee and item selling caption.
+    (0x02653488, 0x02653588),  # Unit enhancement list heading.
+    (0x0266b794, 0x0266dbe4),  # Enhancement experience and material captions.
+    (0x0266e1c0, 0x0266e520),  # Level up action caption.
+    (0x02670b10, 0x02670fd8),  # Enhancement confirmation button.
+    (0x0268068c, 0x026813f4),  # Unit enhancement status labels.
     (0x0269424c, 0x026944fc),  # Unit list sort caption.
     (0x02697d3c, 0x02697de0),  # Owned unit list heading.
     (0x0269b0fc, 0x0269c218),  # Unit filter bottom controls.
