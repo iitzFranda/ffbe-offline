@@ -3,12 +3,14 @@ package com.exvius.local;
 import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
 import android.widget.TextView;
+import java.util.Properties;
 
 /** Checks for and applies updates before entering the game. */
 public final class DataDownloadActivity extends Activity implements DataUpdates.Progress {
@@ -19,6 +21,7 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
     private boolean appReady, resumed, installerPrompted;
     private boolean awaitingInstallerPermission;
     private volatile int displayAttempt;
+    private boolean storyPatchChecked, storyPatchInstalling;
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
@@ -86,6 +89,26 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
     }
 
     private void openGame() {
+        if (storyPatchInstalling) return;
+        if (!storyPatchChecked) {
+            try {
+                Properties patch = BundledStoryPatch.metadata(this);
+                if (patch != null && !DataUpdates.gameOpened()) {
+                    storyPatchInstalling = true;
+                    showDownloadPage();
+                    status.setText("Preparing Simplified Chinese story data...");
+                    progress.setIndeterminate(true);
+                    retry.setVisibility(View.GONE);
+                    playOffline.setVisibility(View.GONE);
+                    new Thread(() -> installStoryPatch(patch), "ExviusStoryPatch").start();
+                    return;
+                }
+                storyPatchChecked = true;
+            } catch (Exception error) {
+                storyPatchFailed(error);
+                return;
+            }
+        }
         try {
             GameAssets.attach(getApplicationContext());
         } catch (IllegalStateException error) {
@@ -99,6 +122,29 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
         game.setClassName(getPackageName(), "com.square_enix.android_googleplay.FFBEWW.Lapis");
         startActivity(game);
         finish();
+    }
+
+    private void installStoryPatch(Properties patch) {
+        try {
+            BundledStoryPatch.install(getApplicationContext(), patch);
+            runOnUiThread(() -> {
+                if (isFinishing() || isDestroyed()) return;
+                storyPatchInstalling = false;
+                storyPatchChecked = true;
+                openGame();
+            });
+        } catch (Exception error) {
+            runOnUiThread(() -> {
+                if (!isFinishing() && !isDestroyed()) storyPatchFailed(error);
+            });
+        }
+    }
+
+    private void storyPatchFailed(Exception error) {
+        storyPatchInstalling = false;
+        Log.e("ExviusStoryPatch", "Could not apply the bundled story data", error);
+        showDownloadPage();
+        failed("Could not prepare the Simplified Chinese story data. Tap Retry to try again.");
     }
     @Override public void onDestroy() {
         DataUpdates.detach(this);

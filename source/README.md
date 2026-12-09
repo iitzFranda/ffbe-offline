@@ -50,3 +50,13 @@ python source/exvius/build_zh_cn_preview.py release/exvius-offline-v0.1.93.apk `
 Omit both catalog flags to build the picker-only preview. Install the locally signed APK on a test emulator. Updates signed with the same local key can reuse the existing preview's downloaded data and language preference. Use **Options → Language Settings** to verify both choices. Open each footer destination to check its navigation and first-level labels.
 
 Add `--story-column 8` to make Simplified Chinese map/event scripts read the tenth `^` field (the appended CN translation). The same build also enables an English fallback when that field is absent and keeps character teller names on the English column. Story CPKs are prepared by `FFBE_localization/scripts/patch_story_zh_cn.py` and copied into the test install with `source/exvius/deploy_zh_cn_story.py`; both scripts leave the original CN APK, patched CPKs and saves outside Git.
+
+To bundle the story data, add the following arguments to that PowerShell command.
+
+```powershell
+--story-column 8 --story-patch D:/ffbe-local/common-lang-patched.tar `
+--android-jar "$env:ANDROID_HOME/platforms/android-33/android.jar" `
+--apktool D:/ffbe-local/apktool.jar
+```
+
+Use apktool 3.0.3 and keep `java` and `javac` on `PATH`, or pass their paths with `--java` and `--javac`. The APK applies the bundled CPKs before opening the game with data revision r39. Android root access is unnecessary. An existing r39 installation can reuse its downloaded base data. The first install still downloads the base data.

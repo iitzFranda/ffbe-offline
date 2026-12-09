@@ -6,8 +6,10 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import struct
 import subprocess
+import tarfile
 import tempfile
 import zipfile
 
@@ -15,6 +17,9 @@ from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 
 
 APK_HASH = 'e839a805b8736d8a529ac3d0c3d7ddf535b23aa2ead5a9639d1461b30862602e'
+BOOTSTRAP_DEX = 'classes8.dex'
+ANDROID_SOURCE = Path(__file__).resolve().parents[1] / 'memorial/android/src/main/java'
+STORY_PACK_PATH = re.compile(r'common_lang/sd/(?:event|map)/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_]+\.cpk')
 LIB_HASH = 'dc5ca54ba0fce486b52a2367aaf73a7d04ef6c69e269dcbc3b9baabc20f8d2aa'
 LIB_ENTRY = 'lib/arm64-v8a/libgame.so'
 ASSEMBLY = Path(__file__).with_name('zh_cn_preview_arm64.s')
@@ -283,6 +288,61 @@ def apk_signing_entry(name):
     return directory == 'META-INF' and (filename == 'MANIFEST.MF' or filename.endswith(('.SF', '.RSA', '.DSA', '.EC')))
 
 
+def pack_story_data(patch_tar, staging):
+    archive = staging / 'story-preview.zip'
+    unpacked_size = 0
+    names = set()
+    with tarfile.open(patch_tar, 'r:*') as source, zipfile.ZipFile(archive, 'w', zipfile.ZIP_DEFLATED) as output:
+        for member in source:
+            if member.isdir() or (member.isfile() and member.name == 'report.json'):
+                continue
+            if not member.isfile() or not STORY_PACK_PATH.fullmatch(member.name) or member.name in names:
+                raise ValueError(f'Unexpected story patch entry: {member.name}')
+            names.add(member.name)
+            unpacked_size += member.size
+            with source.extractfile(member) as contents, output.open(f'native/{member.name}', 'w') as entry:
+                shutil.copyfileobj(contents, entry)
+    if not names:
+        raise ValueError('The story patch archive contains no CPK files')
+    digest = hashlib.sha256(archive.read_bytes()).hexdigest()
+    return archive, f'revision=39\nunpackedSize={unpacked_size}\nsha256={digest}\n'
+
+
+def rebuild_bootstrap_dex(args, staging):
+    # Only this dex contains the launcher. Keep the remaining APK dex files byte-identical.
+    dex_apk = staging / 'bootstrap.apk'
+    decoded = staging / 'bootstrap'
+    rebuilt = staging / 'stripped.apk'
+    stripped_dex = staging / 'stripped.dex'
+    classes = staging / 'classes'
+    dex_output = staging / 'dex'
+    dex_output.mkdir()
+    with zipfile.ZipFile(args.apk) as source, zipfile.ZipFile(dex_apk, 'w') as output:
+        output.writestr('AndroidManifest.xml', source.read('AndroidManifest.xml'))
+        output.writestr('classes.dex', source.read(BOOTSTRAP_DEX))
+    apktool = [args.java, '-jar', args.apktool]
+    subprocess.run([*apktool, 'd', '-r', '-o', decoded, dex_apk], check=True)
+    launcher = decoded / 'smali/com/exvius/local'
+    (launcher / 'DataDownloadActivity.smali').unlink()
+    for synthetic in launcher.glob('DataDownloadActivity$*.smali'):
+        synthetic.unlink()
+    subprocess.run([*apktool, 'b', '-o', rebuilt, decoded], check=True)
+    with zipfile.ZipFile(rebuilt) as output:
+        stripped_dex.write_bytes(output.read('classes.dex'))
+
+    activity = ANDROID_SOURCE / 'com/exvius/local/DataDownloadActivity.java'
+    subprocess.run([args.javac, '--release', '8', '-encoding', 'UTF-8', '-classpath', args.android_jar,
+                    '-sourcepath', ANDROID_SOURCE, '-d', classes, activity], check=True)
+    compiled = classes / 'com/exvius/local'
+    # References are compiled against their source but the APK keeps the original runtime classes.
+    replacements = sorted([*compiled.glob('DataDownloadActivity*.class'), *compiled.glob('BundledStoryPatch*.class')])
+    d8 = args.build_tools / 'lib/d8.jar'
+    subprocess.run([args.java, '-cp', d8, 'com.android.tools.r8.D8', '--min-api', '24',
+                    '--lib', args.android_jar, '--classpath', classes, '--output', dex_output,
+                    stripped_dex, *replacements], check=True)
+    return (dex_output / 'classes.dex').read_bytes()
+
+
 def build_apk(args):
     if hashlib.sha256(args.apk.read_bytes()).hexdigest() != APK_HASH:
         raise ValueError('Supply the published Exvius Offline v0.1.93 APK')
@@ -299,6 +359,9 @@ def build_apk(args):
         unaligned = staging / 'unaligned.apk'
         aligned = staging / 'aligned.apk'
         signed = staging / 'signed.apk'
+        if args.story_patch:
+            story_archive, story_metadata = pack_story_data(args.story_patch, staging)
+            bootstrap_dex = rebuild_bootstrap_dex(args, staging)
         with zipfile.ZipFile(args.apk) as source, zipfile.ZipFile(unaligned, 'w') as output:
             for member in source.infolist():
                 if apk_signing_entry(member.filename):
@@ -306,7 +369,12 @@ def build_apk(args):
                 contents = source.read(member)
                 if member.filename == LIB_ENTRY:
                     contents = patch_library(contents, options_text, navigation_text, args.story_column)
+                elif args.story_patch and member.filename == BOOTSTRAP_DEX:
+                    contents = bootstrap_dex
                 output.writestr(member, contents)
+            if args.story_patch:
+                output.write(story_archive, 'assets/story-preview.zip')
+                output.writestr('assets/story-preview.properties', story_metadata)
         subprocess.run([zipalign, '-P', '16', '4', unaligned, aligned], check=True)
         sign = [args.java, '-jar', apksigner, 'sign', '--ks', args.keystore, '--ks-key-alias', args.key_alias,
                 '--ks-pass', password, '--key-pass', password, '--v4-signing-enabled', 'false',
@@ -328,10 +396,16 @@ def main():
     parser.add_argument('--navigation-text', type=Path, help='Simplified Chinese navigation translation catalog')
     parser.add_argument('--story-column', type=int,
                         help='Zero-based text column (after the row ID) for map/event story text')
+    parser.add_argument('--story-patch', type=Path, help='Local TAR containing patched r39 story CPKs')
+    parser.add_argument('--android-jar', type=Path, help='Android SDK platform android.jar for a bundled story build')
+    parser.add_argument('--apktool', type=Path, help='apktool 3.0.3 JAR for a bundled story build')
+    parser.add_argument('--javac', default='javac', help='Path to the Java compiler for a bundled story build')
     parser.add_argument('--java', default='java', help='Path to Java used by apksigner')
     args = parser.parse_args()
     if not os.environ.get('FFBE_PREVIEW_SIGNING_PASSWORD'):
         parser.error('Set FFBE_PREVIEW_SIGNING_PASSWORD to the password for the local test key')
+    if args.story_patch and (args.story_column != 8 or not args.android_jar or not args.apktool):
+        parser.error('--story-patch requires --story-column 8, --android-jar and --apktool')
     build_apk(args)
 
 
