@@ -60,6 +60,10 @@ movk w11, #0x7469, lsl #16
 cmp w12, w11
 b.ne stock_sort_frame
 ldr w12, [x10, #4]
+movz w11, #0x625f // "_btn"
+movk w11, #0x6e74, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x745f // "_tab"
 movk w11, #0x6261, lsl #16
 cmp w12, w11

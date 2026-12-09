@@ -81,6 +81,7 @@ FOOTER_SPRITE_SITES = (
 SUMMON_TAB_FRAME_SITES = (0x02123d20, 0x02123d58, 0x02123d78, 0x02123da8, 0x02123de4, 0x02123e04)
 UNIT_UI_CODE_RANGES = (
     (0x019cdbfc, 0x019ce4f8),  # Active unit sort criterion.
+    (0x01a67f10, 0x01a68db8),  # Active equipment and ability sort criteria.
     (0x0202ddbc, 0x0202fae0),  # Battle menu headings and controls.
     (0x021ffd5c, 0x02202000),  # Equipment item details.
     (0x0220ba68, 0x0220bdac),  # Empty inventory messages.
@@ -204,6 +205,7 @@ def pack_sort_sprites(path):
         for name, frame in sorted(frames.items()):
             if not re.fullmatch(r'(?:sort_[a-z0-9_]+|unit_equip_category_[a-z0-9_]+'
                                 r'|unit_tab_(?:normal|other|all)_[12]'
+                                r'|unit_btn9_text_(?:all|buttlesupport|statussupport|special|magic)_[12]'
                                 r'|battle_com_[a-z]+_btn[12]|battle_list_return_btn[12]'
                                 r'|battlenum_(?:battle|turn)|escape_icon[12]'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo)'
