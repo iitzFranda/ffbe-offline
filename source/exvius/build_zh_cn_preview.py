@@ -81,6 +81,8 @@ FOOTER_SPRITE_SITES = (
 SUMMON_TAB_FRAME_SITES = (0x02123d20, 0x02123d58, 0x02123d78, 0x02123da8, 0x02123de4, 0x02123e04)
 UNIT_UI_CODE_RANGES = (
     (0x019cdbfc, 0x019ce4f8),  # Active unit sort criterion.
+    (0x019edeac, 0x019eeb78),  # Common reward text formatter.
+    (0x019f5fdc, 0x019f658c),  # Reward item and currency names.
     (0x01a67f10, 0x01a68db8),  # Active equipment and ability sort criteria.
     (0x0202ddbc, 0x0202fae0),  # Battle menu headings and controls.
     (0x021ffd5c, 0x02202000),  # Equipment item details.
