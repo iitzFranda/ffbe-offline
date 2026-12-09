@@ -89,6 +89,13 @@ UNIT_UI_CODE_RANGES = (
     (0x019d5218, 0x019d5558),  # Friend activity time display.
     (0x019edeac, 0x019eeb78),  # Common reward text formatter.
     (0x019f5fdc, 0x019f658c),  # Reward item and currency names.
+    (0x01ff7c0c, 0x01ff9744),  # Record section headings.
+    (0x01ff9800, 0x01ff9900),  # Records title.
+    (0x01ffdd84, 0x01ffde84),  # Medal details title.
+    (0x01ffebe0, 0x01ffece0),  # Medal rewards title.
+    (0x01fff288, 0x02000228),  # Empty medal rewards message.
+    (0x02002970, 0x02002a70),  # Medal page heading.
+    (0x020098dc, 0x0200a368),  # Next trophy reward heading.
     (0x0202ddbc, 0x0202fae0),  # Battle menu headings and controls.
     (0x0209d634, 0x0209d898),  # Craft recipe category headings.
     (0x020a93a8, 0x020aa17c),  # Recipe quantity and source hints.
@@ -125,6 +132,9 @@ UNIT_UI_CODE_RANGES = (
     (0x0226df20, 0x0226e3e0),  # Challenge panel reward headings.
     (0x02276890, 0x02277690),  # Companion list title and active sort criterion.
     (0x02277f4c, 0x02278e20),  # Companion selection alternatives.
+    (0x0231accc, 0x0231b528),  # Unacquired emblem caption.
+    (0x0231bd78, 0x0231c868),  # Player emblem selection title and instructions.
+    (0x0231d3c0, 0x0231f79c),  # Player information title and rank.
     (0x0236912c, 0x0236948c),  # Mission departure carried items heading.
     (0x023694e4, 0x0236a554),  # Mission departure companion.
     (0x0236c980, 0x0236d478),  # Mission departure item list.
@@ -256,8 +266,11 @@ def pack_sort_sprites(path):
                                 r'|spd_tab_(?:event|training|special|enemy)[12]'
                                 r'|largebutton_label_create(?:equip|item|ability)'
                                 r'|cre_label_(?:weapon|armor|accessory)_[12]'
+                                r'|achieve_tab_(?:achieve|quest|colosseum|arena|enemy|total)_[12]'
+                                r'|largebutton_label_(?:commentedit|changename|setemblem)'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
-                                r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close)'
+                                r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
+                                r'|achievedetail|rewards|set)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?)'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
