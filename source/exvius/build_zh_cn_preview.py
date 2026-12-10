@@ -209,7 +209,7 @@ UNIT_UI_CODE_RANGES = (
     (0x020d49a0, 0x020d4a7c),  # Equipment enhancement previous abilities heading.
     (0x020d8aa0, 0x020d8be8),  # Equipment enhancement selection confirmation.
     (0x020d8ee0, 0x020d8f84),  # Equipment enhancement detail confirmation heading.
-    (0x020d9278, 0x020d9378),  # Equipment enhancement equipment list heading.
+    (0x020d9278, 0x020d96c8),  # Equipment enhancement equipment list heading and sort.
     (0x020da070, 0x020da228),  # Equipment enhancement unequip confirmation.
     (0x020dafe0, 0x020db084),  # Equipment enhancement game-over confirmation.
     (0x020db890, 0x020db9d8),  # Equipment enhancement give-up confirmation.
@@ -280,6 +280,8 @@ UNIT_UI_CODE_RANGES = (
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
     (0x025ee94c, 0x025eed60),  # Unit details Limit Burst heading.
     (0x025f323c, 0x025fa9c0),  # Detailed unit statistics.
+    (0x025fc7b4, 0x025fcbb0),  # Equipment selection slot headings and sort.
+    (0x02602a88, 0x02602ca8),  # Ability selection heading.
     (0x0260c764, 0x0260ca38),  # Unit equipment slot content.
     (0x02611fdc, 0x026122f8),  # Change equipment availability heading.
     (0x02612de8, 0x02613104),  # Change ability availability heading.
@@ -443,7 +445,8 @@ def pack_sort_sprites(path):
                                 r'|unit_special_category_(?:auto|command)'
                                 r'|fellow_status_label_(?:hp|mp|attack|defense|magic|mind)'
                                 r'|result_(?:txt_(?:exp|gil|unitexp)|rankup_info)'
-                                r'|unit_status_label_(?:lv|(?:hp|mp|attack|defense|magic|mind)(?:_off)?)'
+                                r'|unit_status_label_(?:lv|pot|flvbonus|(?:hp|mp|attack|defense|magic|mind)(?:_off)?)'
+                                r'|unit_resist_label_(?:invalid|resist|weak)'
                                 r'|battle_com_[a-z]+_btn[12]|battle_list_return_btn[12]'
                                 r'|battle_unit_(?:limit_gauge(?:_full)?|hp_gauge|mp_(?:long_)?gauge)'
                                 r'|battlenum_(?:battle|turn)|battle_txt_turn|escape_icon[12]'
