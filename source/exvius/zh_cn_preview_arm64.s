@@ -249,6 +249,8 @@ quest_texture_basename:
 .asciz "quest_animation.png"
 arena_texture_basename:
 .asciz "rankingbattle_animation.png"
+equipment_enhancement_texture_basename:
+.asciz "equipgrow_animation.png"
 preference_name:
 .asciz "LANGUAGE_SIMPLIFIED_CHINESE"
 language_code:

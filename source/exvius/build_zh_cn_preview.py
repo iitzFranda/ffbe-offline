@@ -415,6 +415,7 @@ def pack_sort_sprites(path):
                          'rb_rewards.png': (640, 48),
                          'eg_chooseability_bg_top.png': (640, 184),
                          'eg_abilitybg.png': (640, 339),
+                         'eg_nextfloor_frame.png': (620, 232), 'equipgrow_animation.png': (640, 486),
                          'eg_frame_big.png': (640, 288), 'eg_frame_small.png': (629, 179),
                          'eg_growable_frame.png': (610, 184), 'eg_rareability_line.png': (534, 44),
                          **{f'rb_{label}_frame_top.png': (640, 64)
@@ -449,7 +450,7 @@ def pack_sort_sprites(path):
                                 r'|battle_prog_(?:start|boss)'
                                 r'|battle_anitxt_(?:damage|chain)|battle_txt_1turndamage'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
-                                r'|middlebutton_label_(?:ok|close|home|sell)'
+                                r'|middlebutton_label_(?:ok|close|home|sell|cancellation)'
                                 r'|middlebutton_label_(?:giveup|goback|growth|growthequipmen|remove)'
                                 r'|largebutton_label_challenge'
                                 r'|largebutton_label_getreward'
@@ -463,7 +464,7 @@ def pack_sort_sprites(path):
                                 r'|(?:attendancerule|reward|specialrule|unitbonusrule)_frame_top)'
                                 r'|eg_(?:button_(?:select_eg|depart|to_battle)[12]|ability_new|abilitybg|acquire|chooseability_bg_top'
                                 r'|difficulty(?:_large)?|floor|frame_(?:big|small)|growable_frame'
-                                r'|next_arrow|orbcost(?:_large)?|rareability_line)'
+                                r'|next_arrow|nextfloor_frame|orbcost(?:_large)?|rareability_line)'
                                 r'|(?:rareability|settingequipment)_icon[12]'
                                 r'|mission_(?:animation|clear_telop|clearwindow_top|plate_list_clear'
                                 r'|plate_challenge_(?:perioddisplay|upper_limit))'
@@ -505,7 +506,7 @@ def pack_sort_sprites(path):
                                 r'|mypage_(?:craft|expedition|summon)[123]'
                                 r'|mypage_colosseum[123]'
                                 r'|res_spd_title|quest(?:_result)?_animation|battle_animation(?:_ext2)?|battle_chain_animation'
-                                r'|title_animation|common_animation|rankingbattle_animation|loading_txt'
+                                r'|title_animation|common_animation|rankingbattle_animation|equipgrow_animation|loading_txt'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name) and not is_tutorial_page:
                 raise ValueError(f'Unsupported UI frame: {name}')
