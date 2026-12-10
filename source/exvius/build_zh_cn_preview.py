@@ -53,11 +53,19 @@ NAVIGATION_ENTRY_LABELS = (
 )
 NAVIGATION_CODE_RANGES = (
     (0x019f0edc, 0x019f1368),  # Shared Quest Report button and progress count.
+    (0x01a56800, 0x01a56c00),  # Esper board attribute and resistance labels.
     (0x01e60244, 0x01e60338),  # Craft menu heading.
     (0x01e63c48, 0x01e65694),  # Global shop layout.
     (0x01e65694, 0x01e65794),  # Shop heading.
     (0x01e6745c, 0x01e68a24),  # Alternate shop layout.
     (0x02058534, 0x02058538),  # Esper list title.
+    (0x0205c444, 0x0205c448),  # Insufficient esper skill points.
+    (0x02064964, 0x02064968),  # Esper selection title.
+    (0x0206a210, 0x0206a214),  # Empty esper magic list.
+    (0x0206a7b0, 0x0206a7b4),  # Esper magic list title.
+    (0x0206bff8, 0x0206bffc),  # Empty esper special list.
+    (0x0206c598, 0x0206c59c),  # Esper special list title.
+    (0x0206fd00, 0x0206fd04),  # Esper enhancement title.
     (0x020988b8, 0x0209a284),  # Shared upper status bar.
     (0x020ed48c, 0x020eda48),  # Friends menu layout used by the offline wrapper.
     (0x020edfc4, 0x020ee0c4),  # Friends heading.
@@ -203,6 +211,7 @@ UNIT_UI_CODE_RANGES = (
     (0x0236912c, 0x0236948c),  # Mission departure carried items heading.
     (0x023694e4, 0x0236a554),  # Mission departure companion.
     (0x0236c980, 0x0236d478),  # Mission departure item list.
+    (0x023d1a00, 0x023d1a04),  # Esper selection from the party screen.
     (0x0253a1a0, 0x0253a3c0),  # Shared filter confirmation.
     (0x025c2e54, 0x025c4e5c),  # Shared unit header.
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
