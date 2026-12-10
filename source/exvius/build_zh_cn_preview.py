@@ -256,6 +256,7 @@ UNIT_UI_CODE_RANGES = (
     (0x0253a1a0, 0x0253a3c0),  # Shared filter confirmation.
     (0x025c2e54, 0x025c4e5c),  # Shared unit header.
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
+    (0x025ee94c, 0x025eed60),  # Unit details Limit Burst heading.
     (0x025f323c, 0x025fa9c0),  # Detailed unit statistics.
     (0x0260c764, 0x0260ca38),  # Unit equipment slot content.
     (0x02611fdc, 0x026122f8),  # Change equipment availability heading.
@@ -409,7 +410,8 @@ def pack_sort_sprites(path):
                                 r'|unit_btn9_text_(?:all|buttlesupport|statussupport|special|magic)_[12]'
                                 r'|unit_resistbg(?:_s)?'
                                 r'|unit_lvup_info'
-                                r'|unit_chara_label_(?:friend|guest|leader|party(?:sub)?|lvmax)|unit_notequipped|rank'
+                                r'|unit_chara_label_(?:friend|guest|leader|party(?:sub)?|lv(?:max)?)|unit_notequipped|rank'
+                                r'|unit_skill_info|unit_magic_category_trust'
                                 r'|fellow_status_label_(?:hp|mp|attack|defense|magic|mind)'
                                 r'|result_(?:txt_(?:exp|gil|unitexp)|rankup_info)'
                                 r'|unit_status_label_(?:lv|(?:hp|mp|attack|defense|magic|mind)(?:_off)?)'
