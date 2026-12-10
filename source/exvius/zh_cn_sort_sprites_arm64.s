@@ -81,6 +81,10 @@ movz w11, #0x6167 // "gach"
 movk w11, #0x6863, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x7573 // "summ"
+movk w11, #0x6d6d, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x6f74 // "town"
 movk w11, #0x6e77, lsl #16
 cmp w12, w11

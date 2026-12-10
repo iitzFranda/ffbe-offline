@@ -57,6 +57,7 @@ NAVIGATION_CODE_RANGES = (
     (0x01e63c48, 0x01e65694),  # Global shop layout.
     (0x01e65694, 0x01e65794),  # Shop heading.
     (0x01e6745c, 0x01e68a24),  # Alternate shop layout.
+    (0x02058534, 0x02058538),  # Esper list title.
     (0x020988b8, 0x0209a284),  # Shared upper status bar.
     (0x020ed48c, 0x020eda48),  # Friends menu layout used by the offline wrapper.
     (0x020edfc4, 0x020ee0c4),  # Friends heading.
@@ -327,6 +328,8 @@ def pack_sort_sprites(path):
                                 r'|battlenum_(?:battle|turn)|escape_icon[12]'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
                                 r'|middlebutton_label_(?:buy|detail|trade)_town'
+                                r'|largebutton_label_(?:sumboard|sumpowerup)|middlebutton_label_(?:magic|resist|special)'
+                                r'|minibutton_long_label_boardreset|summon_label_lv_big'
                                 r'|middlebutton_red_label_(?:details|receivingreward)'
                                 r'|quest_tab_mission_[12]|quest_mission_(?:cleared|achieving)'
                                 r'|quest_tab_(?:favorite|(?:event|enemy)(?:1st|2nd))_[12]'
