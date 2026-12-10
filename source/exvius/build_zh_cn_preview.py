@@ -386,7 +386,7 @@ def pack_sort_sprites(path):
                                 r'|unit_btn9_text_(?:all|buttlesupport|statussupport|special|magic)_[12]'
                                 r'|unit_resistbg(?:_s)?'
                                 r'|unit_lvup_info'
-                                r'|unit_chara_label_(?:friend|guest)|rank'
+                                r'|unit_chara_label_(?:friend|guest|leader|party(?:sub)?|lvmax)|unit_notequipped|rank'
                                 r'|fellow_status_label_(?:hp|mp|attack|defense|magic|mind)'
                                 r'|result_(?:txt_(?:exp|gil|unitexp)|rankup_info)'
                                 r'|unit_status_label_(?:lv|(?:hp|mp|attack|defense|magic|mind)(?:_off)?)'
@@ -434,7 +434,7 @@ def pack_sort_sprites(path):
                                 r'|thenumberof_(?:area|stage)|campaign_(?:rank|stamina)'
                                 r'|mypage_icon_(?:dailyreward|eg)[12]|rule_icon[12]'
                                 r'|mypage_(?:craft|expedition|summon)[123]'
-                                r'|res_spd_title|quest_result_animation|battle_animation(?:_ext2)?|battle_chain_animation'
+                                r'|res_spd_title|quest(?:_result)?_animation|battle_animation(?:_ext2)?|battle_chain_animation'
                                 r'|title_animation|common_animation|loading_txt'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):

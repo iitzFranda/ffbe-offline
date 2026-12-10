@@ -160,6 +160,10 @@ movz w11, #0x635f // "_cha"
 movk w11, #0x6168, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6e5f // "_not"
+movk w11, #0x746f, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x625f // "_btn"
 movk w11, #0x6e74, lsl #16
 cmp w12, w11
@@ -441,6 +445,10 @@ bl #0x0130e4b0 // strcmp
 cbz w0, use_texture_key
 mov x0, x20
 adr x1, mission_texture_basename
+bl #0x0130e4b0 // strcmp
+cbz w0, use_texture_key
+mov x0, x20
+adr x1, quest_texture_basename
 bl #0x0130e4b0 // strcmp
 cbnz w0, return_sort_frame
 b use_texture_key
