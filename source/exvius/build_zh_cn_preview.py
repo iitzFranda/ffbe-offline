@@ -149,6 +149,12 @@ NAVIGATION_CODE_RANGES = (
     (0x0245166c, 0x02451670),  # Result summary rank-up announcement.
     (0x024517e0, 0x024517e4),  # Result summary rank-up energy gain.
     (0x0246b718, 0x0246b71c),  # How to Play heading.
+    (0x024fbd18, 0x024fbd1c),  # Shop slot expansion confirmation heading.
+    (0x024fe278, 0x024fe27c),  # Shop slot expansion category heading.
+    (0x024ff89c, 0x024ff8a0),  # Shop slot expansion performance note.
+    (0x024ff990, 0x024ff994),  # Shop slot expansion minimum.
+    (0x024ffa6c, 0x024ffa70),  # Shop slot expansion maximum.
+    (0x02500830, 0x02500834),  # Shop slot expansion selection heading.
     (0x0253ceac, 0x0253e54c),  # Quest progress and reward labels.
     (0x0253e54c, 0x0253fa90),  # Daily quest progress and reward labels.
     (0x02542a94, 0x02542b94),  # Quest list heading.
@@ -499,6 +505,7 @@ def pack_sort_sprites(path):
                                 r'|magic_(?:white|black|green|blue)|special)_[12]'
                                 r'|achieve_tab_(?:achieve|quest|colosseum|arena|enemy|total)_[12]'
                                 r'|largebutton_label_(?:commentedit|changename|setemblem)'
+                                r'|largebutton_label_inc_(?:unit|friend|item|material|equip|ability)capa'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
                                 r'|cancel|load|save|mail_getall'
