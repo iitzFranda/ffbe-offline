@@ -50,6 +50,10 @@ movz w11, #0x696d // "mini"
 movk w11, #0x696e, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x616d // "mail"
+movk w11, #0x6c69, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x696d // "miss"
 movk w11, #0x7373, lsl #16
 cmp w12, w11

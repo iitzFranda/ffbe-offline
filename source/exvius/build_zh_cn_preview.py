@@ -106,6 +106,10 @@ NAVIGATION_CODE_RANGES = (
     (0x0216c370, 0x0216c374),  # Ticket inventory heading.
     (0x0219197c, 0x02191980),  # Drop rates WebView heading.
     (0x021fa6e4, 0x021fb280),  # Items page and heading.
+    (0x02242454, 0x02242458),  # Mail detail received date.
+    (0x02249e34, 0x02249e38),  # Mail list heading.
+    (0x0224a9cc, 0x0224a9d0),  # Empty mailbox message.
+    (0x0224bc20, 0x0224bc24),  # Mail row received date.
     (0x0228e424, 0x0228e964),  # Town menu confirmation dialogs.
     (0x022bdac8, 0x022bf74c),  # Main menu and heading.
     (0x022c0620, 0x022c077c),  # Main menu button captions.
@@ -497,12 +501,13 @@ def pack_sort_sprites(path):
                                 r'|largebutton_label_(?:commentedit|changename|setemblem)'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
-                                r'|cancel|load|save'
+                                r'|cancel|load|save|mail_getall'
                                 r'|select(?:multi|single)(?:_s)?'
                                 r'|ability_(?:giveup|replace)|choose|confirm'
                                 r'|achievedetail|rewards|set|medals|complete|current|percentage|campaign|unitlist)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?|new|rankbonus|nocontinue)'
                                 r'|quest_raid_(?:full|hp|info|levelbonus|lv|orbcost(?:_large)?|stamina_large)'
+                                r'|mail_(?:receipt|noreceipt|read|unread)'
                                 r'|raid_gacha_icon[12]'
                                 r'|gacha_(?:bondsinfo|arenaticketinfo|(?:lapis)?ticketinfo_[12])'
                                 r'|gacha_boxtab_(?:green|red)_[1-5]_[12]'
