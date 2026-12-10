@@ -148,6 +148,10 @@ movz w11, #0x725f // "_res"
 movk w11, #0x7365, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x735f // "_sta"
+movk w11, #0x6174, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x705f // "_par"
 movk w11, #0x7261, lsl #16
 cmp w12, w11
