@@ -218,6 +218,8 @@ UNIT_UI_CODE_RANGES = (
     (0x02210ba0, 0x02211830),  # Item slot frame and caption.
     (0x0221a6b8, 0x0221ab20),  # Sell list header.
     (0x0221affc, 0x0221c9f4),  # Town shop sell quantity.
+    (0x0221d118, 0x0221d440),  # Inventory sale confirmation.
+    (0x0221e0b8, 0x0221e990),  # Inventory multi-sale totals.
     (0x02221ec8, 0x02222410),  # Equipment filter bottom buttons.
     (0x02222b40, 0x02224c8c),  # Equipment rarity, type, element and ailment headings.
     (0x02228078, 0x02228c58),  # Optimize equipment element headings.
@@ -426,7 +428,7 @@ def pack_sort_sprites(path):
                                 r'|battle_prog_(?:start|boss)'
                                 r'|battle_anitxt_(?:damage|chain)|battle_txt_1turndamage'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
-                                r'|middlebutton_label_(?:ok|close|home)'
+                                r'|middlebutton_label_(?:ok|close|home|sell)'
                                 r'|largebutton_label_getreward'
                                 r'|largebutton_label_rb_(?:battlestart|ok|start)'
                                 r'|rb_(?:colosseum_icon[12]|button_(?:ranker|detail|friend|oneself)[12]'
@@ -461,6 +463,7 @@ def pack_sort_sprites(path):
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
                                 r'|cancel|load|save'
+                                r'|select(?:multi|single)(?:_s)?'
                                 r'|achievedetail|rewards|set|medals|complete|current|percentage|campaign|unitlist)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?|new|rankbonus|nocontinue)'
                                 r'|quest_raid_(?:full|hp|info|levelbonus|lv|orbcost(?:_large)?|stamina_large)'
