@@ -18,6 +18,18 @@ movz w11, #0x6272 // "rb_"
 movk w11, #0x005f, lsl #16
 cmp w13, w11
 b.eq search_ui_frames
+movz w11, #0x6765 // "eg_"
+movk w11, #0x005f, lsl #16
+cmp w13, w11
+b.eq search_ui_frames
+movz w11, #0x6172 // "rare"
+movk w11, #0x6572, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6573 // "sett"
+movk w11, #0x7474, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x6f73 // "sort"
 movk w11, #0x7472, lsl #16
 cmp w12, w11

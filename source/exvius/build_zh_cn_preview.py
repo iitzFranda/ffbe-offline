@@ -199,6 +199,12 @@ UNIT_UI_CODE_RANGES = (
     (0x020bf3e0, 0x020bff84),  # Equipment recipe filters.
     (0x020c0548, 0x020c0980),  # Item recipe filters.
     (0x020c12e0, 0x020c1718),  # Ability recipe filters.
+    (0x020cf73c, 0x020cfa50),  # Equipment enhancement ability selection prompt.
+    (0x020d8aa0, 0x020d8b44),  # Equipment enhancement selection confirmation heading.
+    (0x020d8ee0, 0x020d8f84),  # Equipment enhancement detail confirmation heading.
+    (0x020d9278, 0x020d9378),  # Equipment enhancement equipment list heading.
+    (0x020e77c4, 0x020e88e4),  # Equipment enhancement landing page prompts.
+    (0x01a57fd8, 0x01a58ad4),  # Equipment enhancement empty ability label.
     (0x01a67f10, 0x01a68db8),  # Active equipment and ability sort criteria.
     (0x01a8c794, 0x01a8d48c),  # Ability detail target captions.
     (0x01a8d690, 0x01a8d694),  # Shared ability detail vocabulary lookup.
@@ -396,6 +402,9 @@ def pack_sort_sprites(path):
                          'mission_clear_telop.png': (639, 96), 'mission_clearwindow_top.png': (569, 96),
                          'mission_plate_list_clear.png': (624, 168),
                          'rb_rewards.png': (640, 48),
+                         'eg_chooseability_bg_top.png': (640, 184),
+                         'eg_frame_big.png': (640, 288), 'eg_frame_small.png': (629, 179),
+                         'eg_growable_frame.png': (610, 184), 'eg_rareability_line.png': (534, 44),
                          **{f'rb_{label}_frame_top.png': (640, 64)
                             for label in ('attendancerule', 'reward', 'specialrule', 'unitbonusrule')}}
     tutorial_page = re.compile(
@@ -429,6 +438,8 @@ def pack_sort_sprites(path):
                                 r'|battle_anitxt_(?:damage|chain)|battle_txt_1turndamage'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
                                 r'|middlebutton_label_(?:ok|close|home|sell)'
+                                r'|middlebutton_label_(?:giveup|goback|growth|growthequipmen|remove)'
+                                r'|largebutton_label_challenge'
                                 r'|largebutton_label_getreward'
                                 r'|largebutton_label_rb_(?:battlestart|ok|start)'
                                 r'|rb_(?:colosseum_icon[12]|button_(?:ranker|detail|friend|oneself)[12]'
@@ -438,6 +449,10 @@ def pack_sort_sprites(path):
                                 r'|tabbutton_(?:rule|(?:weekly_|monthly_)?reward)[12]'
                                 r'|period|rate|bonus|unitbonus|winningstreak|rewards'
                                 r'|(?:attendancerule|reward|specialrule|unitbonusrule)_frame_top)'
+                                r'|eg_(?:button_(?:select_eg|depart|to_battle)[12]|ability_new|acquire|chooseability_bg_top'
+                                r'|difficulty(?:_large)?|floor|frame_(?:big|small)|growable_frame'
+                                r'|next_arrow|orbcost(?:_large)?|rareability_line)'
+                                r'|(?:rareability|settingequipment)_icon[12]'
                                 r'|mission_(?:animation|clear_telop|clearwindow_top|plate_list_clear'
                                 r'|plate_challenge_(?:perioddisplay|upper_limit))'
                                 r'|middlebutton_label_(?:buy|detail|trade)_town'
@@ -464,6 +479,7 @@ def pack_sort_sprites(path):
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
                                 r'|cancel|load|save'
                                 r'|select(?:multi|single)(?:_s)?'
+                                r'|ability_(?:giveup|replace)|choose|confirm'
                                 r'|achievedetail|rewards|set|medals|complete|current|percentage|campaign|unitlist)'
                                 r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?|new|rankbonus|nocontinue)'
                                 r'|quest_raid_(?:full|hp|info|levelbonus|lv|orbcost(?:_large)?|stamina_large)'
