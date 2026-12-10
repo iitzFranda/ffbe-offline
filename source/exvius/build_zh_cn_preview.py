@@ -295,6 +295,8 @@ UNIT_UI_CODE_RANGES = (
     (0x02445948, 0x0244594c),  # Result first-clear reward heading.
     (0x02445a38, 0x02445a3c),  # Result achievement reward heading.
     (0x02449f2c, 0x02449f30),  # Result item page Next button.
+    (0x024e574c, 0x024e5750),  # Exchange shop list quantity held.
+    (0x024eac28, 0x024eac2c),  # Global exchange shop list quantity held.
     (0x02529cac, 0x0252a710),  # Ability detail skill category and type.
     (0x0253a1a0, 0x0253a3c0),  # Shared filter confirmation.
     (0x025c2e54, 0x025c4e5c),  # Shared unit header.
