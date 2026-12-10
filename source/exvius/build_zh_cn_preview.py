@@ -388,14 +388,16 @@ def pack_sort_sprites(path):
                          'battle_chain_animation.png': (466, 736), 'title_animation.png': (523, 87),
                          'mission_clear_telop.png': (639, 96), 'mission_clearwindow_top.png': (569, 96),
                          'mission_plate_list_clear.png': (624, 168)}
+    tutorial_page = re.compile(r'tuto(?:9000_[1-3]|6000_1|12000_1)\.png')
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
-        if not isinstance(frames, dict) or not 1 <= len(frames) <= 512:
-            raise ValueError('Expected between 1 and 512 UI frames')
+        if not isinstance(frames, dict) or not 1 <= len(frames) <= 1024:
+            raise ValueError('Expected between 1 and 1024 UI frames')
         table = bytearray(struct.pack('<II', len(frames), 0))
         payload_base = len(table) + len(frames) * record.size
         pixels = bytearray()
         for name, frame in sorted(frames.items()):
+            is_tutorial_page = tutorial_page.fullmatch(name) is not None
             if not re.fullmatch(r'(?:sort_[a-z0-9_]+|unit_equip_category_[a-z0-9_]+'
                                 r'|unit_tab_(?:normal|other|all)_[12]'
                                 r'|unit_btn9_text_(?:all|buttlesupport|statussupport|special|magic)_[12]'
@@ -452,14 +454,15 @@ def pack_sort_sprites(path):
                                 r'|res_spd_title|quest(?:_result)?_animation|battle_animation(?:_ext2)?|battle_chain_animation'
                                 r'|title_animation|common_animation|loading_txt'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
-                                r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
+                                r'|event_skip(?:button[12])?|event_pause-08)\.png', name) and not is_tutorial_page:
                 raise ValueError(f'Unsupported UI frame: {name}')
             left, top, width, height = frame['rect']
             atlas_width, atlas_height = frame['atlas']
-            expected_size = large_frame_sizes.get(name)
+            expected_size = (640, 755) if is_tutorial_page else large_frame_sizes.get(name)
             valid_size = (width, height) == expected_size if expected_size else 0 < width <= 512 and 0 < height <= 512
             if not (valid_size and 0 <= left and 0 <= top
-                    and left + width <= atlas_width <= 4096 and top + height <= atlas_height <= 4096):
+                    and left + width <= atlas_width <= 4096 and top + height <= atlas_height <= 4096
+                    and (not is_tutorial_page or (left, top, atlas_width, atlas_height) == (0, 0, width, height))):
                 raise ValueError(f'Invalid pixel rectangle for {name}')
             name_offset = payload_base + len(pixels)
             pixels.extend(name.encode('ascii') + b'\0')
@@ -512,7 +515,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     source = source.replace('@UNIT_UI_ENTRY@', 'b options_batch_named' if unit_ui else '')
     source = source.replace('@SORT_SPRITE_ENTRY@', 'b localize_sort_frame' if sort_sprites else '')
     source = source.replace('@ANIMATION_TEXTURE_ENTRY@', 'b localize_animation_texture' if sort_sprites else '')
-    source = source.replace('@SUMMON_BUTTON_ENTRY@', 'b localize_summon_button' if sort_sprites else '')
+    source = source.replace('@NAMED_TEXTURE_ENTRY@', 'b localize_catalog_texture' if sort_sprites else '')
     source = source.replace('@SUMMON_FREE_PRICE_ENTRY@', 'b skip_free_summon_price' if sort_sprites else '')
     source = source.replace('@SUMMON_FREE_POSSESSION_ENTRY@', 'b skip_free_summon_possession' if sort_sprites else '')
     text = dict(options_text or {})
@@ -621,7 +624,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     if sort_sprites:
         entries.append((0x02a8f070, 'sub sp, sp, #0x70', 'b', 'localize approved UI sprite frames'))
         entries.append((0x01ee51d4, 'bl #0x01f39248', 'bl', 'localize supported SpriteStudio textures'))
-        summon_button_entry = patch_virtual + len(entries) * 4
+        named_texture_entry = patch_virtual + len(entries) * 4
         entries.append((0x02144718, 'bl #0x01f39248', 'bl', 'localize the summon button'))
         entries.append((0x02144294, 'cmp w23, #1', 'b', 'skip duplicate price on the free summon button'))
         entries.append((0x021350bc, 'cbz x0, #0x021337f4', 'b', 'skip the empty free summon possession row'))
@@ -635,11 +638,11 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         patched[offset:offset + 4] = assemble(assembler, code, address)
 
     if sort_sprites:
-        for address in (0x02144758, 0x02134798, 0x021347d8):
+        for address in (0x02144758, 0x02134798, 0x021347d8, 0x02589210):
             offset = code_offset(text_segments, address, 4)
             if original[offset:offset + 4] != assemble(assembler, 'bl #0x01f39248', address):
-                raise ValueError(f'Unexpected summon button texture call at {address:#x}')
-            patched[offset:offset + 4] = assemble(assembler, f'bl #{summon_button_entry:#x}', address)
+                raise ValueError(f'Unexpected catalogue texture call at {address:#x}')
+            patched[offset:offset + 4] = assemble(assembler, f'bl #{named_texture_entry:#x}', address)
 
     if quest_entry is not None:
         for index, address in enumerate((0x0255402c, 0x025540cc)):

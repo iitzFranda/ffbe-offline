@@ -393,9 +393,9 @@ localize_animation_texture:
 mov w8, wzr
 b localize_named_texture
 
-// Summon buttons are individual PNGs. Match their basename inside the
-// catalogue and update the native texture without changing its geometry.
-localize_summon_button:
+// Summon buttons and tutorial pages are individual PNGs. Match their basename
+// in the catalogue and update the native texture without changing its geometry.
+localize_catalog_texture:
 mov w8, #1
 localize_named_texture:
 stp x29, x30, [sp, #-80]!
