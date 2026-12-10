@@ -370,7 +370,9 @@ def pack_sort_sprites(path):
     record = struct.Struct('<4f2H5IQ')
     large_frame_sizes = {'unit_resistbg.png': (640, 232), 'unit_resistbg_s.png': (640, 156),
                          'quest_result_animation.png': (611, 146), 'battle_animation.png': (880, 496),
-                         'battle_chain_animation.png': (466, 736), 'title_animation.png': (523, 87)}
+                         'battle_chain_animation.png': (466, 736), 'title_animation.png': (523, 87),
+                         'mission_clear_telop.png': (639, 96), 'mission_clearwindow_top.png': (569, 96),
+                         'mission_plate_list_clear.png': (624, 168)}
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
         if not isinstance(frames, dict) or not 1 <= len(frames) <= 512:
@@ -394,7 +396,10 @@ def pack_sort_sprites(path):
                                 r'|battle_prog_(?:start|boss)'
                                 r'|battle_anitxt_(?:damage|chain)|battle_txt_1turndamage'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
-                                r'|middlebutton_label_(?:ok|close)'
+                                r'|middlebutton_label_(?:ok|close|home)'
+                                r'|largebutton_label_getreward'
+                                r'|mission_(?:animation|clear_telop|clearwindow_top|plate_list_clear'
+                                r'|plate_challenge_(?:perioddisplay|upper_limit))'
                                 r'|middlebutton_label_(?:buy|detail|trade)_town'
                                 r'|largebutton_label_(?:sumboard|sumpowerup)|middlebutton_label_(?:magic|resist|special)'
                                 r'|minibutton_long_label_boardreset|summon_label_lv_big'

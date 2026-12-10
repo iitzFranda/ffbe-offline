@@ -243,6 +243,8 @@ title_texture_basename:
 .asciz "title_animation.png"
 common_texture_basename:
 .asciz "common_animation.png"
+mission_texture_basename:
+.asciz "mission_animation.png"
 preference_name:
 .asciz "LANGUAGE_SIMPLIFIED_CHINESE"
 language_code:
