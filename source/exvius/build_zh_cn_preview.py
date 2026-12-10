@@ -107,6 +107,8 @@ NAVIGATION_CODE_RANGES = (
     (0x0216c370, 0x0216c374),  # Ticket inventory heading.
     (0x0219197c, 0x02191980),  # Drop rates WebView heading.
     (0x021fa6e4, 0x021fb280),  # Items page and heading.
+    (0x021fc074, 0x021fc078),  # Item loadout quantity heading.
+    (0x021fe524, 0x021fe528),  # Item loadout selection heading.
     (0x02242454, 0x02242458),  # Mail detail received date.
     (0x02249e34, 0x02249e38),  # Mail list heading.
     (0x0224a9cc, 0x0224a9d0),  # Empty mailbox message.
@@ -252,6 +254,7 @@ UNIT_UI_CODE_RANGES = (
     (0x021196dc, 0x021198a8),  # Suggested friend list heading.
     (0x0211a6f0, 0x0211ab98),  # Suggested friend list messages.
     (0x0211b478, 0x0211b7a0),  # Active suggested friend sort criterion.
+    (0x021fd0b0, 0x021fd0b4),  # Item loadout quantity held.
     (0x021ffd5c, 0x02202000),  # Equipment item details.
     (0x0220ba68, 0x0220bdac),  # Empty inventory messages.
     (0x0220e0f8, 0x0220e564),  # Inventory list titles and sort heading.
