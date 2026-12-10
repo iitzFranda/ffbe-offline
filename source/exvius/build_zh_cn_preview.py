@@ -336,6 +336,7 @@ def pack_sort_sprites(path):
                                 r'|battle_unit_limit_gauge(?:_full)?'
                                 r'|battlenum_(?:battle|turn)|escape_icon[12]'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
+                                r'|middlebutton_label_(?:ok|close)'
                                 r'|middlebutton_label_(?:buy|detail|trade)_town'
                                 r'|largebutton_label_(?:sumboard|sumpowerup)|middlebutton_label_(?:magic|resist|special)'
                                 r'|minibutton_long_label_boardreset|summon_label_lv_big'
