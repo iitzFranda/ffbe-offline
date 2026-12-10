@@ -13,6 +13,11 @@ check_sort_frame_key:
 cmp x9, #5
 b.lo stock_sort_frame
 ldr w12, [x10]
+and w13, w12, #0xffffff
+movz w11, #0x6272 // "rb_"
+movk w11, #0x005f, lsl #16
+cmp w13, w11
+b.eq search_ui_frames
 movz w11, #0x6f73 // "sort"
 movk w11, #0x7472, lsl #16
 cmp w12, w11
