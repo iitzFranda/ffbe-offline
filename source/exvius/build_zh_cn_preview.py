@@ -58,6 +58,7 @@ NAVIGATION_CODE_RANGES = (
     (0x01e60244, 0x01e60338),  # Craft menu heading.
     (0x01e63c48, 0x01e65694),  # Global shop layout.
     (0x01e65694, 0x01e65794),  # Shop heading.
+    (0x01e66d48, 0x01e66d4c),  # Shop Lapis Held heading.
     (0x01e6745c, 0x01e68a24),  # Alternate shop layout.
     (0x020315ac, 0x020315b0),  # Tutorial heading.
     (0x02058534, 0x02058538),  # Esper list title.
@@ -155,6 +156,16 @@ NAVIGATION_CODE_RANGES = (
     (0x024ff990, 0x024ff994),  # Shop slot expansion minimum.
     (0x024ffa6c, 0x024ffa70),  # Shop slot expansion maximum.
     (0x02500830, 0x02500834),  # Shop slot expansion selection heading.
+    (0x02514a70, 0x02514a74),  # Shop recovery item detail heading.
+    (0x02516044, 0x02516048),  # Shop recovery item detail quantity held.
+    (0x025183b4, 0x025183b8),  # Shop recovery item list quantity held.
+    (0x02518c00, 0x02518c04),  # Shop recovery empty list.
+    (0x025195f8, 0x025195fc),  # Shop recovery full energy notice.
+    (0x0251a804, 0x0251a808),  # Shop recovery Lapis held.
+    (0x0251af7c, 0x0251af80),  # Shop recovery Lapis price.
+    (0x0251b0b0, 0x0251b0b4),  # Shop recovery energy description.
+    (0x0251c110, 0x0251c114),  # Shop recovery list heading.
+    (0x0251c1c4, 0x0251c1c8),  # Shop recovery alternate full energy notice.
     (0x0253ceac, 0x0253e54c),  # Quest progress and reward labels.
     (0x0253e54c, 0x0253fa90),  # Daily quest progress and reward labels.
     (0x02542a94, 0x02542b94),  # Quest list heading.
