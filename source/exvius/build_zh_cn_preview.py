@@ -412,7 +412,7 @@ def pack_sort_sprites(path):
     # Pixel rectangle, atlas size, payload offsets, then last uploaded GPU texture and locale.
     record = struct.Struct('<4f2H5IQ')
     large_frame_sizes = {'unit_resistbg.png': (640, 232), 'unit_resistbg_s.png': (640, 156),
-                         'quest_result_animation.png': (611, 146), 'battle_animation.png': (880, 496),
+                         'quest_result_animation.png': (943, 510), 'battle_animation.png': (880, 496),
                          'battle_chain_animation.png': (466, 736), 'title_animation.png': (523, 87),
                          'mission_clear_telop.png': (639, 96), 'mission_clearwindow_top.png': (569, 96),
                          'mission_plate_list_clear.png': (624, 168),
