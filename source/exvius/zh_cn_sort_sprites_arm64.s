@@ -53,6 +53,14 @@ movz w11, #0x7173 // "sq_l"
 movk w11, #0x6c5f, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x7173 // "sq_n"
+movk w11, #0x6e5f, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6568 // "help"
+movk w11, #0x706c, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x7263 // "cre_"
 movk w11, #0x5f65, lsl #16
 cmp w12, w11
@@ -222,6 +230,10 @@ cmp w12, w11
 b.eq search_ui_frames
 movz w11, #0x5f74 // "t_no"
 movk w11, #0x6f6e, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x5f74 // "t_ne"
+movk w11, #0x656e, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
 movz w11, #0x5f74 // "t_st"
