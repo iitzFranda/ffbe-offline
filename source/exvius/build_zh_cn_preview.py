@@ -200,6 +200,8 @@ UNIT_UI_CODE_RANGES = (
     (0x020c0548, 0x020c0980),  # Item recipe filters.
     (0x020c12e0, 0x020c1718),  # Ability recipe filters.
     (0x01a67f10, 0x01a68db8),  # Active equipment and ability sort criteria.
+    (0x01a8c794, 0x01a8d48c),  # Ability detail target captions.
+    (0x01a8d690, 0x01a8d694),  # Shared ability detail vocabulary lookup.
     (0x02103520, 0x021046b4),  # Friend gift row labels.
     (0x0210c72c, 0x0210cdb4),  # Friend list empty state.
     (0x0210d268, 0x0210d8a8),  # Friend list heading and active sort criterion.
@@ -253,6 +255,7 @@ UNIT_UI_CODE_RANGES = (
     (0x02445948, 0x0244594c),  # Result first-clear reward heading.
     (0x02445a38, 0x02445a3c),  # Result achievement reward heading.
     (0x02449f2c, 0x02449f30),  # Result item page Next button.
+    (0x02529cac, 0x0252a710),  # Ability detail skill category and type.
     (0x0253a1a0, 0x0253a3c0),  # Shared filter confirmation.
     (0x025c2e54, 0x025c4e5c),  # Shared unit header.
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
@@ -276,6 +279,7 @@ UNIT_UI_CODE_RANGES = (
     (0x02697d3c, 0x02697de0),  # Owned unit list heading.
     (0x0269b0fc, 0x0269c218),  # Unit filter bottom controls.
     (0x0269de28, 0x026a60a4),  # Unit filter section headings.
+    (0x026a83d0, 0x026a83d4),  # Skill unlock level caption.
     (0x026a8e90, 0x026ad330),  # Unit menu and selection popup.
     (0x02719800, 0x02719e30),  # Vision card element resistance heading.
 )
