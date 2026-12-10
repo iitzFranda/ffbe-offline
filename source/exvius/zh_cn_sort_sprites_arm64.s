@@ -402,6 +402,10 @@ cbz w0, use_vortex_title_key
 mov x0, x20
 adr x1, result_texture_basename
 bl #0x0130e4b0 // strcmp
+cbz w0, use_texture_key
+mov x0, x20
+adr x1, battle_texture_basename
+bl #0x0130e4b0 // strcmp
 cbnz w0, return_sort_frame
 b use_texture_key
 use_vortex_title_key:

@@ -369,7 +369,7 @@ def pack_sort_sprites(path):
     # Pixel rectangle, atlas size, payload offsets, then last uploaded GPU texture and locale.
     record = struct.Struct('<4f2H5IQ')
     large_frame_sizes = {'unit_resistbg.png': (640, 232), 'unit_resistbg_s.png': (640, 156),
-                         'quest_result_animation.png': (611, 146)}
+                         'quest_result_animation.png': (611, 146), 'battle_animation.png': (600, 202)}
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
         if not isinstance(frames, dict) or not 1 <= len(frames) <= 512:
@@ -426,7 +426,7 @@ def pack_sort_sprites(path):
                                 r'|thenumberof_(?:area|stage)|campaign_(?:rank|stamina)'
                                 r'|mypage_icon_(?:dailyreward|eg)[12]|rule_icon[12]'
                                 r'|mypage_(?:craft|expedition|summon)[123]'
-                                r'|res_spd_title|quest_result_animation'
+                                r'|res_spd_title|(?:quest_result|battle)_animation'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')

@@ -233,6 +233,8 @@ vortex_title_key:
 .asciz "res_spd_title.png"
 result_texture_basename:
 .asciz "quest_result_animation.png"
+battle_texture_basename:
+.asciz "battle_animation.png"
 preference_name:
 .asciz "LANGUAGE_SIMPLIFIED_CHINESE"
 language_code:
