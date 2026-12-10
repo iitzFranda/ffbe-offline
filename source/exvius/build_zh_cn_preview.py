@@ -387,7 +387,10 @@ def pack_sort_sprites(path):
                          'quest_result_animation.png': (611, 146), 'battle_animation.png': (880, 496),
                          'battle_chain_animation.png': (466, 736), 'title_animation.png': (523, 87),
                          'mission_clear_telop.png': (639, 96), 'mission_clearwindow_top.png': (569, 96),
-                         'mission_plate_list_clear.png': (624, 168)}
+                         'mission_plate_list_clear.png': (624, 168),
+                         'rb_rewards.png': (640, 48),
+                         **{f'rb_{label}_frame_top.png': (640, 64)
+                            for label in ('attendancerule', 'reward', 'specialrule', 'unitbonusrule')}}
     tutorial_page = re.compile(
         r'(?:tuto(?:(?:9000|28000)_[1-3]|(?:6000|8000|12000|19000)_1|(?:18000|20000)_[12])'
         r'|global_expd_tuto(?:2000_[1-3]|[345]000_[12]))\.png'
@@ -418,10 +421,14 @@ def pack_sort_sprites(path):
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
                                 r'|middlebutton_label_(?:ok|close|home)'
                                 r'|largebutton_label_getreward'
-                                r'|largebutton_label_rb_(?:battlestart|start)'
-                                r'|rb_(?:colosseum_icon[12]|button_ranker[12]|button_label_(?:partyedit|selectopponent)'
+                                r'|largebutton_label_rb_(?:battlestart|ok|start)'
+                                r'|rb_(?:colosseum_icon[12]|button_(?:ranker|detail|friend|oneself)[12]'
+                                r'|button_label_(?:partyedit|selectopponent)'
                                 r'|minibutton_label_(?:currentranking|lastranking)|arenapt_total|rankingpt(?:_total)?'
-                                r'|result_(?:arenapt|rankingpt))'
+                                r'|result(?:_(?:arenapt|rankingpt|bonus|unitbonus))?'
+                                r'|tabbutton_(?:rule|(?:weekly_|monthly_)?reward)[12]'
+                                r'|period|rate|bonus|unitbonus|winningstreak|rewards'
+                                r'|(?:attendancerule|reward|specialrule|unitbonusrule)_frame_top)'
                                 r'|mission_(?:animation|clear_telop|clearwindow_top|plate_list_clear'
                                 r'|plate_challenge_(?:perioddisplay|upper_limit))'
                                 r'|middlebutton_label_(?:buy|detail|trade)_town'
