@@ -347,6 +347,7 @@ def pack_sort_sprites(path):
                                 r'|unit_resistbg(?:_s)?'
                                 r'|unit_chara_label_(?:friend|guest)|rank'
                                 r'|fellow_status_label_(?:hp|mp|attack|defense|magic|mind)'
+                                r'|result_(?:txt_(?:exp|gil|unitexp)|rankup_info)'
                                 r'|unit_status_label_(?:lv|(?:hp|mp|attack|defense|magic|mind)(?:_off)?)'
                                 r'|battle_com_[a-z]+_btn[12]|battle_list_return_btn[12]'
                                 r'|battle_unit_(?:limit_gauge(?:_full)?|hp_gauge|mp_(?:long_)?gauge)'

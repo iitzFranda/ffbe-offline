@@ -121,6 +121,10 @@ movz w11, #0x6566 // "fell"
 movk w11, #0x6c6c, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6572 // "resu"
+movk w11, #0x7573, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x6172 // "rank"
 movk w11, #0x6b6e, lsl #16
 cmp w12, w11
