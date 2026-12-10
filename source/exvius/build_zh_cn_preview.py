@@ -368,7 +368,8 @@ def pack_sort_sprites(path):
         return b''
     # Pixel rectangle, atlas size, payload offsets, then last uploaded GPU texture and locale.
     record = struct.Struct('<4f2H5IQ')
-    resistance_sizes = {'unit_resistbg.png': (640, 232), 'unit_resistbg_s.png': (640, 156)}
+    large_frame_sizes = {'unit_resistbg.png': (640, 232), 'unit_resistbg_s.png': (640, 156),
+                         'quest_result_animation.png': (611, 146)}
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
         if not isinstance(frames, dict) or not 1 <= len(frames) <= 512:
@@ -425,13 +426,13 @@ def pack_sort_sprites(path):
                                 r'|thenumberof_(?:area|stage)|campaign_(?:rank|stamina)'
                                 r'|mypage_icon_(?:dailyreward|eg)[12]|rule_icon[12]'
                                 r'|mypage_(?:craft|expedition|summon)[123]'
-                                r'|res_spd_title'
+                                r'|res_spd_title|quest_result_animation'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
             left, top, width, height = frame['rect']
             atlas_width, atlas_height = frame['atlas']
-            expected_size = resistance_sizes.get(name)
+            expected_size = large_frame_sizes.get(name)
             valid_size = (width, height) == expected_size if expected_size else 0 < width <= 512 and 0 < height <= 512
             if not (valid_size and 0 <= left and 0 <= top
                     and left + width <= atlas_width <= 4096 and top + height <= atlas_height <= 4096):
@@ -486,7 +487,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     source = source.replace('@MST_TEXT_ENTRY@', 'b mst_text_lookup' if mst_text else '')
     source = source.replace('@UNIT_UI_ENTRY@', 'b options_batch_named' if unit_ui else '')
     source = source.replace('@SORT_SPRITE_ENTRY@', 'b localize_sort_frame' if sort_sprites else '')
-    source = source.replace('@VORTEX_TITLE_ENTRY@', 'b localize_vortex_title' if sort_sprites else '')
+    source = source.replace('@ANIMATION_TEXTURE_ENTRY@', 'b localize_animation_texture' if sort_sprites else '')
     source = source.replace('@SUMMON_BUTTON_ENTRY@', 'b localize_summon_button' if sort_sprites else '')
     source = source.replace('@SUMMON_FREE_PRICE_ENTRY@', 'b skip_free_summon_price' if sort_sprites else '')
     source = source.replace('@SUMMON_FREE_POSSESSION_ENTRY@', 'b skip_free_summon_possession' if sort_sprites else '')
@@ -595,7 +596,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         entries.append((0x01a453b8, 'b #0x01344130', 'b', 'localize named layout captions'))
     if sort_sprites:
         entries.append((0x02a8f070, 'sub sp, sp, #0x70', 'b', 'localize approved UI sprite frames'))
-        entries.append((0x01ee51d4, 'bl #0x01f39248', 'bl', 'localize the home Vortex title'))
+        entries.append((0x01ee51d4, 'bl #0x01f39248', 'bl', 'localize supported SpriteStudio textures'))
         summon_button_entry = patch_virtual + len(entries) * 4
         entries.append((0x02144718, 'bl #0x01f39248', 'bl', 'localize the summon button'))
         entries.append((0x02144294, 'cmp w23, #1', 'b', 'skip duplicate price on the free summon button'))

@@ -356,9 +356,8 @@ stock_sort_frame:
 sub sp, sp, #0x70
 b #0x02a8f074
 
-// SpriteStudio loads this atlas without going through SpriteFrameCache.
-// Keep the original texture and animation and update only the named title tile.
-localize_vortex_title:
+// SpriteStudio loads its atlases without going through SpriteFrameCache.
+localize_animation_texture:
 mov w8, wzr
 b localize_named_texture
 
@@ -385,33 +384,29 @@ tst w9, #1
 add x0, x20, #1
 csel x0, x11, x0, ne
 csel x9, x10, x12, ne
-cbnz w25, find_button_basename
-subs x9, x9, #18
-b.lo return_sort_frame
-add x0, x0, x9
-b.eq match_vortex_texture
-ldurb w10, [x0, #-1]
-cmp w10, #47
-b.ne return_sort_frame
-match_vortex_texture:
-adr x1, vortex_texture_basename
-bl #0x0130e4b0 // strcmp
-cbnz w0, return_sort_frame
-adr x20, vortex_title_key
-mov x24, x19
-b read_ui_tile_catalog
-
-find_button_basename:
 add x20, x0, x9
-button_basename_scan:
+texture_basename_scan:
 cmp x20, x0
-b.eq match_button_texture
+b.eq match_texture_basename
 ldurb w10, [x20, #-1]
 cmp w10, #47
-b.eq match_button_texture
+b.eq match_texture_basename
 sub x20, x20, #1
-b button_basename_scan
-match_button_texture:
+b texture_basename_scan
+match_texture_basename:
+cbnz w25, use_texture_key
+mov x0, x20
+adr x1, vortex_texture_basename
+bl #0x0130e4b0 // strcmp
+cbz w0, use_vortex_title_key
+mov x0, x20
+adr x1, result_texture_basename
+bl #0x0130e4b0 // strcmp
+cbnz w0, return_sort_frame
+b use_texture_key
+use_vortex_title_key:
+adr x20, vortex_title_key
+use_texture_key:
 mov x24, x19
 b read_ui_tile_catalog
 
