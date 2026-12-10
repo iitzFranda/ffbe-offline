@@ -204,7 +204,10 @@ UNIT_UI_CODE_RANGES = (
     (0x01ff9800, 0x01ff9900),  # Records title.
     (0x01ffdd84, 0x01ffde84),  # Medal details title.
     (0x01ffebe0, 0x01ffece0),  # Medal rewards title.
-    (0x01fff288, 0x02000228),  # Empty medal rewards message.
+    (0x01fff288, 0x02000228),  # Medal reward rows and empty state.
+    (0x02000290, 0x02000294),  # Bronze medal reward.
+    (0x020002ec, 0x020002f0),  # Silver medal reward.
+    (0x02000348, 0x0200034c),  # Gold medal reward.
     (0x02002970, 0x02002a70),  # Medal page heading.
     (0x020098dc, 0x0200a368),  # Next trophy reward heading.
     (0x0202ddbc, 0x0202fae0),  # Battle menu headings and controls.
@@ -480,7 +483,7 @@ def pack_sort_sprites(path):
                                 r'|battle_prog_(?:start|boss)'
                                 r'|battle_anitxt_(?:damage|chain)|battle_txt_1turndamage'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
-                                r'|middlebutton_label_(?:ok|close|home|sell|cancellation|decide)'
+                                r'|middlebutton_label_(?:ok|close|home|sell|cancellation|decide|receive)'
                                 r'|middlebutton_label_(?:giveup|goback|growth|growthequipmen|remove)'
                                 r'|largebutton_label_challenge'
                                 r'|largebutton_label_getreward'
@@ -517,6 +520,7 @@ def pack_sort_sprites(path):
                                 r'|cre_label_(?:weapon|armor|accessory|recovery|strecovery|support|attack|other'
                                 r'|magic_(?:white|black|green|blue)|special)_[12]'
                                 r'|achieve_tab_(?:achieve|quest|colosseum|arena|enemy|total)_[12]'
+                                r'|mogmeter_(?:info|num|tap)'
                                 r'|largebutton_label_(?:commentedit|changename|setemblem)'
                                 r'|largebutton_label_inc_(?:unit|friend|item|material|equip|ability)capa'
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'

@@ -90,6 +90,10 @@ movz w11, #0x6361 // "achi"
 movk w11, #0x6968, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6f6d // "mogm"
+movk w11, #0x6d67, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x616c // "larg"
 movk w11, #0x6772, lsl #16
 cmp w12, w11
