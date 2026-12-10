@@ -262,6 +262,29 @@ def assemble(assembler, source, address):
     return bytes(code)
 
 
+def assemble_block(assembler, source, address):
+    # Keystone resolves numerical PC-relative operands before laying out inline
+    # data. Put a fixed-width marker at each such instruction and encode the
+    # instruction separately once its actual address is known.
+    instructions = []
+
+    def mark(match):
+        instructions.append(match[0].strip())
+        return f'brk #{0x4000 + len(instructions) - 1:#x}'
+
+    source = re.sub(
+        r'^[ \t]*(?:b(?:l|\.[a-z]+)?|cbn?z|tbn?z|adrp?)[ \t]+[^\r\n]*#0x[0-9a-fA-F]+[ \t]*$',
+        mark, source, flags=re.MULTILINE)
+    code = bytearray(assemble(assembler, source, address))
+    for index, instruction in enumerate(instructions):
+        marker = assemble(assembler, f'brk #{0x4000 + index:#x}', address)
+        offset = code.find(marker)
+        if offset < 0 or offset % 4 or code.find(marker, offset + 1) != -1:
+            raise ValueError(f'Unresolved assembly marker for {instruction}')
+        code[offset:offset + 4] = assemble(assembler, instruction, address + offset)
+    return bytes(code)
+
+
 def read_assembly(path):
     return '\n'.join(line.split('//', 1)[0] for line in path.read_text(encoding='utf-8').splitlines())
 
@@ -522,17 +545,17 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         for placeholder in ('@OPTIONS_ENTRIES@', '@OPTIONS_INITIALIZE@', '@OPTIONS_CODE@', '@OPTIONS_DATA@',
                             '@SORT_SPRITE_CODE@'):
             source = source.replace(placeholder, '')
-    blob = assemble(assembler, source, patch_virtual)
+    blob = assemble_block(assembler, source, patch_virtual)
     quest_entry = None
     if quest_details:
         blob += bytes(-len(blob) % 4)
         quest_entry = patch_virtual + len(blob)
         quest_source = read_assembly(ASSEMBLY.with_name('zh_cn_quest_detail_arm64.s'))
-        blob += assemble(assembler, quest_source, quest_entry)
+        blob += assemble_block(assembler, quest_source, quest_entry)
     blob += bytes(-len(blob) % 8)
     carousel_entry = patch_virtual + len(blob)
     carousel_source = read_assembly(ASSEMBLY.with_name('home_carousel_projection_arm64.s'))
-    blob += assemble(assembler, carousel_source, carousel_entry)
+    blob += assemble_block(assembler, carousel_source, carousel_entry)
     end = patch_file + len(blob)
     following_segment = min(PROGRAM_HEADER.unpack_from(original, offset)[2] for offset in load_headers
                             if PROGRAM_HEADER.unpack_from(original, offset)[2] > file_start)
