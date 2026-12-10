@@ -388,7 +388,10 @@ def pack_sort_sprites(path):
                          'battle_chain_animation.png': (466, 736), 'title_animation.png': (523, 87),
                          'mission_clear_telop.png': (639, 96), 'mission_clearwindow_top.png': (569, 96),
                          'mission_plate_list_clear.png': (624, 168)}
-    tutorial_page = re.compile(r'tuto(?:9000_[1-3]|6000_1|12000_1)\.png')
+    tutorial_page = re.compile(
+        r'(?:tuto(?:(?:9000|28000)_[1-3]|(?:6000|8000|12000|19000)_1|(?:18000|20000)_[12])'
+        r'|global_expd_tuto(?:2000_[1-3]|[345]000_[12]))\.png'
+    )
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
         if not isinstance(frames, dict) or not 1 <= len(frames) <= 1024:
