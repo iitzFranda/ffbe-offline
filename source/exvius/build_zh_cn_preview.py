@@ -888,23 +888,41 @@ def rebuild_bootstrap_dex(args, staging):
 
 def rebuild_webview_dex(args, staging):
     apktool, decoded = decode_dex(args, staging, WEBVIEW_DEX)
-    client = decoded / 'smali/com/square_enix/android_googleplay/FFBEWW/webview/LapisWebViewClient.smali'
-    body = client.read_text(encoding='utf-8')
-    for register in ('p2', 'v0'):
-        original = (f'    invoke-static {{{register}}}, Lcom/exvius/local/DirectWeb;'
-                    '->webResource(Ljava/lang/String;)Landroid/webkit/WebResourceResponse;')
-        if body.count(original) != 1:
-            raise ValueError('Unexpected Android WebView interception code')
-        replacement = (
-            f'    invoke-static {{p1, {register}}}, Lcom/exvius/local/BundledQuestDetails;'
-            '->intercept(Landroid/webkit/WebView;Ljava/lang/String;)Landroid/webkit/WebResourceResponse;\n'
-            '    move-result-object p1\n'
-            '    if-eqz p1, :original_web_resource\n'
-            '    return-object p1\n'
-            '    :original_web_resource\n' + original
-        )
-        body = body.replace(original, replacement)
-    client.write_text(body, encoding='utf-8')
+    webview = decoded / 'smali/com/square_enix/android_googleplay/FFBEWW/webview'
+    post = webview / 'LapisWebView$b.smali'
+    body = post.read_text(encoding='utf-8')
+    original = ('    invoke-static {v0, v2, v3}, Lcom/exvius/local/DirectWeb;'
+                '->postLocalPage(Landroid/webkit/WebView;Ljava/lang/String;[B)V')
+    if body.count(original) != 1:
+        raise ValueError('Unexpected Android WebView POST code')
+    balance = (
+        '    invoke-static {v0, v2}, Lcom/exvius/local/LocalLapisBalance;'
+        '->show(Landroid/webkit/WebView;Ljava/lang/String;)Z\n'
+        '    move-result v1\n'
+        '    if-nez v1, :goto_1\n'
+    )
+    post.write_text(body.replace(original, balance + original), encoding='utf-8')
+
+    source_names = ['LocalLapisBalance']
+    if args.quest_details:
+        client = webview / 'LapisWebViewClient.smali'
+        body = client.read_text(encoding='utf-8')
+        for register in ('p2', 'v0'):
+            original = (f'    invoke-static {{{register}}}, Lcom/exvius/local/DirectWeb;'
+                        '->webResource(Ljava/lang/String;)Landroid/webkit/WebResourceResponse;')
+            if body.count(original) != 1:
+                raise ValueError('Unexpected Android WebView interception code')
+            replacement = (
+                f'    invoke-static {{p1, {register}}}, Lcom/exvius/local/BundledQuestDetails;'
+                '->intercept(Landroid/webkit/WebView;Ljava/lang/String;)Landroid/webkit/WebResourceResponse;\n'
+                '    move-result-object p1\n'
+                '    if-eqz p1, :original_web_resource\n'
+                '    return-object p1\n'
+                '    :original_web_resource\n' + original
+            )
+            body = body.replace(original, replacement)
+        client.write_text(body, encoding='utf-8')
+        source_names.append('BundledQuestDetails')
 
     rebuilt = staging / 'webview.apk'
     subprocess.run([*apktool, 'b', '-o', rebuilt, decoded], check=True)
@@ -912,14 +930,15 @@ def rebuild_webview_dex(args, staging):
     with zipfile.ZipFile(rebuilt) as output:
         webview_dex.write_bytes(output.read('classes.dex'))
     classes = staging / 'classes'
-    activity = ANDROID_SOURCE / 'com/exvius/local/BundledQuestDetails.java'
+    local_sources = ANDROID_SOURCE / 'com/exvius/local'
     subprocess.run([args.javac, '--release', '8', '-encoding', 'UTF-8', '-classpath', args.android_jar,
-                    '-d', classes, activity], check=True)
+                    '-sourcepath', ANDROID_SOURCE, '-d', classes,
+                    *(local_sources / f'{name}.java' for name in source_names)], check=True)
     dex_output = staging / 'dex'
     dex_output.mkdir()
     subprocess.run([args.java, '-cp', args.build_tools / 'lib/d8.jar', 'com.android.tools.r8.D8',
-                    '--min-api', '24', '--lib', args.android_jar, '--output', dex_output,
-                    webview_dex, classes / 'com/exvius/local/BundledQuestDetails.class'], check=True)
+                    '--min-api', '24', '--lib', args.android_jar, '--classpath', classes, '--output', dex_output,
+                    webview_dex, *(classes / 'com/exvius/local' / f'{name}.class' for name in source_names)], check=True)
     return (dex_output / 'classes.dex').read_bytes()
 
 
@@ -950,7 +969,7 @@ def build_apk(args):
         if args.story_patch:
             story_archive, story_metadata = pack_story_data(args.story_patch, staging, args.battle_patch)
             bootstrap_dex = rebuild_bootstrap_dex(args, staging / 'launcher')
-        if args.quest_details:
+        if args.story_patch or args.quest_details:
             webview_dex = rebuild_webview_dex(args, staging / 'webview')
         with zipfile.ZipFile(args.apk) as source, zipfile.ZipFile(unaligned, 'w') as output:
             for member in source.infolist():
@@ -964,7 +983,7 @@ def build_apk(args):
                                              quest_details=args.quest_details is not None)
                 elif args.story_patch and member.filename == BOOTSTRAP_DEX:
                     contents = bootstrap_dex
-                elif args.quest_details and member.filename == WEBVIEW_DEX:
+                elif (args.story_patch or args.quest_details) and member.filename == WEBVIEW_DEX:
                     contents = webview_dex
                 output.writestr(member, contents)
             if args.story_patch:

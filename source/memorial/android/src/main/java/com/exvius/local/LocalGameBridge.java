@@ -185,6 +185,7 @@ public final class LocalGameBridge {
     }
 
     public static void postLocalPage(android.webkit.WebView view, String address, byte[] body) {
+        if (LocalLapisBalance.show(view, address)) return;
         // WebView resource interception does not carry a POST body. Dispatch it
         // through the existing local handler before giving the page to WebView.
         new Thread(() -> {
