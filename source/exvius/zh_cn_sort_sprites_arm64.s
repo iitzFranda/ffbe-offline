@@ -117,6 +117,14 @@ movz w11, #0x7572 // "rule"
 movk w11, #0x656c, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6566 // "fell"
+movk w11, #0x6c6c, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6172 // "rank"
+movk w11, #0x6b6e, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 cmp x9, #8
 b.lo stock_sort_frame
 movz w11, #0x7571 // "ques"
@@ -132,6 +140,10 @@ movk w11, #0x7469, lsl #16
 cmp w12, w11
 b.ne stock_sort_frame
 ldr w12, [x10, #4]
+movz w11, #0x635f // "_cha"
+movk w11, #0x6168, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x625f // "_btn"
 movk w11, #0x6e74, lsl #16
 cmp w12, w11
