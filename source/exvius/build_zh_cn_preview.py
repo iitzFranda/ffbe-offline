@@ -110,6 +110,19 @@ NAVIGATION_CODE_RANGES = (
     (0x022dd7ac, 0x022dd8ac),  # Item library title.
     (0x022e170c, 0x022e180c),  # Material library title.
     (0x022e4d50, 0x022e4e50),  # Monster library title.
+    (0x023e9790, 0x023e9794),  # Cannot load any units from the preset.
+    (0x023ea724, 0x023ea728),  # Confirm loading a preset.
+    (0x023eb6fc, 0x023eb700),  # Confirm saving a preset.
+    (0x023ed618, 0x023ed61c),  # Loaded preset differs from saved units or equipment.
+    (0x023f0c74, 0x023f0c78),  # Preset load subheading.
+    (0x023f0d70, 0x023f0d74),  # Preset load title.
+    (0x023f0e14, 0x023f0e18),  # Preset load instructions.
+    (0x023f0eb8, 0x023f0ebc),  # Preset load footer notice.
+    (0x023f118c, 0x023f1190),  # Cannot save an empty party.
+    (0x023f1304, 0x023f1308),  # Preset save subheading.
+    (0x023f1400, 0x023f1404),  # Preset save title.
+    (0x023f14a4, 0x023f14a8),  # Preset save instructions.
+    (0x023f1548, 0x023f154c),  # Preset save footer notice.
     (0x02401a6c, 0x02401fc8),  # Quest Report empty and filtered states.
     (0x02403634, 0x02404564),  # Quest Report window.
     (0x0253ceac, 0x0253e54c),  # Quest progress and reward labels.
