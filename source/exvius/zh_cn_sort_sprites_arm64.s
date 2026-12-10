@@ -181,6 +181,10 @@ movz w11, #0x6d5f // "_mag"
 movk w11, #0x6761, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x735f // "_spe"
+movk w11, #0x6570, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x6e5f // "_not"
 movk w11, #0x746f, lsl #16
 cmp w12, w11
