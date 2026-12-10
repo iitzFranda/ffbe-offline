@@ -247,6 +247,8 @@ mission_texture_basename:
 .asciz "mission_animation.png"
 quest_texture_basename:
 .asciz "quest_animation.png"
+arena_texture_basename:
+.asciz "rankingbattle_animation.png"
 preference_name:
 .asciz "LANGUAGE_SIMPLIFIED_CHINESE"
 language_code:

@@ -460,7 +460,7 @@ def pack_sort_sprites(path):
                                 r'|mypage_(?:craft|expedition|summon)[123]'
                                 r'|mypage_colosseum[123]'
                                 r'|res_spd_title|quest(?:_result)?_animation|battle_animation(?:_ext2)?|battle_chain_animation'
-                                r'|title_animation|common_animation|loading_txt'
+                                r'|title_animation|common_animation|rankingbattle_animation|loading_txt'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name) and not is_tutorial_page:
                 raise ValueError(f'Unsupported UI frame: {name}')
