@@ -220,6 +220,10 @@ b search_ui_frames
 
 check_battle_frame_key:
 ldr w12, [x10, #4]
+movz w11, #0x656c // "le_a"
+movk w11, #0x615f, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x656c // "le_t"
 movk w11, #0x745f, lsl #16
 cmp w12, w11
@@ -413,6 +417,10 @@ bl #0x0130e4b0 // strcmp
 cbz w0, use_texture_key
 mov x0, x20
 adr x1, battle_ext2_texture_basename
+bl #0x0130e4b0 // strcmp
+cbz w0, use_texture_key
+mov x0, x20
+adr x1, battle_chain_texture_basename
 bl #0x0130e4b0 // strcmp
 cbnz w0, return_sort_frame
 b use_texture_key

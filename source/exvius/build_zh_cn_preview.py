@@ -369,7 +369,8 @@ def pack_sort_sprites(path):
     # Pixel rectangle, atlas size, payload offsets, then last uploaded GPU texture and locale.
     record = struct.Struct('<4f2H5IQ')
     large_frame_sizes = {'unit_resistbg.png': (640, 232), 'unit_resistbg_s.png': (640, 156),
-                         'quest_result_animation.png': (611, 146), 'battle_animation.png': (880, 496)}
+                         'quest_result_animation.png': (611, 146), 'battle_animation.png': (880, 496),
+                         'battle_chain_animation.png': (466, 736)}
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
         if not isinstance(frames, dict) or not 1 <= len(frames) <= 512:
@@ -391,6 +392,7 @@ def pack_sort_sprites(path):
                                 r'|battle_unit_(?:limit_gauge(?:_full)?|hp_gauge|mp_(?:long_)?gauge)'
                                 r'|battlenum_(?:battle|turn)|battle_txt_turn|escape_icon[12]'
                                 r'|battle_prog_(?:start|boss)'
+                                r'|battle_anitxt_(?:damage|chain)|battle_txt_1turndamage'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
                                 r'|middlebutton_label_(?:ok|close)'
                                 r'|middlebutton_label_(?:buy|detail|trade)_town'
@@ -427,7 +429,7 @@ def pack_sort_sprites(path):
                                 r'|thenumberof_(?:area|stage)|campaign_(?:rank|stamina)'
                                 r'|mypage_icon_(?:dailyreward|eg)[12]|rule_icon[12]'
                                 r'|mypage_(?:craft|expedition|summon)[123]'
-                                r'|res_spd_title|quest_result_animation|battle_animation(?:_ext2)?'
+                                r'|res_spd_title|quest_result_animation|battle_animation(?:_ext2)?|battle_chain_animation'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
