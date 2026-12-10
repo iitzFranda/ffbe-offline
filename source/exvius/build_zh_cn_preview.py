@@ -488,6 +488,7 @@ def pack_sort_sprites(path):
                                 r'|battle_anitxt_(?:damage|chain)|battle_txt_1turndamage'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
                                 r'|middlebutton_label_(?:ok|close|home|sell|cancellation|decide|receive)'
+                                r'|middlebutton_label_sizereset|dic_(?:no_(?:big|mini)|totalkillnum)'
                                 r'|middlebutton_label_(?:giveup|goback|growth|growthequipmen|remove)'
                                 r'|largebutton_label_challenge'
                                 r'|largebutton_label_getreward'
