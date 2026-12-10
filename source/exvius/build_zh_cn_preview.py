@@ -199,10 +199,21 @@ UNIT_UI_CODE_RANGES = (
     (0x020bf3e0, 0x020bff84),  # Equipment recipe filters.
     (0x020c0548, 0x020c0980),  # Item recipe filters.
     (0x020c12e0, 0x020c1718),  # Ability recipe filters.
+    (0x01a596ec, 0x01a59a2c),  # Equipment enhancement return confirmation.
+    (0x0203a9ec, 0x0203ab1c),  # Equipment enhancement battle loss.
+    (0x020ceee0, 0x020cef84),  # Equipment enhancement ability confirmation.
     (0x020cf73c, 0x020cfa50),  # Equipment enhancement ability selection prompt.
-    (0x020d8aa0, 0x020d8b44),  # Equipment enhancement selection confirmation heading.
+    (0x020d165c, 0x020d22f8),  # Equipment enhancement full ability slots and replacement prompts.
+    (0x020d3a2c, 0x020d3ad0),  # Equipment enhancement removal confirmation.
+    (0x020d438c, 0x020d4580),  # Equipment enhancement final floor confirmation.
+    (0x020d49a0, 0x020d4a7c),  # Equipment enhancement previous abilities heading.
+    (0x020d8aa0, 0x020d8be8),  # Equipment enhancement selection confirmation.
     (0x020d8ee0, 0x020d8f84),  # Equipment enhancement detail confirmation heading.
     (0x020d9278, 0x020d9378),  # Equipment enhancement equipment list heading.
+    (0x020da070, 0x020da228),  # Equipment enhancement unequip confirmation.
+    (0x020dafe0, 0x020db084),  # Equipment enhancement game-over confirmation.
+    (0x020db890, 0x020db9d8),  # Equipment enhancement give-up confirmation.
+    (0x020e21c0, 0x020e23b4),  # Equipment enhancement return prompt.
     (0x020e77c4, 0x020e88e4),  # Equipment enhancement landing page prompts.
     (0x01a57fd8, 0x01a58ad4),  # Equipment enhancement empty ability label.
     (0x01a67f10, 0x01a68db8),  # Active equipment and ability sort criteria.
@@ -403,6 +414,7 @@ def pack_sort_sprites(path):
                          'mission_plate_list_clear.png': (624, 168),
                          'rb_rewards.png': (640, 48),
                          'eg_chooseability_bg_top.png': (640, 184),
+                         'eg_abilitybg.png': (640, 339),
                          'eg_frame_big.png': (640, 288), 'eg_frame_small.png': (629, 179),
                          'eg_growable_frame.png': (610, 184), 'eg_rareability_line.png': (534, 44),
                          **{f'rb_{label}_frame_top.png': (640, 64)
@@ -449,7 +461,7 @@ def pack_sort_sprites(path):
                                 r'|tabbutton_(?:rule|(?:weekly_|monthly_)?reward)[12]'
                                 r'|period|rate|bonus|unitbonus|winningstreak|rewards'
                                 r'|(?:attendancerule|reward|specialrule|unitbonusrule)_frame_top)'
-                                r'|eg_(?:button_(?:select_eg|depart|to_battle)[12]|ability_new|acquire|chooseability_bg_top'
+                                r'|eg_(?:button_(?:select_eg|depart|to_battle)[12]|ability_new|abilitybg|acquire|chooseability_bg_top'
                                 r'|difficulty(?:_large)?|floor|frame_(?:big|small)|growable_frame'
                                 r'|next_arrow|orbcost(?:_large)?|rareability_line)'
                                 r'|(?:rareability|settingequipment)_icon[12]'
