@@ -200,6 +200,10 @@ b search_ui_frames
 
 check_battle_frame_key:
 ldr w12, [x10, #4]
+movz w11, #0x656c // "le_t"
+movk w11, #0x745f, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x656c // "le_c"
 movk w11, #0x635f, lsl #16
 cmp w12, w11

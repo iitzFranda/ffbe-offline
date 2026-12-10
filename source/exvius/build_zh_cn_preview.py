@@ -335,7 +335,7 @@ def pack_sort_sprites(path):
                                 r'|unit_status_label_(?:lv|(?:hp|mp|attack|defense|magic|mind)(?:_off)?)'
                                 r'|battle_com_[a-z]+_btn[12]|battle_list_return_btn[12]'
                                 r'|battle_unit_(?:limit_gauge(?:_full)?|hp_gauge|mp_(?:long_)?gauge)'
-                                r'|battlenum_(?:battle|turn)|escape_icon[12]'
+                                r'|battlenum_(?:battle|turn)|battle_txt_turn|escape_icon[12]'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
                                 r'|middlebutton_label_(?:ok|close)'
                                 r'|middlebutton_label_(?:buy|detail|trade)_town'
