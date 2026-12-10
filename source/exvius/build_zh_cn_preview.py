@@ -54,10 +54,12 @@ NAVIGATION_ENTRY_LABELS = (
 NAVIGATION_CODE_RANGES = (
     (0x019f0edc, 0x019f1368),  # Shared Quest Report button and progress count.
     (0x01a56800, 0x01a56c00),  # Esper board attribute and resistance labels.
+    (0x01f7e04c, 0x01f7e050),  # Tutorial heading.
     (0x01e60244, 0x01e60338),  # Craft menu heading.
     (0x01e63c48, 0x01e65694),  # Global shop layout.
     (0x01e65694, 0x01e65794),  # Shop heading.
     (0x01e6745c, 0x01e68a24),  # Alternate shop layout.
+    (0x020315ac, 0x020315b0),  # Tutorial heading.
     (0x02058534, 0x02058538),  # Esper list title.
     (0x0205c444, 0x0205c448),  # Insufficient esper skill points.
     (0x02064964, 0x02064968),  # Esper selection title.
@@ -73,6 +75,10 @@ NAVIGATION_CODE_RANGES = (
     (0x0219954c, 0x02199588),  # Vortex heading.
     (0x0219ed98, 0x0219edb4),  # Empty Vortex dungeon list.
     (0x021a7db4, 0x021a7ddc),  # Empty Vortex mission list.
+    (0x021a23f4, 0x021a23f8),  # How to Play heading.
+    (0x021b5ae4, 0x021b5ae8),  # How to Play heading.
+    (0x021be080, 0x021be084),  # How to Play heading.
+    (0x021cbdac, 0x021cbdb0),  # How to Play heading.
     (0x021ad218, 0x021ad21c),  # Raid level countdown heading.
     (0x021ad328, 0x021ad32c),  # Raid time remaining label.
     (0x021af574, 0x021af578),  # Wave battle time remaining label.
@@ -103,6 +109,10 @@ NAVIGATION_CODE_RANGES = (
     (0x0228e424, 0x0228e964),  # Town menu confirmation dialogs.
     (0x022bdac8, 0x022bf74c),  # Main menu and heading.
     (0x022c0620, 0x022c077c),  # Main menu button captions.
+    (0x022ca2e0, 0x022ca2e4),  # Help button.
+    (0x022ca4f8, 0x022ca4fc),  # Tutorial button.
+    (0x022ca80c, 0x022ca810),  # How to Play menu heading.
+    (0x022cb3d4, 0x022cb3d8),  # Tutorial menu heading.
     (0x022ccde8, 0x022cd190),  # Shared library list title and sort heading.
     (0x022d10a8, 0x022d11a8),  # Library title.
     (0x022d34f0, 0x022d35f0),  # Recipe library title.
@@ -110,6 +120,7 @@ NAVIGATION_CODE_RANGES = (
     (0x022dd7ac, 0x022dd8ac),  # Item library title.
     (0x022e170c, 0x022e180c),  # Material library title.
     (0x022e4d50, 0x022e4e50),  # Monster library title.
+    (0x023b4678, 0x023b467c),  # How to Play heading.
     (0x023e9790, 0x023e9794),  # Cannot load any units from the preset.
     (0x023ea724, 0x023ea728),  # Confirm loading a preset.
     (0x023eb6fc, 0x023eb700),  # Confirm saving a preset.
@@ -133,6 +144,7 @@ NAVIGATION_CODE_RANGES = (
     (0x0244ddb4, 0x0244ddb8),  # Result summary unit EXP label.
     (0x0245166c, 0x02451670),  # Result summary rank-up announcement.
     (0x024517e0, 0x024517e4),  # Result summary rank-up energy gain.
+    (0x0246b718, 0x0246b71c),  # How to Play heading.
     (0x0253ceac, 0x0253e54c),  # Quest progress and reward labels.
     (0x0253e54c, 0x0253fa90),  # Daily quest progress and reward labels.
     (0x02542a94, 0x02542b94),  # Quest list heading.
@@ -146,6 +158,9 @@ NAVIGATION_CODE_RANGES = (
     (0x0254dbac, 0x0254dcac),  # Quest menu heading.
     (0x02553514, 0x02553518),  # Special quest detail heading.
     (0x02553d4c, 0x02553d50),  # Special quest detail Go button.
+    (0x0256386c, 0x02563870),  # How to Play heading.
+    (0x025a3a2c, 0x025a3a30),  # How to Play heading.
+    (0x025ecd84, 0x025ecd88),  # Tutorial heading.
     (0x026e7630, 0x026e77dc),  # Party heading.
     (0x026e7ec0, 0x026e8844),  # Units menu layout.
 )
