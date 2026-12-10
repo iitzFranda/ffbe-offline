@@ -442,7 +442,7 @@ def pack_sort_sprites(path):
                                 r'|unit_btn9_text_(?:all|buttlesupport|statussupport|special|magic)_[12]'
                                 r'|unit_resistbg(?:_s)?'
                                 r'|unit_lvup_info'
-                                r'|unit_chara_label_(?:friend|guest|leader|party(?:sub)?|lv(?:max)?)|unit_notequipped|rank'
+                                r'|unit_chara_label_(?:friend|guest|leader|party(?:sub)?|lv(?:max)?|type)|unit_notequipped|rank'
                                 r'|unit_skill_info|unit_magic_category_(?:chara|materia|potential|summons|trust|weapon)'
                                 r'|unit_special_category_(?:auto|command)'
                                 r'|fellow_status_label_(?:hp|mp|attack|defense|magic|mind)'
