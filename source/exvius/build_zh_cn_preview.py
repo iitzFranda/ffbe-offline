@@ -281,7 +281,9 @@ UNIT_UI_CODE_RANGES = (
     (0x025ee94c, 0x025eed60),  # Unit details Limit Burst heading.
     (0x025f323c, 0x025fa9c0),  # Detailed unit statistics.
     (0x025fc7b4, 0x025fcbb0),  # Equipment selection slot headings and sort.
+    (0x025fda30, 0x025fdb3c),  # Equipment selection empty states.
     (0x02602a88, 0x02602ca8),  # Ability selection heading.
+    (0x02603be0, 0x02603cec),  # Ability selection empty states.
     (0x0260c764, 0x0260ca38),  # Unit equipment slot content.
     (0x02611fdc, 0x026122f8),  # Change equipment availability heading.
     (0x02612de8, 0x02613104),  # Change ability availability heading.
