@@ -309,6 +309,7 @@ def pack_sort_sprites(path):
         return b''
     # Pixel rectangle, atlas size, payload offsets, then last uploaded GPU texture and locale.
     record = struct.Struct('<4f2H5IQ')
+    resistance_sizes = {'unit_resistbg.png': (640, 232), 'unit_resistbg_s.png': (640, 156)}
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
         if not isinstance(frames, dict) or not 1 <= len(frames) <= 512:
@@ -320,6 +321,7 @@ def pack_sort_sprites(path):
             if not re.fullmatch(r'(?:sort_[a-z0-9_]+|unit_equip_category_[a-z0-9_]+'
                                 r'|unit_tab_(?:normal|other|all)_[12]'
                                 r'|unit_btn9_text_(?:all|buttlesupport|statussupport|special|magic)_[12]'
+                                r'|unit_resistbg(?:_s)?'
                                 r'|battle_com_[a-z]+_btn[12]|battle_list_return_btn[12]'
                                 r'|battle_unit_limit_gauge(?:_full)?'
                                 r'|battlenum_(?:battle|turn)|escape_icon[12]'
@@ -359,7 +361,9 @@ def pack_sort_sprites(path):
                 raise ValueError(f'Unsupported UI frame: {name}')
             left, top, width, height = frame['rect']
             atlas_width, atlas_height = frame['atlas']
-            if not (0 < width <= 512 and 0 < height <= 512 and 0 <= left and 0 <= top
+            expected_size = resistance_sizes.get(name)
+            valid_size = (width, height) == expected_size if expected_size else 0 < width <= 512 and 0 < height <= 512
+            if not (valid_size and 0 <= left and 0 <= top
                     and left + width <= atlas_width <= 4096 and top + height <= atlas_height <= 4096):
                 raise ValueError(f'Invalid pixel rectangle for {name}')
             name_offset = payload_base + len(pixels)
