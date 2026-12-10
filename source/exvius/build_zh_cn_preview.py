@@ -106,7 +106,13 @@ NAVIGATION_CODE_RANGES = (
     (0x0253ceac, 0x0253e54c),  # Quest progress and reward labels.
     (0x0253e54c, 0x0253fa90),  # Daily quest progress and reward labels.
     (0x02542a94, 0x02542b94),  # Quest list heading.
+    (0x02543c7c, 0x02543c80),  # Daily quest claim-all confirmation.
+    (0x02543cc4, 0x02543cc8),  # Alternate daily quest claim-all confirmation.
     (0x02544628, 0x02544ec0),  # Quest reward delivery note.
+    (0x025460c4, 0x025460c8),  # Daily quest tab title.
+    (0x0254687c, 0x02546880),  # Daily quest refresh label.
+    (0x02546ed8, 0x02546edc),  # Daily quest claim-all button.
+    (0x02549624, 0x02549628),  # Alternate daily quest claim-all button.
     (0x0254dbac, 0x0254dcac),  # Quest menu heading.
     (0x02553514, 0x02553518),  # Special quest detail heading.
     (0x02553d4c, 0x02553d50),  # Special quest detail Go button.
