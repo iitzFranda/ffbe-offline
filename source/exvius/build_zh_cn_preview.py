@@ -125,11 +125,14 @@ NAVIGATION_CODE_RANGES = (
     (0x023f1548, 0x023f154c),  # Preset save footer notice.
     (0x02401a6c, 0x02401fc8),  # Quest Report empty and filtered states.
     (0x02403634, 0x02404564),  # Quest Report window.
+    (0x0243e9a8, 0x0243e9ac),  # Shared result title on subsequent pages.
+    (0x02445be4, 0x02445be8),  # Challenge reward delivery note.
     (0x0244bc98, 0x0244bc9c),  # Result summary title.
     (0x0244d388, 0x0244d38c),  # Result summary gil label.
     (0x0244d864, 0x0244d868),  # Result summary rank EXP label.
     (0x0244ddb4, 0x0244ddb8),  # Result summary unit EXP label.
     (0x0245166c, 0x02451670),  # Result summary rank-up announcement.
+    (0x024517e0, 0x024517e4),  # Result summary rank-up energy gain.
     (0x0253ceac, 0x0253e54c),  # Quest progress and reward labels.
     (0x0253e54c, 0x0253fa90),  # Daily quest progress and reward labels.
     (0x02542a94, 0x02542b94),  # Quest list heading.
@@ -230,6 +233,11 @@ UNIT_UI_CODE_RANGES = (
     (0x023694e4, 0x0236a554),  # Mission departure companion.
     (0x0236c980, 0x0236d478),  # Mission departure item list.
     (0x023d1a00, 0x023d1a04),  # Esper selection from the party screen.
+    (0x024412dc, 0x024412e0),  # Shared result Next button.
+    (0x02445648, 0x0244564c),  # Result challenge heading.
+    (0x02445948, 0x0244594c),  # Result first-clear reward heading.
+    (0x02445a38, 0x02445a3c),  # Result achievement reward heading.
+    (0x02449f2c, 0x02449f30),  # Result item page Next button.
     (0x0253a1a0, 0x0253a3c0),  # Shared filter confirmation.
     (0x025c2e54, 0x025c4e5c),  # Shared unit header.
     (0x025d5c08, 0x025eb960),  # Unit details, tabs and equipment.
@@ -373,6 +381,7 @@ def pack_sort_sprites(path):
                                 r'|unit_tab_(?:normal|other|all)_[12]'
                                 r'|unit_btn9_text_(?:all|buttlesupport|statussupport|special|magic)_[12]'
                                 r'|unit_resistbg(?:_s)?'
+                                r'|unit_lvup_info'
                                 r'|unit_chara_label_(?:friend|guest)|rank'
                                 r'|fellow_status_label_(?:hp|mp|attack|defense|magic|mind)'
                                 r'|result_(?:txt_(?:exp|gil|unitexp)|rankup_info)'

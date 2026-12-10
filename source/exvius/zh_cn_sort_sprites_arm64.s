@@ -144,6 +144,10 @@ movk w11, #0x7469, lsl #16
 cmp w12, w11
 b.ne stock_sort_frame
 ldr w12, [x10, #4]
+movz w11, #0x6c5f // "_lvu"
+movk w11, #0x7576, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x635f // "_cha"
 movk w11, #0x6168, lsl #16
 cmp w12, w11
