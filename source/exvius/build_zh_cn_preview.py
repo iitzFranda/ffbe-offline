@@ -276,6 +276,8 @@ UNIT_UI_CODE_RANGES = (
     (0x022a7dc4, 0x022a947c),  # Town shop item details.
     (0x022acc98, 0x022ade20),  # Town shop recipe details.
     (0x022b0248, 0x022b0348),  # Town shop sell category header.
+    (0x022f0f40, 0x022f0f44),  # Empty unit library.
+    (0x022f0f6c, 0x022f0f70),  # No matching units in the library filter.
     (0x023e93d8, 0x023e9fb4),  # Party preset availability.
     (0x023ea6e4, 0x023ea8f0),  # Load preset confirmation.
     (0x023eb6bc, 0x023eb81c),  # Save preset confirmation.
@@ -325,12 +327,14 @@ UNIT_UI_CODE_RANGES = (
     (0x02670b10, 0x02670fd8),  # Enhancement confirmation button.
     (0x0268068c, 0x026813f4),  # Unit enhancement status labels.
     (0x0269424c, 0x026944fc),  # Unit list sort caption.
+    (0x02697a88, 0x02697a8c),  # Empty unit list.
     (0x02697d3c, 0x02697de0),  # Owned unit list heading.
     (0x0269b0fc, 0x0269c218),  # Unit filter bottom controls.
     (0x0269de28, 0x026a60a4),  # Unit filter section headings.
     (0x026a83d0, 0x026a83d4),  # Skill unlock level caption.
     (0x026a8e90, 0x026ad330),  # Unit menu and selection popup.
     (0x026b4058, 0x026b405c),  # Bulk fusion base rarity heading.
+    (0x026dac9c, 0x026daca0),  # Empty unit sale or conversion list.
     (0x02719800, 0x02719e30),  # Vision card element resistance heading.
 )
 
