@@ -235,6 +235,8 @@ result_texture_basename:
 .asciz "quest_result_animation.png"
 battle_texture_basename:
 .asciz "battle_animation.png"
+battle_ext2_texture_basename:
+.asciz "battle_animation_ext2.png"
 preference_name:
 .asciz "LANGUAGE_SIMPLIFIED_CHINESE"
 language_code:
