@@ -101,6 +101,10 @@ movz w11, #0x6968 // "hint"
 movk w11, #0x746e, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6f6c // "load"
+movk w11, #0x6461, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x6874 // "then"
 movk w11, #0x6e65, lsl #16
 cmp w12, w11
@@ -421,6 +425,14 @@ bl #0x0130e4b0 // strcmp
 cbz w0, use_texture_key
 mov x0, x20
 adr x1, battle_chain_texture_basename
+bl #0x0130e4b0 // strcmp
+cbz w0, use_texture_key
+mov x0, x20
+adr x1, title_texture_basename
+bl #0x0130e4b0 // strcmp
+cbz w0, use_texture_key
+mov x0, x20
+adr x1, common_texture_basename
 bl #0x0130e4b0 // strcmp
 cbnz w0, return_sort_frame
 b use_texture_key

@@ -239,6 +239,10 @@ battle_ext2_texture_basename:
 .asciz "battle_animation_ext2.png"
 battle_chain_texture_basename:
 .asciz "battle_chain_animation.png"
+title_texture_basename:
+.asciz "title_animation.png"
+common_texture_basename:
+.asciz "common_animation.png"
 preference_name:
 .asciz "LANGUAGE_SIMPLIFIED_CHINESE"
 language_code:

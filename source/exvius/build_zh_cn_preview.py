@@ -370,7 +370,7 @@ def pack_sort_sprites(path):
     record = struct.Struct('<4f2H5IQ')
     large_frame_sizes = {'unit_resistbg.png': (640, 232), 'unit_resistbg_s.png': (640, 156),
                          'quest_result_animation.png': (611, 146), 'battle_animation.png': (880, 496),
-                         'battle_chain_animation.png': (466, 736)}
+                         'battle_chain_animation.png': (466, 736), 'title_animation.png': (523, 87)}
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
         if not isinstance(frames, dict) or not 1 <= len(frames) <= 512:
@@ -430,6 +430,7 @@ def pack_sort_sprites(path):
                                 r'|mypage_icon_(?:dailyreward|eg)[12]|rule_icon[12]'
                                 r'|mypage_(?:craft|expedition|summon)[123]'
                                 r'|res_spd_title|quest_result_animation|battle_animation(?:_ext2)?|battle_chain_animation'
+                                r'|title_animation|common_animation|loading_txt'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name):
                 raise ValueError(f'Unsupported UI frame: {name}')
