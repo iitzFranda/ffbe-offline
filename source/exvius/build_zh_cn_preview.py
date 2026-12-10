@@ -304,6 +304,7 @@ UNIT_UI_CODE_RANGES = (
     (0x0269de28, 0x026a60a4),  # Unit filter section headings.
     (0x026a83d0, 0x026a83d4),  # Skill unlock level caption.
     (0x026a8e90, 0x026ad330),  # Unit menu and selection popup.
+    (0x026b4058, 0x026b405c),  # Bulk fusion base rarity heading.
     (0x02719800, 0x02719e30),  # Vision card element resistance heading.
 )
 
@@ -456,7 +457,7 @@ def pack_sort_sprites(path):
                                 r'|battle_prog_(?:start|boss)'
                                 r'|battle_anitxt_(?:damage|chain)|battle_txt_1turndamage'
                                 r'|middlebutton_label_(?:option|yes|no|return|next|change|powerup|evo|getreward|itemedit)'
-                                r'|middlebutton_label_(?:ok|close|home|sell|cancellation)'
+                                r'|middlebutton_label_(?:ok|close|home|sell|cancellation|decide)'
                                 r'|middlebutton_label_(?:giveup|goback|growth|growthequipmen|remove)'
                                 r'|largebutton_label_challenge'
                                 r'|largebutton_label_getreward'
