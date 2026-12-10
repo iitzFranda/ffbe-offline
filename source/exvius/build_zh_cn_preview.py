@@ -337,7 +337,7 @@ def pack_sort_sprites(path):
                                 r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
                                 r'|achievedetail|rewards|set|medals|complete|current|percentage|campaign|unitlist)'
-                                r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?|rankbonus)'
+                                r'|quest_(?:level|wave|stamina(?:_large)?|clear(?:_big)?|rankbonus|nocontinue)'
                                 r'|quest_raid_(?:full|hp|info|levelbonus|lv|orbcost(?:_large)?|stamina_large)'
                                 r'|raid_gacha_icon[12]'
                                 r'|gacha_(?:bondsinfo|arenaticketinfo|(?:lapis)?ticketinfo_[12])'

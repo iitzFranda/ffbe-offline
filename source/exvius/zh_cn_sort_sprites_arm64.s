@@ -176,8 +176,8 @@ movz w11, #0x5f74 // "t_wa"
 movk w11, #0x6177, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
-movz w11, #0x5f74 // "t_ra"
-movk w11, #0x6172, lsl #16
+movz w11, #0x5f74 // "t_no"
+movk w11, #0x6f6e, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
 movz w11, #0x5f74 // "t_st"
