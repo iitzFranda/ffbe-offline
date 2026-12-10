@@ -125,6 +125,11 @@ NAVIGATION_CODE_RANGES = (
     (0x023f1548, 0x023f154c),  # Preset save footer notice.
     (0x02401a6c, 0x02401fc8),  # Quest Report empty and filtered states.
     (0x02403634, 0x02404564),  # Quest Report window.
+    (0x0244bc98, 0x0244bc9c),  # Result summary title.
+    (0x0244d388, 0x0244d38c),  # Result summary gil label.
+    (0x0244d864, 0x0244d868),  # Result summary rank EXP label.
+    (0x0244ddb4, 0x0244ddb8),  # Result summary unit EXP label.
+    (0x0245166c, 0x02451670),  # Result summary rank-up announcement.
     (0x0253ceac, 0x0253e54c),  # Quest progress and reward labels.
     (0x0253e54c, 0x0253fa90),  # Daily quest progress and reward labels.
     (0x02542a94, 0x02542b94),  # Quest list heading.
