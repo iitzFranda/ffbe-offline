@@ -64,6 +64,11 @@ NAVIGATION_CODE_RANGES = (
     (0x02058534, 0x02058538),  # Esper list title.
     (0x0205c444, 0x0205c448),  # Insufficient esper skill points.
     (0x02064964, 0x02064968),  # Esper selection title.
+    (0x02067ce0, 0x02067ce4),  # Paid esper board reset confirmation.
+    (0x02067e3c, 0x02067e40),  # Esper board reset result.
+    (0x02068098, 0x0206809c),  # Paid esper board reset title.
+    (0x02068204, 0x02068208),  # Free esper board reset confirmation.
+    (0x02068290, 0x02068294),  # Free esper board reset title.
     (0x0206a210, 0x0206a214),  # Empty esper magic list.
     (0x0206a7b0, 0x0206a7b4),  # Esper magic list title.
     (0x0206bff8, 0x0206bffc),  # Empty esper special list.
