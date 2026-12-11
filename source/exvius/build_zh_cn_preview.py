@@ -825,6 +825,17 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                 raise ValueError(f'Unexpected UI instruction at {address:#x} for {name}')
             patched[offset:offset + 4] = assemble(assembler, f'{branch} #{ui_entries[name]:#x}', address)
 
+    # A recognized saved language already branches to 0x01a3ddec.
+    # Only the fallback path should choose the preview's Simplified Chinese enum.
+    for address, old, new in (
+        (0x01a3ddb4, 'ldr x0, [sp, #0x70]', 'mov w20, #2'),
+        (0x01a3ddb8, 'cbz x0, #0x01a3df6c', 'b #0x01a3ddec'),
+    ):
+        offset = code_offset(text_segments, address, 4)
+        if original[offset:offset + 4] != assemble(assembler, old, address):
+            raise ValueError(f'Unexpected language fallback instruction at {address:#x}')
+        patched[offset:offset + 4] = assemble(assembler, new, address)
+
     language_key = b'P_GS_ACTIVE_LANGUAGES\0'
     if original[LANGUAGE_KEY_OFFSET:LANGUAGE_KEY_OFFSET + len(language_key)] != language_key:
         raise ValueError('The embedded language list key was not found')
