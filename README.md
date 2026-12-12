@@ -4,7 +4,9 @@
 
 **Play Final Fantasy Brave Exvius offline on Android.**
 
-fork 已同步上游 v0.2.7／r50。此版本的排行榜联网已隔离。简中 APK 正在适配，验证通过后会在这里提供下载。已安装测试版的玩家请保留应用和存档。
+**[下载简体中文真机测试 APK（v0.2.7）](https://github.com/iitzFranda/ffbe-offline/releases/download/v0.2.7-zh-cn-preview/exvius-offline-v0.2.7-zh-cn-release.apk)**
+
+首次安装默认简体中文，设置中可切回 English。APK 内置剧情和战斗对白补丁。首次启动需联网下载约 24.3 GB 游戏资源。已安装旧简中测试版的玩家可以直接覆盖安装，保留存档并复用已有资源。Raid 联网排行榜已停用。
 
 
 
@@ -108,13 +110,13 @@ Daily login rewards use your local save and date.
 
 ## Install
 
-The fork will provide an APK after the v0.2.7 adaptation is verified. Keep your existing installation and saves.
+[Download the Simplified Chinese preview APK](https://github.com/iitzFranda/ffbe-offline/releases/download/v0.2.7-zh-cn-preview/exvius-offline-v0.2.7-zh-cn-release.apk). Keep your existing installation to retain your save and reuse downloaded resources.
 
 ## Updates and offline play
 
 
 
-The upstream app checks GitHub for updates when you open it online. This fork will use its own APK update channel. If there is nothing new, it uses the files already on your phone. If you are offline, it skips the check and uses your downloaded data.
+The Chinese preview uses a bundled game data manifest and does not offer the upstream APK as an update. Install later Chinese preview APKs from this fork over your existing installation.
 
 
 
