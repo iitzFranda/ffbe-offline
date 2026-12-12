@@ -200,12 +200,12 @@ public final class DataUpdates {
     public static boolean gameOpened() { return gameOpened; }
     public static boolean hasPending(Context context) { return state(context, "pending.json").isFile(); }
     public static boolean clientAssetsMissing(Context context) {
-        return installedManifestComplete(context) && !GameAssets.archive(context).isFile();
+        return installedManifestComplete(context, REQUIRED_DATA_REVISION) && !GameAssets.archive(context).isFile();
     }
-    private static boolean installedManifestComplete(Context context) {
+    private static boolean installedManifestComplete(Context context, long minimumRevision) {
         try {
             JSONObject current = installed(context);
-            if (current.optLong("revision", 0) < REQUIRED_DATA_REVISION) return false;
+            if (current.optLong("revision", 0) < minimumRevision) return false;
             JSONArray packs = current.optJSONArray("packs");
             if (packs == null || packs.length() < 1) return false;
             for (int i = 0; i < packs.length(); i++) {
@@ -221,7 +221,15 @@ public final class DataUpdates {
         }
     }
     public static boolean ready(Context context) {
-        return !hasPending(context) && installedManifestComplete(context) && requiredFilesPresent(context);
+        if (hasPending(context)) return false;
+        try {
+            JSONObject bundled = bundledManifest(context);
+            long required = bundled == null ? REQUIRED_DATA_REVISION : bundled.getLong("revision");
+            return installedManifestComplete(context, required) && requiredFilesPresent(context);
+        } catch (Exception error) {
+            android.util.Log.w("ExviusUpdates", "Bundled data manifest is unreadable", error);
+            return false;
+        }
     }
     private static boolean requiredFilesPresent(Context context) {
         return GameAssets.archive(context).isFile() &&
@@ -654,10 +662,40 @@ public final class DataUpdates {
             }
         }, "ExviusDataDownload").start();
     }
+    private static JSONObject bundledManifest(Context context) throws Exception {
+        try (InputStream input = context.getAssets().open("preview-data-manifest.json")) {
+            return new JSONObject(readUpdateInfo(input));
+        } catch (java.io.FileNotFoundException missing) {
+            return null;
+        }
+    }
+
     private static boolean prepareStartup(Context context, boolean repairAssets) throws Exception {
         if (gameOpened) throw new IOException("Fully close Exvius and reopen it to install the update.");
         cancelLegacyDownloads(context);
         int version = appVersion(context);
+        JSONObject bundled = bundledManifest(context);
+        if (bundled == null) return prepareUpstream(context, repairAssets, version);
+
+        // The translated files and preview signing key have their own release lifecycle.
+        validate(bundled);
+        long revision = bundled.getLong("revision");
+        long installedRevision = installed(context).optLong("revision");
+        File pending = state(context, "pending.json");
+        if (installedRevision > revision ||
+            (pending.isFile() && new JSONObject(read(pending)).getLong("revision") > revision))
+            throw new IOException("The existing game data is newer than this preview supports.");
+        String apkHash = pendingApk(context);
+        if (apkHash != null) clearPendingApk(context, apkHash);
+        File available = state(context, "available.json");
+        if (available.isFile() && !available.delete())
+            throw new IOException("Cannot clear the incompatible app update. Please retry.");
+        if (repairAssets || installedRevision < revision || !ready(context))
+            installData(context, bundled, repairAssets);
+        return false;
+    }
+
+    private static boolean prepareUpstream(Context context, boolean repairAssets, int version) throws Exception {
         String apkHash = pendingApk(context);
         if (apkHash != null) {
             File apk = downloadFile(context, "app_" + apkHash, ".apk");

@@ -1,4 +1,4 @@
-"""Build a locally signed v0.1.93 APK for testing Simplified Chinese UI."""
+"""Build a locally signed Exvius Offline Simplified Chinese preview APK."""
 
 import argparse
 import hashlib
@@ -16,11 +16,14 @@ import zipfile
 from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 
 
+APK_HASH_V027 = '52f0946ea19c0b43bda45e6f3d727a26dae67529e75f943ec9b7d72883a8e342'
+LIB_HASH_V027 = '73549692b13081ffbd630f48155c03a96dd86cb35cff6e639a78ed793a1c4b39'
 APK_HASH = 'e839a805b8736d8a529ac3d0c3d7ddf535b23aa2ead5a9639d1461b30862602e'
 BOOTSTRAP_DEX = 'classes8.dex'
 WEBVIEW_DEX = 'classes.dex'
 BATTLE_TABLE = 'native/localized_texts/en/Ver127_dhR7sSxt.dat'
-ANDROID_SOURCE = Path(__file__).resolve().parents[1] / 'memorial/android/src/main/java'
+REPO_ROOT = Path(__file__).resolve().parents[2]
+ANDROID_SOURCE = REPO_ROOT / 'source/memorial/android/src/main/java'
 STORY_PACK_PATH = re.compile(r'common_lang/sd/(?:event|map)/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_]+\.cpk')
 LIB_HASH = 'dc5ca54ba0fce486b52a2367aaf73a7d04ef6c69e269dcbc3b9baabc20f8d2aa'
 LIB_ENTRY = 'lib/arm64-v8a/libgame.so'
@@ -29,7 +32,7 @@ OPTIONS_ASSEMBLY = Path(__file__).with_name('zh_cn_options_arm64.s')
 NAVIGATION_ASSEMBLY = Path(__file__).with_name('zh_cn_navigation_arm64.s')
 PREVIEW_LABEL = '简体中文'.encode('utf-8') + b'\0'
 LANGUAGE_KEY_OFFSET = 0x03dbf7a9
-LANGUAGE_LIST_OFFSET = LANGUAGE_KEY_OFFSET + 0x50
+LANGUAGE_KEY_OFFSET_V027 = 0x03e561d1
 PROGRAM_HEADER = struct.Struct('<IIQQQQQQ')
 GAME_SCENE_GET_TEXT = 0x0132ec50
 TEXT_MANAGER_GET_TEXT = 0x0137ca80
@@ -583,8 +586,25 @@ def pack_sort_sprites(path):
 
 def patch_library(original, options_text=None, navigation_text=None, story_column=None, battle_dialogue=False,
                   npc_names=None, mst_text=None, unit_ui=None, sort_sprites=b'', quest_details=False):
-    if hashlib.sha256(original).hexdigest() != LIB_HASH:
-        raise ValueError('The native library differs from the supported v0.1.93 build')
+    digest = hashlib.sha256(original).hexdigest()
+    if digest not in (LIB_HASH, LIB_HASH_V027):
+        raise ValueError('The native library differs from the supported v0.1.93 and v0.2.7 builds')
+    modern = digest == LIB_HASH_V027
+    # v0.2.7 keeps the original game addresses and rebuilds the appended offline code.
+    moved = {
+        0x041b957c: 0x0420f158,
+        0x040142cc: 0x0402a124,
+        0x04012e0c: 0x040289b0,
+        0x04190ae4: 0x041d8ed8,
+        0x041afd08: 0x041ff6a0,
+        0x041b008c: 0x041ff8f0,
+        0x041b02c0: 0x041ffa9c,
+        0x041af820: 0x0420064c,
+        0x041b0228: 0x041ffac8,
+    } if modern else {}
+
+    def address_in_build(address):
+        return moved.get(address, address)
 
     assembler = Ks(KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN)
     phoff = struct.unpack_from('<Q', original, 0x20)[0]
@@ -637,7 +657,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         entry_labels += ('unit_layout_caption', 'inventory_refresh_caption')
     if text or sort_sprites:
         state_header = next(offset for offset in load_headers if PROGRAM_HEADER.unpack_from(original, offset)[:4] ==
-                            (1, 6, 0x03de4000, 0x04710000))
+                            (1, 6, 0x03e80000 if modern else 0x03de4000, 0x04710000))
         _, _, state_file, state_start, _, state_filesize, state_memsize, _ = PROGRAM_HEADER.unpack_from(original, state_header)
         if state_file + state_filesize != len(original) or state_filesize > state_memsize:
             raise ValueError('The UI catalog requires the verified final writable segment')
@@ -685,6 +705,13 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         for placeholder in ('@OPTIONS_ENTRIES@', '@OPTIONS_INITIALIZE@', '@OPTIONS_CODE@', '@OPTIONS_DATA@',
                             '@SORT_SPRITE_CODE@'):
             source = source.replace(placeholder, '')
+    if modern:
+        for old, new in {
+            '#0x041b9580': '#0x0420f15c',
+            '#0x04190ae4': '#0x041d8ed8',
+            '#0x041af820': '#0x0420064c',
+        }.items():
+            source = source.replace(old, new)
     blob = assemble_block(assembler, source, patch_virtual)
     quest_entry = None
     if quest_details:
@@ -732,6 +759,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         entries.append((0x02144294, 'cmp w23, #1', 'b', 'skip duplicate price on the free summon button'))
         entries.append((0x021350bc, 'cbz x0, #0x021337f4', 'b', 'skip the empty free summon possession row'))
     for index, (address, instruction, branch, purpose) in enumerate(entries):
+        address = address_in_build(address)
         offset = code_offset(text_segments, address, 4)
         old = assemble(assembler, instruction, address)
         if original[offset:offset + 4] != old:
@@ -754,7 +782,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                 raise ValueError('Unexpected special quest URL code')
             patched[offset:offset + 4] = assemble(assembler, f'b #{quest_entry + index * 4:#x}', address)
 
-    carousel_site = 0x040142cc
+    carousel_site = address_in_build(0x040142cc)
     offset = code_offset(text_segments, carousel_site, 4)
     if original[offset:offset + 4] != assemble(assembler, 'fabs d1, d8', carousel_site):
         raise ValueError('Unexpected home carousel projection code')
@@ -804,8 +832,10 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                 (0x041afd08, 'bl', 0x04190ae4, 'navigation_archive_selected'),
                 (0x041b02c0, 'bl', 0x04190ae4, 'navigation_archive_selected'),
                 (0x041b0228, 'bl', 0x041af820, 'navigation_archive_filter'),
-                (0x041b4498, 'bl', 0x03fc35b4, 'navigation_archive_row'),
             ))
+            # The old row builder was replaced in v0.2.7. Keep the new renderer intact.
+            if not modern:
+                specific_sites.append((0x041b4498, 'bl', 0x03fc35b4, 'navigation_archive_row'))
             if 'TOWN_CONFIRM_JOIN' in navigation_text:
                 specific_sites.append((0x022994b8, 'bl', 0x0136aa70, 'navigation_town_confirm'))
             if 'TAIL_OF_RECIPE_ITEM_NAME' in navigation_text:
@@ -819,6 +849,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                     for address in (0x021a5d58, 0x02267690, 0x025a5698)
                 )
         for address, branch, target, name in specific_sites:
+            address, target = address_in_build(address), address_in_build(target)
             offset = code_offset(text_segments, address, 4)
             old = assemble(assembler, f'{branch} #{target:#x}', address)
             if original[offset:offset + 4] != old:
@@ -836,14 +867,16 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             raise ValueError(f'Unexpected language fallback instruction at {address:#x}')
         patched[offset:offset + 4] = assemble(assembler, new, address)
 
+    language_key_offset = LANGUAGE_KEY_OFFSET_V027 if modern else LANGUAGE_KEY_OFFSET
+    language_list_offset = language_key_offset + 0x50
     language_key = b'P_GS_ACTIVE_LANGUAGES\0'
-    if original[LANGUAGE_KEY_OFFSET:LANGUAGE_KEY_OFFSET + len(language_key)] != language_key:
+    if original[language_key_offset:language_key_offset + len(language_key)] != language_key:
         raise ValueError('The embedded language list key was not found')
     languages = b'en:zh-CN\0'
     prior_value = b'en\0'.ljust(len(languages), b'\0')
-    if original[LANGUAGE_LIST_OFFSET:LANGUAGE_LIST_OFFSET + len(languages)] != prior_value:
+    if original[language_list_offset:language_list_offset + len(languages)] != prior_value:
         raise ValueError('Unexpected bytes in the embedded language list')
-    patched[LANGUAGE_LIST_OFFSET:LANGUAGE_LIST_OFFSET + len(languages)] = languages
+    patched[language_list_offset:language_list_offset + len(languages)] = languages
     return patched
 
 
@@ -852,7 +885,7 @@ def apk_signing_entry(name):
     return directory == 'META-INF' and (filename == 'MANIFEST.MF' or filename.endswith(('.SF', '.RSA', '.DSA', '.EC')))
 
 
-def pack_story_data(patch_tar, staging, battle_patch=None):
+def pack_story_data(patch_tar, staging, battle_patch=None, revision=39):
     archive = staging / 'story-preview.zip'
     unpacked_size = 0
     names = set()
@@ -872,7 +905,7 @@ def pack_story_data(patch_tar, staging, battle_patch=None):
     if not names:
         raise ValueError('The story patch archive contains no CPK files')
     digest = hashlib.sha256(archive.read_bytes()).hexdigest()
-    return archive, f'revision=39\nunpackedSize={unpacked_size}\nsha256={digest}\n'
+    return archive, f'revision={revision}\nunpackedSize={unpacked_size}\nsha256={digest}\n'
 
 
 def decode_dex(args, staging, entry):
@@ -887,8 +920,32 @@ def decode_dex(args, staging, entry):
     return apktool, decoded
 
 
-def rebuild_bootstrap_dex(args, staging):
-    # Only this dex contains the launcher. Keep the other dex files intact.
+def isolate_ranked_raids(launcher):
+    slots = launcher / 'SaveSlots.smali'
+    body = slots.read_text(encoding='utf-8')
+    replacements = {
+        'raidDeviceMetadata()Ljava/lang/String;': 'const-string v0, "{}"\n    return-object v0',
+        'raidBoard(Ljava/lang/String;)Ljava/lang/String;': 'const-string v0, ""\n    return-object v0',
+        'raidUpload(Ljava/lang/String;)Z': 'const/4 v0, 0x0\n    return v0',
+        'raidAcknowledged(Ljava/lang/String;)Z': 'const/4 v0, 0x0\n    return v0',
+    }
+    for signature, instructions in replacements.items():
+        pattern = rf'(?m)^\.method public static {re.escape(signature)}\n.*?^\.end method'
+        replacement = f'.method public static {signature}\n    .locals 1\n    {instructions}\n.end method'
+        body, count = re.subn(pattern, lambda _: replacement, body, flags=re.DOTALL)
+        if count != 1:
+            raise ValueError(f'Expected one upstream ranking bridge: {signature}')
+    slots.write_text(body, encoding='utf-8')
+    (launcher / 'RaidRanking.smali').unlink()
+    for companion in launcher.glob('RaidRanking$*.smali'):
+        companion.unlink()
+    if any('Lcom/exvius/local/RaidRanking;' in path.read_text(encoding='utf-8')
+           for path in launcher.glob('*.smali')):
+        raise ValueError('An upstream ranking reference survived isolation')
+
+
+def rebuild_bootstrap_dex(args, staging, modern=False):
+    # Keep unrelated classes from the matching upstream APK.
     apktool, decoded = decode_dex(args, staging, BOOTSTRAP_DEX)
     rebuilt = staging / 'stripped.apk'
     stripped_dex = staging / 'stripped.dex'
@@ -896,9 +953,12 @@ def rebuild_bootstrap_dex(args, staging):
     dex_output = staging / 'dex'
     dex_output.mkdir()
     launcher = decoded / 'smali/com/exvius/local'
-    (launcher / 'DataDownloadActivity.smali').unlink()
-    for synthetic in launcher.glob('DataDownloadActivity$*.smali'):
-        synthetic.unlink()
+    if modern:
+        isolate_ranked_raids(launcher)
+    for name in ('DataDownloadActivity', 'DataUpdates'):
+        (launcher / f'{name}.smali').unlink()
+        for companion in launcher.glob(f'{name}$*.smali'):
+            companion.unlink()
     subprocess.run([*apktool, 'b', '-o', rebuilt, decoded], check=True)
     with zipfile.ZipFile(rebuilt) as output:
         stripped_dex.write_bytes(output.read('classes.dex'))
@@ -907,8 +967,8 @@ def rebuild_bootstrap_dex(args, staging):
     subprocess.run([args.javac, '--release', '8', '-encoding', 'UTF-8', '-classpath', args.android_jar,
                     '-sourcepath', ANDROID_SOURCE, '-d', classes, activity], check=True)
     compiled = classes / 'com/exvius/local'
-    # References are compiled against their source but the APK keeps the original runtime classes.
-    replacements = sorted([*compiled.glob('DataDownloadActivity*.class'), *compiled.glob('BundledStoryPatch*.class')])
+    replacements = sorted(path for name in ('DataDownloadActivity', 'DataUpdates', 'BundledStoryPatch')
+                          for path in compiled.glob(f'{name}*.class'))
     d8 = args.build_tools / 'lib/d8.jar'
     subprocess.run([args.java, '-cp', d8, 'com.android.tools.r8.D8', '--min-api', '24',
                     '--lib', args.android_jar, '--classpath', classes, '--output', dex_output,
@@ -973,8 +1033,12 @@ def rebuild_webview_dex(args, staging):
 
 
 def build_apk(args):
-    if hashlib.sha256(args.apk.read_bytes()).hexdigest() != APK_HASH:
-        raise ValueError('Supply the published Exvius Offline v0.1.93 APK')
+    digest = hashlib.sha256(args.apk.read_bytes()).hexdigest()
+    if digest not in (APK_HASH, APK_HASH_V027):
+        raise ValueError('Supply the published Exvius Offline v0.1.93 or v0.2.7 APK')
+    modern = digest == APK_HASH_V027
+    if modern and not args.story_patch:
+        raise ValueError('v0.2.7 requires a reviewed r50 story patch and the isolated Android launcher')
     if args.apk.resolve() == args.output.resolve():
         raise ValueError('Choose a separate output path for the preview APK')
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -997,8 +1061,19 @@ def build_apk(args):
         aligned = staging / 'aligned.apk'
         signed = staging / 'signed.apk'
         if args.story_patch:
-            story_archive, story_metadata = pack_story_data(args.story_patch, staging, args.battle_patch)
-            bootstrap_dex = rebuild_bootstrap_dex(args, staging / 'launcher')
+            revision = 50 if modern else 39
+            manifest_path = REPO_ROOT / 'data/latest.json'
+            if modern:
+                manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
+            else:
+                manifest = json.loads(subprocess.check_output(
+                    ['git', 'show', '34d997151f8c5cd7c66c8b66bf9efc045f18ba25:data/latest.json'],
+                    cwd=REPO_ROOT))
+            if manifest['revision'] != revision or manifest['minAppVersionCode'] > (9141 if modern else 9133):
+                raise ValueError('The data manifest does not match the preview APK and story patch')
+            manifest.pop('app', None)
+            story_archive, story_metadata = pack_story_data(args.story_patch, staging, args.battle_patch, revision)
+            bootstrap_dex = rebuild_bootstrap_dex(args, staging / 'launcher', modern)
         if args.story_patch or args.quest_details:
             webview_dex = rebuild_webview_dex(args, staging / 'webview')
         with zipfile.ZipFile(args.apk) as source, zipfile.ZipFile(unaligned, 'w') as output:
@@ -1017,6 +1092,7 @@ def build_apk(args):
                     contents = webview_dex
                 output.writestr(member, contents)
             if args.story_patch:
+                output.writestr('assets/preview-data-manifest.json', json.dumps(manifest))
                 output.write(story_archive, 'assets/story-preview.zip')
                 output.writestr('assets/story-preview.properties', story_metadata)
             if args.quest_details:

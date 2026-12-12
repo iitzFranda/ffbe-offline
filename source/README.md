@@ -38,6 +38,8 @@ For a new release, upload the new data parts and APK as release assets, then upd
 
 Merge upstream into an integration branch and review the release manifests, Android launcher, and overlap with fork changes before updating the fork main branch. A source merge does not migrate the Chinese APK. Match the preview base APK, native library and story data revision, then verify fresh startup, same-key upgrades, and both language options before changing the download link. The Chinese preview must only offer APK updates signed with its own release key.
 
+For v0.2.7, put the upstream APK outside the repository and pass it as the first build argument. The builder checks its hash, includes the fork’s r50 data manifest, and removes the ranked raid network code from the APK. Supply the reviewed story archive with `--story-column 8` and the rebased r50 battle DAT with `--battle-patch`. Sign with the same preview key to support updates over existing preview installs.
+
 The preview builder takes the published `release/exvius-offline-v0.1.93.apk` and adds a Simplified Chinese choice to the game's language picker. `--options-text` supplies the Options and language dialog translations. `--navigation-text` supplies the shared navigation, main menu, and first-level screen translations. English and any keys without a translation use the original resources. This preview uses the same game data as the published build.
 
 From the repository root in PowerShell, install the assembler with `python -m pip install keystone-engine==0.9.2`. Set `FFBE_PREVIEW_SIGNING_PASSWORD` to the password for a local test key. The example uses Android SDK Build-Tools 36.0.0 and Java on `PATH`.
