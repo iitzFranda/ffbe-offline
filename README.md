@@ -4,11 +4,7 @@
 
 **Play Final Fantasy Brave Exvius offline on Android.**
 
-简体中文测试版基于 v0.1.93。它仍在迁移到 v0.2.7。旧测试版首次启动可能收到上游更新提示，因签名差异无法覆盖安装。已安装旧测试版的玩家请保留现有应用和存档。下方 APK 为上游 v0.2.7。
-
-
-
-**[Download the APK (41.9 MB)](https://github.com/Elvlin/exvius-offline/releases/download/v0.2.7/exvius-offline-v0.2.7.apk)**
+fork 已同步上游 v0.2.7／r50。此版本的排行榜联网已隔离。简中 APK 正在适配，验证通过后会在这里提供下载。已安装测试版的玩家请保留应用和存档。
 
 
 
@@ -112,31 +108,13 @@ Daily login rewards use your local save and date.
 
 ## Install
 
-
-
-1. [Download the APK](https://github.com/Elvlin/exvius-offline/releases/download/v0.2.7/exvius-offline-v0.2.7.apk) from the [release page](https://github.com/Elvlin/exvius-offline/releases/tag/v0.2.7).
-
-2. Install it on an **Android 7.0 or newer phone with 64-bit ARM support**.
-
-3. Open it with an internet connection. A fresh install downloads about **24.3 GB** of data. Allow about **25 GB of free space** for setup.
-
-4. Once setup is done, you can play offline.
-
-
-
-If the download stops, reopen the app to continue. You do not have to choose or download chapters separately.
-
-
-
-To update, install the newer APK over the existing app. **Uninstalling the app can erase your save.**
-
-
+The fork will provide an APK after the v0.2.7 adaptation is verified. Keep your existing installation and saves.
 
 ## Updates and offline play
 
 
 
-When you open the app online, it checks GitHub for updates. If there is nothing new, it uses the files already on your phone. If you are offline, it skips the check and uses your downloaded data.
+The upstream app checks GitHub for updates when you open it online. This fork will use its own APK update channel. If there is nothing new, it uses the files already on your phone. If you are offline, it skips the check and uses your downloaded data.
 
 
 
@@ -178,13 +156,13 @@ Join the community on [Discord](https://discord.gg/ffszTTDTf3).
 
 - [source/](source/): the code and build instructions.
 
-- [release/](release/): the APK, screenshots and release notes.
+- [release/](release/): historical builds, screenshots and release notes.
 
 - [data/](data/): information about the downloadable game data.
 
 
 
-The APK is in the release folder. The large game data packs are in GitHub Releases and download automatically when you first open the app.
+The large game data packs are in GitHub Releases.
 
 
 

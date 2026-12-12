@@ -23,11 +23,12 @@ public final class SaveSlots {
 
     private SaveSlots() {}
 
+    // Preserve the native entry points while ranked raids are disabled in this fork.
     public static String raidMatchId() { return UUID.randomUUID().toString(); }
-    public static String raidDeviceMetadata() throws Exception { return Diagnostics.metadata(context); }
-    public static String raidBoard(String user) { return RaidRanking.board(context, user); }
-    public static boolean raidUpload(String matches) { return RaidRanking.submit(context, matches); }
-    public static boolean raidAcknowledged(String match) { return RaidRanking.acknowledged(context, match); }
+    public static String raidDeviceMetadata() { return "{}"; }
+    public static String raidBoard(String user) { return ""; }
+    public static boolean raidUpload(String matches) { return false; }
+    public static boolean raidAcknowledged(String match) { return false; }
 
     public static boolean isRestartProcess() {
         try (FileInputStream in = new FileInputStream("/proc/self/cmdline")) {

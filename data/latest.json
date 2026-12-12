@@ -301,13 +301,5 @@
   ],
   "downloadBytes": 24172515598,
   "installedBytes": 16982467896,
-  "files": 15639,
-  "app": {
-    "version": "0.2.7",
-    "versionName": "offline.2.7",
-    "versionCode": 9141,
-    "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.7/exvius-offline-v0.2.7.apk",
-    "size": 41909464,
-    "sha256": "52f0946ea19c0b43bda45e6f3d727a26dae67529e75f943ec9b7d72883a8e342"
-  }
+  "files": 15639
 }
