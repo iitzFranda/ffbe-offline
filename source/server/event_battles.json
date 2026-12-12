@@ -33,6 +33,135 @@
     "policy": "Global same-enemy AI where preserved; Dracobaltian uses local standard attack AI 116"
   },
   "missions": {
+    "91301001": {
+      "source": "9131001",
+      "basis": "original_JP_true_series_acquisition_collision_safe_alias",
+      "waves": 1,
+      "provenance": "Original Japanese F_MISSION_MST 9131001, native F_MISSION_PHASE_MST/F_BATTLE_LOTTERY_MST/F_BATTLE_GROUP_MST exact archived rows; original F_CHALLENGE_MST 91310010 through 91310013 and F_SP_CHALLENGE_MST group 5505."
+    },
+    "91301002": {
+      "source": "9131002",
+      "basis": "original_JP_true_series_acquisition_collision_safe_alias",
+      "waves": 1,
+      "provenance": "Original Japanese F_MISSION_MST 9131002, native F_MISSION_PHASE_MST/F_BATTLE_LOTTERY_MST/F_BATTLE_GROUP_MST exact archived rows; original F_CHALLENGE_MST 91310020 through 91310023 and F_SP_CHALLENGE_MST group 5505."
+    },
+    "91300501": {
+      "source": "9130501",
+      "basis": "original_JP_true_series_acquisition_collision_safe_alias",
+      "waves": 1,
+      "provenance": "Original Japanese F_MISSION_MST 9130501, native F_MISSION_PHASE_MST/F_BATTLE_LOTTERY_MST/F_BATTLE_GROUP_MST exact archived rows; original F_CHALLENGE_MST 91305010 through 91305013 and F_SP_CHALLENGE_MST group 5433."
+    },
+    "91300502": {
+      "source": "9130502",
+      "basis": "original_JP_true_series_acquisition_collision_safe_alias",
+      "waves": 1,
+      "provenance": "Original Japanese F_MISSION_MST 9130502, native F_MISSION_PHASE_MST/F_BATTLE_LOTTERY_MST/F_BATTLE_GROUP_MST exact archived rows; original F_CHALLENGE_MST 91305020 through 91305023 and F_SP_CHALLENGE_MST group 5433."
+    },
+    "91300601": {
+      "source": "9130601",
+      "basis": "original_JP_true_series_acquisition_collision_safe_alias",
+      "waves": 1,
+      "provenance": "Original Japanese F_MISSION_MST 9130601, native F_MISSION_PHASE_MST/F_BATTLE_LOTTERY_MST/F_BATTLE_GROUP_MST exact archived rows; original F_CHALLENGE_MST 91306010 through 91306013 and F_SP_CHALLENGE_MST group 5438."
+    },
+    "91300602": {
+      "source": "9130602",
+      "basis": "original_JP_true_series_acquisition_collision_safe_alias",
+      "waves": 1,
+      "provenance": "Original Japanese F_MISSION_MST 9130602, native F_MISSION_PHASE_MST/F_BATTLE_LOTTERY_MST/F_BATTLE_GROUP_MST exact archived rows; original F_CHALLENGE_MST 91306020 through 91306023 and F_SP_CHALLENGE_MST group 5438."
+    },
+    "91300701": {
+      "source": "9130701",
+      "basis": "original_JP_true_series_acquisition_collision_safe_alias",
+      "waves": 2,
+      "provenance": "Original Japanese F_MISSION_MST 9130701, native F_MISSION_PHASE_MST/F_BATTLE_LOTTERY_MST/F_BATTLE_GROUP_MST exact archived rows; original F_CHALLENGE_MST 91307010 through 91307013 and F_SP_CHALLENGE_MST group 5454."
+    },
+    "91300702": {
+      "source": "9130702",
+      "basis": "original_JP_true_series_acquisition_collision_safe_alias",
+      "waves": 2,
+      "provenance": "Original Japanese F_MISSION_MST 9130702, native F_MISSION_PHASE_MST/F_BATTLE_LOTTERY_MST/F_BATTLE_GROUP_MST exact archived rows; original F_CHALLENGE_MST 91307020 through 91307023 and F_SP_CHALLENGE_MST group 5454."
+    },
+    "91301101": {
+      "source": "9131101",
+      "basis": "original_JP_true_series_acquisition_collision_safe_alias",
+      "waves": 2,
+      "provenance": "Original Japanese F_MISSION_MST 9131101, native F_MISSION_PHASE_MST/F_BATTLE_LOTTERY_MST/F_BATTLE_GROUP_MST exact archived rows; original F_CHALLENGE_MST 91311010 through 91311013 and F_SP_CHALLENGE_MST group 5532."
+    },
+    "91301102": {
+      "source": "9131102",
+      "basis": "original_JP_true_series_acquisition_collision_safe_alias",
+      "waves": 2,
+      "provenance": "Original Japanese F_MISSION_MST 9131102, native F_MISSION_PHASE_MST/F_BATTLE_LOTTERY_MST/F_BATTLE_GROUP_MST exact archived rows; original F_CHALLENGE_MST 91311020 through 91311023 and F_SP_CHALLENGE_MST group 5532."
+    },
+    "91300301": {
+      "source": "9130301",
+      "basis": "original_JP_true_series_cloud_kefka_collision_safe_alias",
+      "waves": 1,
+      "provenance": "Original JP encounter phase 9130301 in source/server/content/battle/F_MISSION_PHASE_MST.tsv and its exact lottery/groups."
+    },
+    "91300302": {
+      "source": "9130302",
+      "basis": "original_JP_true_series_cloud_kefka_collision_safe_alias",
+      "waves": 1,
+      "provenance": "Original JP encounter phase 9130302 in source/server/content/battle/F_MISSION_PHASE_MST.tsv and its exact lottery/groups."
+    },
+    "91300401": {
+      "source": "9130401",
+      "basis": "original_JP_true_series_cloud_kefka_collision_safe_alias",
+      "waves": 4,
+      "provenance": "Original JP encounter phase 9130401 in source/server/content/battle/F_MISSION_PHASE_MST.tsv and its exact lottery/groups."
+    },
+    "91300402": {
+      "source": "9130402",
+      "basis": "original_JP_true_series_cloud_kefka_collision_safe_alias",
+      "waves": 4,
+      "provenance": "Original JP encounter phase 9130402 in source/server/content/battle/F_MISSION_PHASE_MST.tsv and its exact lottery/groups."
+    },
+    "91300901": {
+      "source": "9130901",
+      "basis": "original_JP_true_series_zeromus_collision_safe_alias",
+      "waves": 1,
+      "provenance": "source/server/content/battle/F_MISSION_PHASE_MST.tsv, F_BATTLE_LOTTERY_MST.tsv and F_BATTLE_GROUP_MST.tsv exact original phase 91309011"
+    },
+    "91300902": {
+      "source": "9130902",
+      "basis": "original_JP_true_series_zeromus_collision_safe_alias",
+      "waves": 1,
+      "provenance": "source/server/content/battle/F_MISSION_PHASE_MST.tsv, F_BATTLE_LOTTERY_MST.tsv and F_BATTLE_GROUP_MST.tsv exact original phase 91309021"
+    },
+    "91300801": {
+      "source": "9130801",
+      "basis": "original_JP_true_series_ultimecia_collision_safe_alias",
+      "waves": 1,
+      "provenance": "source/server/content/battle/F_MISSION_PHASE_MST.tsv, F_BATTLE_LOTTERY_MST.tsv and F_BATTLE_GROUP_MST.tsv exact original phase 91308011"
+    },
+    "91300802": {
+      "source": "9130802",
+      "basis": "original_JP_true_series_ultimecia_collision_safe_alias",
+      "waves": 1,
+      "provenance": "source/server/content/battle/F_MISSION_PHASE_MST.tsv, F_BATTLE_LOTTERY_MST.tsv and F_BATTLE_GROUP_MST.tsv exact original phase 91308021"
+    },
+    "90010301": {
+      "source": "11080101",
+      "basis": "original_JP_light_purgatory_exact_three_wave_alias",
+      "waves": 3,
+      "part_overrides": {
+        "305921002:1": {
+          "8a6gAwN9": "886009003"
+        }
+      },
+      "provenance": {
+        "phase_table": "source/server/content/battle/F_MISSION_PHASE_MST.tsv",
+        "lottery_table": "source/server/content/battle/F_BATTLE_LOTTERY_MST.tsv",
+        "group_table": "source/server/content/battle/F_BATTLE_GROUP_MST.tsv",
+        "ai_table": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_AI_MST.ndjson",
+        "original_phase_ids": [
+          "110801011",
+          "110801012",
+          "110801013"
+        ]
+      }
+    },
     "61500101": {
       "source": "61500101",
       "basis": "retained_mission_increase_36",
@@ -31758,7 +31887,16 @@
       "source": "9000102",
       "basis": "authored_demons_unleashed_20261123",
       "waves": 4,
+      "drop_provenance": {
+        "201000800": {
+          "source": "https://exvius.fandom.com/wiki/Pit_Fiend",
+          "approved_offline_adaptation": "2026-12-10: one Dark Cryst at the existing 30% material rate"
+        }
+      },
       "part_overrides": {
+        "104012000:1": {
+          "9BetM2Ds": "20:290050100:1:30,20:290010000:1:30,20:290050200:1:30,20:202000100:1:30,20:290020000:1:30,20:290020300:1:30,20:290020900:1:30,20:290030300:1:30,20:290040100:1:30,20:202000700:1:30,20:202001900:1:30,20:201000800:1:30"
+        },
         "105051000:1": {
           "9BetM2Ds": "20:1000000001:1:35,20:290020000:1:50,20:290030000:1:50"
         },
@@ -31771,13 +31909,2661 @@
       "source": "9000103",
       "basis": "authored_demons_unleashed_20261123",
       "waves": 4,
+      "drop_provenance": {
+        "201000800": {
+          "source": "https://exvius.fandom.com/wiki/Pit_Fiend and https://exvius.fandom.com/wiki/Ghost",
+          "approved_offline_adaptation": "2026-12-10: one Dark Cryst at the existing 30% material rate"
+        }
+      },
       "part_overrides": {
+        "104012001:1": {
+          "9BetM2Ds": "20:290050100:1:30,20:290010000:1:30,20:290050200:1:30,20:202000100:1:30,20:290020000:1:30,20:290020300:1:30,20:290020900:1:30,20:290030300:1:30,20:290040100:1:30,20:202000700:1:30,20:202001900:1:30,20:201000800:1:30"
+        },
+        "105023000:1": {
+          "9BetM2Ds": "20:290050100:1:30,20:290010100:1:30,20:290050200:1:30,20:202000200:1:30,20:290020200:1:30,20:290020700:1:30,20:290030300:1:30,20:290030400:1:30,20:290040300:1:30,20:202000800:1:30,20:202002000:1:30,20:201000800:1:30"
+        },
         "105052000:1": {
           "9BetM2Ds": "20:1000000001:1:50,20:290020000:1:50,20:290030000:1:50"
         },
         "204001003:1": {
           "9BetM2Ds": "20:1000000001:1:100,20:290020000:2:100,20:290030000:2:100"
         }
+      }
+    },
+    "480020101": {
+      "source": "9210101",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210101"
+    },
+    "480020102": {
+      "source": "9210102",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210102"
+    },
+    "480020103": {
+      "source": "9210103",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210103"
+    },
+    "480020104": {
+      "source": "9210104",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210104"
+    },
+    "480020105": {
+      "source": "9210105",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210105"
+    },
+    "480020201": {
+      "source": "9210201",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210201"
+    },
+    "480020202": {
+      "source": "9210202",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210202"
+    },
+    "480020203": {
+      "source": "9210203",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210203"
+    },
+    "480020204": {
+      "source": "9210204",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210204"
+    },
+    "480020205": {
+      "source": "9210205",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210205"
+    },
+    "480020301": {
+      "source": "9210301",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210301"
+    },
+    "480020302": {
+      "source": "9210302",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210302"
+    },
+    "480020303": {
+      "source": "9210303",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210303"
+    },
+    "480020304": {
+      "source": "9210304",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210304"
+    },
+    "480020305": {
+      "source": "9210305",
+      "waves": 1,
+      "event": "Dark Visions 2 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9210305"
+    },
+    "480040101": {
+      "source": "9230101",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230101"
+    },
+    "480040102": {
+      "source": "9230102",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230102"
+    },
+    "480040103": {
+      "source": "9230103",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230103"
+    },
+    "480040104": {
+      "source": "9230104",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230104"
+    },
+    "480040105": {
+      "source": "9230105",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230105"
+    },
+    "480040201": {
+      "source": "9230201",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230201"
+    },
+    "480040202": {
+      "source": "9230202",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230202"
+    },
+    "480040203": {
+      "source": "9230203",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230203"
+    },
+    "480040204": {
+      "source": "9230204",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230204"
+    },
+    "480040205": {
+      "source": "9230205",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230205"
+    },
+    "480040301": {
+      "source": "9230301",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230301"
+    },
+    "480040302": {
+      "source": "9230302",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230302"
+    },
+    "480040303": {
+      "source": "9230303",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230303"
+    },
+    "480040304": {
+      "source": "9230304",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230304"
+    },
+    "480040305": {
+      "source": "9230305",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230305"
+    },
+    "480040401": {
+      "source": "9230401",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230401"
+    },
+    "480040402": {
+      "source": "9230402",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230402"
+    },
+    "480040403": {
+      "source": "9230403",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230403"
+    },
+    "480040404": {
+      "source": "9230404",
+      "waves": 1,
+      "event": "Dark Visions 4 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9230404"
+    },
+    "480270101": {
+      "source": "9600101",
+      "waves": 1,
+      "event": "Dark Visions 27 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9600101"
+    },
+    "480270102": {
+      "source": "9600102",
+      "waves": 1,
+      "event": "Dark Visions 27 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9600102"
+    },
+    "480270201": {
+      "source": "9600201",
+      "waves": 1,
+      "event": "Dark Visions 27 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9600201"
+    },
+    "480270202": {
+      "source": "9600202",
+      "waves": 1,
+      "event": "Dark Visions 27 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9600202"
+    },
+    "480270301": {
+      "source": "9600301",
+      "waves": 1,
+      "event": "Dark Visions 27 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9600301"
+    },
+    "480270302": {
+      "source": "9600302",
+      "waves": 1,
+      "event": "Dark Visions 27 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9600302"
+    },
+    "480270401": {
+      "source": "9600401",
+      "waves": 1,
+      "event": "Dark Visions 27 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9600401"
+    },
+    "480270402": {
+      "source": "9600402",
+      "waves": 1,
+      "event": "Dark Visions 27 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9600402"
+    },
+    "480270501": {
+      "source": "9600501",
+      "waves": 1,
+      "event": "Dark Visions 27 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9600501"
+    },
+    "480270502": {
+      "source": "9600502",
+      "waves": 1,
+      "event": "Dark Visions 27 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9600502"
+    },
+    "480270601": {
+      "source": "9600601",
+      "waves": 1,
+      "event": "Dark Visions 27 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9600601"
+    },
+    "480280101": {
+      "source": "9640101",
+      "waves": 1,
+      "event": "Dark Visions 28 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9640101"
+    },
+    "480280102": {
+      "source": "9640102",
+      "waves": 1,
+      "event": "Dark Visions 28 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9640102"
+    },
+    "480280201": {
+      "source": "9640201",
+      "waves": 1,
+      "event": "Dark Visions 28 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9640201"
+    },
+    "480280202": {
+      "source": "9640202",
+      "waves": 1,
+      "event": "Dark Visions 28 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9640202"
+    },
+    "480280301": {
+      "source": "9640301",
+      "waves": 1,
+      "event": "Dark Visions 28 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9640301"
+    },
+    "480280302": {
+      "source": "9640302",
+      "waves": 1,
+      "event": "Dark Visions 28 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9640302"
+    },
+    "480280401": {
+      "source": "9640401",
+      "waves": 1,
+      "event": "Dark Visions 28 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9640401"
+    },
+    "480280402": {
+      "source": "9640402",
+      "waves": 1,
+      "event": "Dark Visions 28 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9640402"
+    },
+    "480280501": {
+      "source": "9640501",
+      "waves": 1,
+      "event": "Dark Visions 28 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9640501"
+    },
+    "480280502": {
+      "source": "9640502",
+      "waves": 1,
+      "event": "Dark Visions 28 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9640502"
+    },
+    "480280601": {
+      "source": "9640601",
+      "waves": 1,
+      "event": "Dark Visions 28 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9640601"
+    },
+    "480290101": {
+      "source": "9660101",
+      "waves": 1,
+      "event": "Dark Visions 29 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9660101"
+    },
+    "480290102": {
+      "source": "9660102",
+      "waves": 1,
+      "event": "Dark Visions 29 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9660102"
+    },
+    "480290201": {
+      "source": "9660201",
+      "waves": 1,
+      "event": "Dark Visions 29 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9660201"
+    },
+    "480290202": {
+      "source": "9660202",
+      "waves": 1,
+      "event": "Dark Visions 29 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9660202"
+    },
+    "480290301": {
+      "source": "9660301",
+      "waves": 1,
+      "event": "Dark Visions 29 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9660301"
+    },
+    "480290302": {
+      "source": "9660302",
+      "waves": 1,
+      "event": "Dark Visions 29 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9660302"
+    },
+    "480290401": {
+      "source": "9660401",
+      "waves": 1,
+      "event": "Dark Visions 29 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9660401"
+    },
+    "480290402": {
+      "source": "9660402",
+      "waves": 1,
+      "event": "Dark Visions 29 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9660402"
+    },
+    "480290501": {
+      "source": "9660501",
+      "waves": 1,
+      "event": "Dark Visions 29 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9660501"
+    },
+    "480290502": {
+      "source": "9660502",
+      "waves": 1,
+      "event": "Dark Visions 29 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9660502"
+    },
+    "480290601": {
+      "source": "9660601",
+      "waves": 1,
+      "event": "Dark Visions 29 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9660601"
+    },
+    "480300101": {
+      "source": "9670101",
+      "waves": 1,
+      "event": "Dark Visions 30 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9670101"
+    },
+    "480300102": {
+      "source": "9670102",
+      "waves": 1,
+      "event": "Dark Visions 30 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9670102"
+    },
+    "480300201": {
+      "source": "9670201",
+      "waves": 1,
+      "event": "Dark Visions 30 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9670201"
+    },
+    "480300202": {
+      "source": "9670202",
+      "waves": 1,
+      "event": "Dark Visions 30 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9670202"
+    },
+    "480300301": {
+      "source": "9670301",
+      "waves": 1,
+      "event": "Dark Visions 30 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9670301"
+    },
+    "480300302": {
+      "source": "9670302",
+      "waves": 1,
+      "event": "Dark Visions 30 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9670302"
+    },
+    "480300401": {
+      "source": "9670401",
+      "waves": 1,
+      "event": "Dark Visions 30 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9670401"
+    },
+    "480300402": {
+      "source": "9670402",
+      "waves": 1,
+      "event": "Dark Visions 30 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9670402"
+    },
+    "480300501": {
+      "source": "9670501",
+      "waves": 1,
+      "event": "Dark Visions 30 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9670501"
+    },
+    "480300502": {
+      "source": "9670502",
+      "waves": 1,
+      "event": "Dark Visions 30 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9670502"
+    },
+    "480300601": {
+      "source": "9670601",
+      "waves": 1,
+      "event": "Dark Visions 30 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9670601",
+      "part_overrides": {
+        "201020001:1": {
+          "A5x02C6a": "760620000"
+        },
+        "212150001:1": {
+          "A5x02C6a": "760620001"
+        }
+      }
+    },
+    "480310101": {
+      "source": "9680101",
+      "waves": 1,
+      "event": "Dark Visions 31 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9680101"
+    },
+    "480310102": {
+      "source": "9680102",
+      "waves": 1,
+      "event": "Dark Visions 31 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9680102"
+    },
+    "480310201": {
+      "source": "9680201",
+      "waves": 1,
+      "event": "Dark Visions 31 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9680201"
+    },
+    "480310202": {
+      "source": "9680202",
+      "waves": 1,
+      "event": "Dark Visions 31 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9680202"
+    },
+    "480310301": {
+      "source": "9680301",
+      "waves": 1,
+      "event": "Dark Visions 31 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9680301"
+    },
+    "480310302": {
+      "source": "9680302",
+      "waves": 1,
+      "event": "Dark Visions 31 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9680302"
+    },
+    "480310401": {
+      "source": "9680401",
+      "waves": 1,
+      "event": "Dark Visions 31 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9680401"
+    },
+    "480310402": {
+      "source": "9680402",
+      "waves": 1,
+      "event": "Dark Visions 31 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9680402"
+    },
+    "480310501": {
+      "source": "9680501",
+      "waves": 1,
+      "event": "Dark Visions 31 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9680501"
+    },
+    "480310502": {
+      "source": "9680502",
+      "waves": 1,
+      "event": "Dark Visions 31 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9680502"
+    },
+    "480310601": {
+      "source": "9680601",
+      "waves": 1,
+      "event": "Dark Visions 31 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9680601"
+    },
+    "480320101": {
+      "source": "9690101",
+      "waves": 1,
+      "event": "Dark Visions 32 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9690101"
+    },
+    "480320102": {
+      "source": "9690102",
+      "waves": 1,
+      "event": "Dark Visions 32 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9690102"
+    },
+    "480320201": {
+      "source": "9690201",
+      "waves": 1,
+      "event": "Dark Visions 32 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9690201"
+    },
+    "480320202": {
+      "source": "9690202",
+      "waves": 1,
+      "event": "Dark Visions 32 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9690202"
+    },
+    "480320301": {
+      "source": "9690301",
+      "waves": 1,
+      "event": "Dark Visions 32 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9690301"
+    },
+    "480320302": {
+      "source": "9690302",
+      "waves": 1,
+      "event": "Dark Visions 32 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9690302"
+    },
+    "480320401": {
+      "source": "9690401",
+      "waves": 1,
+      "event": "Dark Visions 32 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9690401"
+    },
+    "480320402": {
+      "source": "9690402",
+      "waves": 1,
+      "event": "Dark Visions 32 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9690402"
+    },
+    "480320501": {
+      "source": "9690501",
+      "waves": 1,
+      "event": "Dark Visions 32 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9690501"
+    },
+    "480320502": {
+      "source": "9690502",
+      "waves": 1,
+      "event": "Dark Visions 32 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9690502"
+    },
+    "480320601": {
+      "source": "9690601",
+      "waves": 1,
+      "event": "Dark Visions 32 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9690601"
+    },
+    "480330101": {
+      "source": "480330101",
+      "waves": 1,
+      "event": "Dark Visions 33 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9710101",
+      "archived_source": "9710101",
+      "native_original_group_ids": {
+        "760300001": "971010101"
+      }
+    },
+    "480330102": {
+      "source": "9710102",
+      "waves": 1,
+      "event": "Dark Visions 33 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9710102"
+    },
+    "480330201": {
+      "source": "9710201",
+      "waves": 1,
+      "event": "Dark Visions 33 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9710201"
+    },
+    "480330202": {
+      "source": "9710202",
+      "waves": 1,
+      "event": "Dark Visions 33 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9710202"
+    },
+    "480330301": {
+      "source": "9710301",
+      "waves": 1,
+      "event": "Dark Visions 33 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9710301"
+    },
+    "480330302": {
+      "source": "9710302",
+      "waves": 1,
+      "event": "Dark Visions 33 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9710302"
+    },
+    "480330401": {
+      "source": "9710401",
+      "waves": 1,
+      "event": "Dark Visions 33 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9710401"
+    },
+    "480330402": {
+      "source": "9710402",
+      "waves": 1,
+      "event": "Dark Visions 33 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9710402"
+    },
+    "480330501": {
+      "source": "9710501",
+      "waves": 1,
+      "event": "Dark Visions 33 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9710501"
+    },
+    "480330502": {
+      "source": "9710502",
+      "waves": 1,
+      "event": "Dark Visions 33 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9710502"
+    },
+    "480330601": {
+      "source": "9710601",
+      "waves": 1,
+      "event": "Dark Visions 33 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9710601"
+    },
+    "480340101": {
+      "source": "9720101",
+      "waves": 1,
+      "event": "Dark Visions 34 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9720101"
+    },
+    "480340102": {
+      "source": "9720102",
+      "waves": 1,
+      "event": "Dark Visions 34 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9720102"
+    },
+    "480340201": {
+      "source": "9720201",
+      "waves": 1,
+      "event": "Dark Visions 34 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9720201"
+    },
+    "480340202": {
+      "source": "9720202",
+      "waves": 1,
+      "event": "Dark Visions 34 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9720202"
+    },
+    "480340301": {
+      "source": "9720301",
+      "waves": 1,
+      "event": "Dark Visions 34 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9720301"
+    },
+    "480340302": {
+      "source": "9720302",
+      "waves": 1,
+      "event": "Dark Visions 34 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9720302"
+    },
+    "480340401": {
+      "source": "9720401",
+      "waves": 1,
+      "event": "Dark Visions 34 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9720401"
+    },
+    "480340402": {
+      "source": "9720402",
+      "waves": 1,
+      "event": "Dark Visions 34 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9720402"
+    },
+    "480340501": {
+      "source": "9720501",
+      "waves": 1,
+      "event": "Dark Visions 34 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9720501"
+    },
+    "480340502": {
+      "source": "9720502",
+      "waves": 1,
+      "event": "Dark Visions 34 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9720502"
+    },
+    "480340601": {
+      "source": "9720601",
+      "waves": 1,
+      "event": "Dark Visions 34 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9720601"
+    },
+    "480350101": {
+      "source": "9740101",
+      "waves": 1,
+      "event": "Dark Visions 35 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9740101"
+    },
+    "480350102": {
+      "source": "9740102",
+      "waves": 1,
+      "event": "Dark Visions 35 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9740102"
+    },
+    "480350201": {
+      "source": "9740201",
+      "waves": 1,
+      "event": "Dark Visions 35 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9740201"
+    },
+    "480350202": {
+      "source": "9740202",
+      "waves": 1,
+      "event": "Dark Visions 35 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9740202"
+    },
+    "480350301": {
+      "source": "9740301",
+      "waves": 1,
+      "event": "Dark Visions 35 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9740301"
+    },
+    "480350302": {
+      "source": "9740302",
+      "waves": 1,
+      "event": "Dark Visions 35 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9740302"
+    },
+    "480350401": {
+      "source": "9740401",
+      "waves": 1,
+      "event": "Dark Visions 35 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9740401"
+    },
+    "480350402": {
+      "source": "9740402",
+      "waves": 1,
+      "event": "Dark Visions 35 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9740402"
+    },
+    "480350501": {
+      "source": "9740501",
+      "waves": 1,
+      "event": "Dark Visions 35 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9740501"
+    },
+    "480350502": {
+      "source": "9740502",
+      "waves": 1,
+      "event": "Dark Visions 35 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9740502"
+    },
+    "480350601": {
+      "source": "9740601",
+      "waves": 1,
+      "event": "Dark Visions 35 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9740601"
+    },
+    "480360101": {
+      "source": "9760101",
+      "waves": 1,
+      "event": "Dark Visions 36 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9760101"
+    },
+    "480360102": {
+      "source": "9760102",
+      "waves": 1,
+      "event": "Dark Visions 36 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9760102"
+    },
+    "480360201": {
+      "source": "9760201",
+      "waves": 1,
+      "event": "Dark Visions 36 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9760201"
+    },
+    "480360202": {
+      "source": "9760202",
+      "waves": 1,
+      "event": "Dark Visions 36 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9760202"
+    },
+    "480360301": {
+      "source": "9760301",
+      "waves": 1,
+      "event": "Dark Visions 36 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9760301"
+    },
+    "480360302": {
+      "source": "9760302",
+      "waves": 1,
+      "event": "Dark Visions 36 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9760302"
+    },
+    "480360401": {
+      "source": "9760401",
+      "waves": 1,
+      "event": "Dark Visions 36 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9760401"
+    },
+    "480360402": {
+      "source": "9760402",
+      "waves": 1,
+      "event": "Dark Visions 36 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9760402"
+    },
+    "480360501": {
+      "source": "9760501",
+      "waves": 1,
+      "event": "Dark Visions 36 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9760501"
+    },
+    "480360502": {
+      "source": "9760502",
+      "waves": 1,
+      "event": "Dark Visions 36 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9760502"
+    },
+    "480360601": {
+      "source": "9760601",
+      "waves": 1,
+      "event": "Dark Visions 36 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9760601"
+    },
+    "480370101": {
+      "source": "9780101",
+      "waves": 1,
+      "event": "Dark Visions 37 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9780101"
+    },
+    "480370102": {
+      "source": "9780102",
+      "waves": 1,
+      "event": "Dark Visions 37 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9780102"
+    },
+    "480370201": {
+      "source": "9780201",
+      "waves": 1,
+      "event": "Dark Visions 37 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9780201"
+    },
+    "480370202": {
+      "source": "9780202",
+      "waves": 1,
+      "event": "Dark Visions 37 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9780202"
+    },
+    "480370301": {
+      "source": "9780301",
+      "waves": 1,
+      "event": "Dark Visions 37 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9780301"
+    },
+    "480370302": {
+      "source": "9780302",
+      "waves": 1,
+      "event": "Dark Visions 37 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9780302"
+    },
+    "480370401": {
+      "source": "9780401",
+      "waves": 1,
+      "event": "Dark Visions 37 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9780401"
+    },
+    "480370402": {
+      "source": "9780402",
+      "waves": 1,
+      "event": "Dark Visions 37 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9780402"
+    },
+    "480370501": {
+      "source": "9780501",
+      "waves": 1,
+      "event": "Dark Visions 37 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9780501"
+    },
+    "480370502": {
+      "source": "9780502",
+      "waves": 1,
+      "event": "Dark Visions 37 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9780502"
+    },
+    "480370601": {
+      "source": "9780601",
+      "waves": 1,
+      "event": "Dark Visions 37 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9780601"
+    },
+    "480380101": {
+      "source": "480380101",
+      "waves": 1,
+      "event": "Dark Visions 38 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9800101",
+      "archived_source": "9800101",
+      "native_original_group_ids": {
+        "980010101": "980010101"
+      }
+    },
+    "480380102": {
+      "source": "9800102",
+      "waves": 1,
+      "event": "Dark Visions 38 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9800102"
+    },
+    "480380201": {
+      "source": "9800201",
+      "waves": 1,
+      "event": "Dark Visions 38 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9800201"
+    },
+    "480380202": {
+      "source": "9800202",
+      "waves": 1,
+      "event": "Dark Visions 38 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9800202"
+    },
+    "480380301": {
+      "source": "9800301",
+      "waves": 1,
+      "event": "Dark Visions 38 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9800301"
+    },
+    "480380302": {
+      "source": "9800302",
+      "waves": 1,
+      "event": "Dark Visions 38 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9800302"
+    },
+    "480380401": {
+      "source": "9800401",
+      "waves": 1,
+      "event": "Dark Visions 38 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9800401"
+    },
+    "480380402": {
+      "source": "9800402",
+      "waves": 1,
+      "event": "Dark Visions 38 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9800402"
+    },
+    "480380501": {
+      "source": "9800501",
+      "waves": 1,
+      "event": "Dark Visions 38 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9800501"
+    },
+    "480380502": {
+      "source": "9800502",
+      "waves": 1,
+      "event": "Dark Visions 38 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9800502"
+    },
+    "480380601": {
+      "source": "9800601",
+      "waves": 1,
+      "event": "Dark Visions 38 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9800601"
+    },
+    "480390101": {
+      "source": "9820101",
+      "waves": 1,
+      "event": "Dark Visions 39 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9820101"
+    },
+    "480390102": {
+      "source": "9820102",
+      "waves": 1,
+      "event": "Dark Visions 39 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9820102"
+    },
+    "480390201": {
+      "source": "9820201",
+      "waves": 1,
+      "event": "Dark Visions 39 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9820201"
+    },
+    "480390202": {
+      "source": "9820202",
+      "waves": 1,
+      "event": "Dark Visions 39 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9820202"
+    },
+    "480390301": {
+      "source": "9820301",
+      "waves": 1,
+      "event": "Dark Visions 39 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9820301"
+    },
+    "480390302": {
+      "source": "9820302",
+      "waves": 1,
+      "event": "Dark Visions 39 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9820302"
+    },
+    "480390401": {
+      "source": "9820401",
+      "waves": 1,
+      "event": "Dark Visions 39 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9820401"
+    },
+    "480390402": {
+      "source": "9820402",
+      "waves": 1,
+      "event": "Dark Visions 39 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9820402"
+    },
+    "480390501": {
+      "source": "9820501",
+      "waves": 1,
+      "event": "Dark Visions 39 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9820501"
+    },
+    "480390502": {
+      "source": "9820502",
+      "waves": 1,
+      "event": "Dark Visions 39 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9820502"
+    },
+    "480390601": {
+      "source": "9820601",
+      "waves": 1,
+      "event": "Dark Visions 39 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9820601"
+    },
+    "480400101": {
+      "source": "9830101",
+      "waves": 1,
+      "event": "Dark Visions 40 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9830101"
+    },
+    "480400102": {
+      "source": "9830102",
+      "waves": 1,
+      "event": "Dark Visions 40 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9830102"
+    },
+    "480400201": {
+      "source": "9830201",
+      "waves": 1,
+      "event": "Dark Visions 40 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9830201"
+    },
+    "480400202": {
+      "source": "9830202",
+      "waves": 1,
+      "event": "Dark Visions 40 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9830202"
+    },
+    "480400301": {
+      "source": "9830301",
+      "waves": 1,
+      "event": "Dark Visions 40 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9830301"
+    },
+    "480400302": {
+      "source": "9830302",
+      "waves": 1,
+      "event": "Dark Visions 40 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9830302"
+    },
+    "480400401": {
+      "source": "9830401",
+      "waves": 1,
+      "event": "Dark Visions 40 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9830401"
+    },
+    "480400402": {
+      "source": "9830402",
+      "waves": 1,
+      "event": "Dark Visions 40 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9830402"
+    },
+    "480400501": {
+      "source": "9830501",
+      "waves": 1,
+      "event": "Dark Visions 40 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9830501"
+    },
+    "480400502": {
+      "source": "9830502",
+      "waves": 1,
+      "event": "Dark Visions 40 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9830502"
+    },
+    "480400601": {
+      "source": "9830601",
+      "waves": 1,
+      "event": "Dark Visions 40 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9830601"
+    },
+    "480410101": {
+      "source": "9850101",
+      "waves": 1,
+      "event": "Dark Visions 41 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9850101"
+    },
+    "480410102": {
+      "source": "9850102",
+      "waves": 1,
+      "event": "Dark Visions 41 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9850102"
+    },
+    "480410201": {
+      "source": "9850201",
+      "waves": 1,
+      "event": "Dark Visions 41 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9850201"
+    },
+    "480410202": {
+      "source": "9850202",
+      "waves": 1,
+      "event": "Dark Visions 41 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9850202"
+    },
+    "480410301": {
+      "source": "9850301",
+      "waves": 1,
+      "event": "Dark Visions 41 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9850301"
+    },
+    "480410302": {
+      "source": "9850302",
+      "waves": 1,
+      "event": "Dark Visions 41 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9850302"
+    },
+    "480410401": {
+      "source": "9850401",
+      "waves": 1,
+      "event": "Dark Visions 41 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9850401"
+    },
+    "480410402": {
+      "source": "9850402",
+      "waves": 1,
+      "event": "Dark Visions 41 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9850402"
+    },
+    "480410501": {
+      "source": "9850501",
+      "waves": 1,
+      "event": "Dark Visions 41 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9850501"
+    },
+    "480410502": {
+      "source": "9850502",
+      "waves": 1,
+      "event": "Dark Visions 41 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9850502"
+    },
+    "480410601": {
+      "source": "9850601",
+      "waves": 1,
+      "event": "Dark Visions 41 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9850601"
+    },
+    "480420101": {
+      "source": "9870101",
+      "waves": 1,
+      "event": "Dark Visions 42 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9870101"
+    },
+    "480420102": {
+      "source": "9870102",
+      "waves": 1,
+      "event": "Dark Visions 42 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9870102"
+    },
+    "480420201": {
+      "source": "9870201",
+      "waves": 1,
+      "event": "Dark Visions 42 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9870201"
+    },
+    "480420202": {
+      "source": "9870202",
+      "waves": 1,
+      "event": "Dark Visions 42 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9870202"
+    },
+    "480420301": {
+      "source": "9870301",
+      "waves": 1,
+      "event": "Dark Visions 42 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9870301"
+    },
+    "480420302": {
+      "source": "9870302",
+      "waves": 1,
+      "event": "Dark Visions 42 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9870302"
+    },
+    "480420401": {
+      "source": "9870401",
+      "waves": 1,
+      "event": "Dark Visions 42 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9870401"
+    },
+    "480420402": {
+      "source": "9870402",
+      "waves": 1,
+      "event": "Dark Visions 42 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9870402"
+    },
+    "480420501": {
+      "source": "9870501",
+      "waves": 1,
+      "event": "Dark Visions 42 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9870501"
+    },
+    "480420502": {
+      "source": "9870502",
+      "waves": 1,
+      "event": "Dark Visions 42 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9870502"
+    },
+    "480420601": {
+      "source": "9870601",
+      "waves": 1,
+      "event": "Dark Visions 42 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9870601"
+    },
+    "480430101": {
+      "source": "9880101",
+      "waves": 1,
+      "event": "Dark Visions 43 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9880101"
+    },
+    "480430102": {
+      "source": "9880102",
+      "waves": 1,
+      "event": "Dark Visions 43 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9880102"
+    },
+    "480430201": {
+      "source": "9880201",
+      "waves": 1,
+      "event": "Dark Visions 43 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9880201"
+    },
+    "480430202": {
+      "source": "9880202",
+      "waves": 1,
+      "event": "Dark Visions 43 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9880202"
+    },
+    "480430301": {
+      "source": "9880301",
+      "waves": 1,
+      "event": "Dark Visions 43 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9880301"
+    },
+    "480430302": {
+      "source": "9880302",
+      "waves": 1,
+      "event": "Dark Visions 43 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9880302"
+    },
+    "480430401": {
+      "source": "9880401",
+      "waves": 1,
+      "event": "Dark Visions 43 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9880401"
+    },
+    "480430402": {
+      "source": "9880402",
+      "waves": 1,
+      "event": "Dark Visions 43 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9880402"
+    },
+    "480430501": {
+      "source": "9880501",
+      "waves": 1,
+      "event": "Dark Visions 43 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9880501"
+    },
+    "480430502": {
+      "source": "9880502",
+      "waves": 1,
+      "event": "Dark Visions 43 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9880502"
+    },
+    "480430601": {
+      "source": "9880601",
+      "waves": 1,
+      "event": "Dark Visions 43 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#9880601"
+    },
+    "480450101": {
+      "source": "25010101",
+      "waves": 1,
+      "event": "Dark Visions 45 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25010101"
+    },
+    "480450102": {
+      "source": "25010102",
+      "waves": 1,
+      "event": "Dark Visions 45 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25010102"
+    },
+    "480450201": {
+      "source": "25010201",
+      "waves": 1,
+      "event": "Dark Visions 45 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25010201"
+    },
+    "480450202": {
+      "source": "25010202",
+      "waves": 1,
+      "event": "Dark Visions 45 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25010202"
+    },
+    "480450301": {
+      "source": "25010301",
+      "waves": 1,
+      "event": "Dark Visions 45 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25010301"
+    },
+    "480450302": {
+      "source": "25010302",
+      "waves": 1,
+      "event": "Dark Visions 45 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25010302"
+    },
+    "480450401": {
+      "source": "25010401",
+      "waves": 1,
+      "event": "Dark Visions 45 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25010401"
+    },
+    "480450402": {
+      "source": "25010402",
+      "waves": 1,
+      "event": "Dark Visions 45 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25010402"
+    },
+    "480450501": {
+      "source": "25010501",
+      "waves": 1,
+      "event": "Dark Visions 45 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25010501"
+    },
+    "480450502": {
+      "source": "25010502",
+      "waves": 1,
+      "event": "Dark Visions 45 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25010502"
+    },
+    "480450601": {
+      "source": "25010601",
+      "waves": 1,
+      "event": "Dark Visions 45 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25010601"
+    },
+    "480460101": {
+      "source": "25020101",
+      "waves": 1,
+      "event": "Dark Visions 46 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25020101"
+    },
+    "480460102": {
+      "source": "25020102",
+      "waves": 1,
+      "event": "Dark Visions 46 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25020102"
+    },
+    "480460201": {
+      "source": "25020201",
+      "waves": 1,
+      "event": "Dark Visions 46 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25020201"
+    },
+    "480460202": {
+      "source": "25020202",
+      "waves": 1,
+      "event": "Dark Visions 46 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25020202"
+    },
+    "480460301": {
+      "source": "25020301",
+      "waves": 1,
+      "event": "Dark Visions 46 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25020301"
+    },
+    "480460302": {
+      "source": "25020302",
+      "waves": 1,
+      "event": "Dark Visions 46 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25020302"
+    },
+    "480460401": {
+      "source": "25020401",
+      "waves": 1,
+      "event": "Dark Visions 46 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25020401"
+    },
+    "480460402": {
+      "source": "25020402",
+      "waves": 1,
+      "event": "Dark Visions 46 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25020402"
+    },
+    "480460501": {
+      "source": "25020501",
+      "waves": 1,
+      "event": "Dark Visions 46 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25020501"
+    },
+    "480460601": {
+      "source": "25020601",
+      "waves": 1,
+      "event": "Dark Visions 46 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25020601"
+    },
+    "480460701": {
+      "source": "25020701",
+      "waves": 1,
+      "event": "Dark Visions 46 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25020701"
+    },
+    "480470101": {
+      "source": "25030101",
+      "waves": 1,
+      "event": "Dark Visions 47 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25030101"
+    },
+    "480470102": {
+      "source": "25030102",
+      "waves": 1,
+      "event": "Dark Visions 47 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25030102"
+    },
+    "480470201": {
+      "source": "25030201",
+      "waves": 1,
+      "event": "Dark Visions 47 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25030201"
+    },
+    "480470202": {
+      "source": "25030202",
+      "waves": 1,
+      "event": "Dark Visions 47 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25030202"
+    },
+    "480470301": {
+      "source": "25030301",
+      "waves": 1,
+      "event": "Dark Visions 47 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25030301"
+    },
+    "480470302": {
+      "source": "25030302",
+      "waves": 1,
+      "event": "Dark Visions 47 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25030302"
+    },
+    "480470401": {
+      "source": "25030401",
+      "waves": 1,
+      "event": "Dark Visions 47 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25030401"
+    },
+    "480470402": {
+      "source": "25030402",
+      "waves": 1,
+      "event": "Dark Visions 47 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25030402"
+    },
+    "480470501": {
+      "source": "25030501",
+      "waves": 1,
+      "event": "Dark Visions 47 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25030501"
+    },
+    "480470502": {
+      "source": "25030502",
+      "waves": 1,
+      "event": "Dark Visions 47 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25030502"
+    },
+    "480470601": {
+      "source": "25030601",
+      "waves": 1,
+      "event": "Dark Visions 47 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25030601"
+    },
+    "480480101": {
+      "source": "25050101",
+      "waves": 1,
+      "event": "Dark Visions 48 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25050101"
+    },
+    "480480102": {
+      "source": "25050102",
+      "waves": 1,
+      "event": "Dark Visions 48 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25050102"
+    },
+    "480480201": {
+      "source": "25050201",
+      "waves": 1,
+      "event": "Dark Visions 48 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25050201"
+    },
+    "480480202": {
+      "source": "25050202",
+      "waves": 1,
+      "event": "Dark Visions 48 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25050202"
+    },
+    "480480301": {
+      "source": "25050301",
+      "waves": 1,
+      "event": "Dark Visions 48 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25050301"
+    },
+    "480480302": {
+      "source": "25050302",
+      "waves": 1,
+      "event": "Dark Visions 48 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25050302"
+    },
+    "480480401": {
+      "source": "25050401",
+      "waves": 1,
+      "event": "Dark Visions 48 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25050401"
+    },
+    "480480402": {
+      "source": "25050402",
+      "waves": 1,
+      "event": "Dark Visions 48 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25050402"
+    },
+    "480480501": {
+      "source": "25050501",
+      "waves": 1,
+      "event": "Dark Visions 48 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25050501"
+    },
+    "480480502": {
+      "source": "25050502",
+      "waves": 1,
+      "event": "Dark Visions 48 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25050502"
+    },
+    "480480601": {
+      "source": "25050601",
+      "waves": 1,
+      "event": "Dark Visions 48 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25050601"
+    },
+    "480490101": {
+      "source": "25060101",
+      "waves": 1,
+      "event": "Dark Visions 49 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25060101"
+    },
+    "480490102": {
+      "source": "25060102",
+      "waves": 1,
+      "event": "Dark Visions 49 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25060102"
+    },
+    "480490201": {
+      "source": "25060201",
+      "waves": 1,
+      "event": "Dark Visions 49 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25060201"
+    },
+    "480490202": {
+      "source": "25060202",
+      "waves": 1,
+      "event": "Dark Visions 49 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25060202"
+    },
+    "480490301": {
+      "source": "25060301",
+      "waves": 1,
+      "event": "Dark Visions 49 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25060301"
+    },
+    "480490302": {
+      "source": "25060302",
+      "waves": 1,
+      "event": "Dark Visions 49 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25060302"
+    },
+    "480490401": {
+      "source": "25060401",
+      "waves": 1,
+      "event": "Dark Visions 49 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25060401"
+    },
+    "480490402": {
+      "source": "25060402",
+      "waves": 1,
+      "event": "Dark Visions 49 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25060402"
+    },
+    "480490501": {
+      "source": "25060501",
+      "waves": 1,
+      "event": "Dark Visions 49 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25060501"
+    },
+    "480490502": {
+      "source": "25060502",
+      "waves": 1,
+      "event": "Dark Visions 49 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25060502"
+    },
+    "480490601": {
+      "source": "25060601",
+      "waves": 1,
+      "event": "Dark Visions 49 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25060601"
+    },
+    "480500101": {
+      "source": "25070101",
+      "waves": 1,
+      "event": "Dark Visions 50 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25070101"
+    },
+    "480500102": {
+      "source": "25070102",
+      "waves": 1,
+      "event": "Dark Visions 50 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25070102"
+    },
+    "480500201": {
+      "source": "25070201",
+      "waves": 1,
+      "event": "Dark Visions 50 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25070201"
+    },
+    "480500202": {
+      "source": "25070202",
+      "waves": 1,
+      "event": "Dark Visions 50 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25070202"
+    },
+    "480500301": {
+      "source": "25070301",
+      "waves": 1,
+      "event": "Dark Visions 50 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25070301"
+    },
+    "480500302": {
+      "source": "25070302",
+      "waves": 1,
+      "event": "Dark Visions 50 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25070302"
+    },
+    "480500401": {
+      "source": "25070401",
+      "waves": 1,
+      "event": "Dark Visions 50 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25070401"
+    },
+    "480500402": {
+      "source": "25070402",
+      "waves": 1,
+      "event": "Dark Visions 50 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25070402"
+    },
+    "480500501": {
+      "source": "25070501",
+      "waves": 1,
+      "event": "Dark Visions 50 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25070501"
+    },
+    "480500502": {
+      "source": "25070502",
+      "waves": 1,
+      "event": "Dark Visions 50 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25070502"
+    },
+    "480500601": {
+      "source": "25070601",
+      "waves": 1,
+      "event": "Dark Visions 50 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25070601"
+    },
+    "480510101": {
+      "source": "25080101",
+      "waves": 1,
+      "event": "Dark Visions 51 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25080101"
+    },
+    "480510102": {
+      "source": "25080102",
+      "waves": 1,
+      "event": "Dark Visions 51 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25080102"
+    },
+    "480510201": {
+      "source": "25080201",
+      "waves": 1,
+      "event": "Dark Visions 51 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25080201"
+    },
+    "480510202": {
+      "source": "25080202",
+      "waves": 1,
+      "event": "Dark Visions 51 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25080202"
+    },
+    "480510301": {
+      "source": "25080301",
+      "waves": 1,
+      "event": "Dark Visions 51 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25080301"
+    },
+    "480510302": {
+      "source": "25080302",
+      "waves": 1,
+      "event": "Dark Visions 51 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25080302"
+    },
+    "480510401": {
+      "source": "25080401",
+      "waves": 1,
+      "event": "Dark Visions 51 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25080401"
+    },
+    "480510402": {
+      "source": "25080402",
+      "waves": 1,
+      "event": "Dark Visions 51 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25080402"
+    },
+    "480510501": {
+      "source": "25080501",
+      "waves": 1,
+      "event": "Dark Visions 51 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25080501"
+    },
+    "480510502": {
+      "source": "25080502",
+      "waves": 1,
+      "event": "Dark Visions 51 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25080502"
+    },
+    "480510601": {
+      "source": "25080601",
+      "waves": 1,
+      "event": "Dark Visions 51 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25080601"
+    },
+    "480520101": {
+      "source": "25090101",
+      "waves": 1,
+      "event": "Dark Visions 52 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25090101"
+    },
+    "480520102": {
+      "source": "25090102",
+      "waves": 1,
+      "event": "Dark Visions 52 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25090102"
+    },
+    "480520201": {
+      "source": "25090201",
+      "waves": 1,
+      "event": "Dark Visions 52 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25090201"
+    },
+    "480520202": {
+      "source": "25090202",
+      "waves": 1,
+      "event": "Dark Visions 52 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25090202"
+    },
+    "480520301": {
+      "source": "25090301",
+      "waves": 1,
+      "event": "Dark Visions 52 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25090301"
+    },
+    "480520302": {
+      "source": "25090302",
+      "waves": 1,
+      "event": "Dark Visions 52 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25090302"
+    },
+    "480520401": {
+      "source": "25090401",
+      "waves": 1,
+      "event": "Dark Visions 52 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25090401"
+    },
+    "480520402": {
+      "source": "25090402",
+      "waves": 1,
+      "event": "Dark Visions 52 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25090402"
+    },
+    "480520501": {
+      "source": "25090501",
+      "waves": 1,
+      "event": "Dark Visions 52 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25090501"
+    },
+    "480520502": {
+      "source": "25090502",
+      "waves": 1,
+      "event": "Dark Visions 52 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25090502"
+    },
+    "480520601": {
+      "source": "25090601",
+      "waves": 1,
+      "event": "Dark Visions 52 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25090601"
+    },
+    "480530101": {
+      "source": "25100101",
+      "waves": 1,
+      "event": "Dark Visions 53 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25100101"
+    },
+    "480530102": {
+      "source": "25100102",
+      "waves": 1,
+      "event": "Dark Visions 53 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25100102"
+    },
+    "480530201": {
+      "source": "25100201",
+      "waves": 1,
+      "event": "Dark Visions 53 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25100201"
+    },
+    "480530202": {
+      "source": "25100202",
+      "waves": 1,
+      "event": "Dark Visions 53 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25100202"
+    },
+    "480530301": {
+      "source": "25100301",
+      "waves": 1,
+      "event": "Dark Visions 53 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25100301"
+    },
+    "480530302": {
+      "source": "25100302",
+      "waves": 1,
+      "event": "Dark Visions 53 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25100302"
+    },
+    "480530401": {
+      "source": "25100401",
+      "waves": 1,
+      "event": "Dark Visions 53 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25100401"
+    },
+    "480530402": {
+      "source": "25100402",
+      "waves": 1,
+      "event": "Dark Visions 53 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25100402"
+    },
+    "480530501": {
+      "source": "25100501",
+      "waves": 1,
+      "event": "Dark Visions 53 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25100501"
+    },
+    "480530502": {
+      "source": "25100502",
+      "waves": 1,
+      "event": "Dark Visions 53 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25100502"
+    },
+    "480530601": {
+      "source": "25100601",
+      "waves": 1,
+      "event": "Dark Visions 53 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25100601"
+    },
+    "480540101": {
+      "source": "25120101",
+      "waves": 1,
+      "event": "Dark Visions 54 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25120101"
+    },
+    "480540102": {
+      "source": "25120102",
+      "waves": 1,
+      "event": "Dark Visions 54 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25120102"
+    },
+    "480540201": {
+      "source": "25120201",
+      "waves": 1,
+      "event": "Dark Visions 54 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25120201"
+    },
+    "480540202": {
+      "source": "25120202",
+      "waves": 1,
+      "event": "Dark Visions 54 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25120202"
+    },
+    "480540301": {
+      "source": "25120301",
+      "waves": 1,
+      "event": "Dark Visions 54 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25120301"
+    },
+    "480540302": {
+      "source": "25120302",
+      "waves": 1,
+      "event": "Dark Visions 54 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25120302"
+    },
+    "480540401": {
+      "source": "25120401",
+      "waves": 1,
+      "event": "Dark Visions 54 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25120401"
+    },
+    "480540402": {
+      "source": "25120402",
+      "waves": 1,
+      "event": "Dark Visions 54 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25120402"
+    },
+    "480540501": {
+      "source": "25120501",
+      "waves": 1,
+      "event": "Dark Visions 54 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25120501"
+    },
+    "480540502": {
+      "source": "25120502",
+      "waves": 1,
+      "event": "Dark Visions 54 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25120502"
+    },
+    "480540601": {
+      "source": "25120601",
+      "waves": 1,
+      "event": "Dark Visions 54 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25120601"
+    },
+    "480550101": {
+      "source": "25140101",
+      "waves": 1,
+      "event": "Dark Visions 55 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25140101"
+    },
+    "480550201": {
+      "source": "25140201",
+      "waves": 1,
+      "event": "Dark Visions 55 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25140201"
+    },
+    "480550301": {
+      "source": "25140301",
+      "waves": 1,
+      "event": "Dark Visions 55 (JP)",
+      "source_kind": "exact_jp",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25140301"
+    },
+    "480560101": {
+      "source": "480560101",
+      "waves": 1,
+      "event": "Dark Visions 56 (JP)",
+      "source_kind": "approved_offline_adaptation",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25150101",
+      "archived_source": "25150101",
+      "native_original_group_ids": {
+        "760600101": "251501010"
+      },
+      "native_original_enemy_ids": {
+        "760600001": "403200001"
+      },
+      "field_bundle": {
+        "wbet57nF": [
+          {
+            "xqartN26": "760600001",
+            "G4L0YIB2": "Dark Bismarck",
+            "VgrT60cL": "Dark Bismarck",
+            "V9j8wJcC": "4032000"
+          }
+        ],
+        "bV34YIJQ": [
+          {
+            "xqartN26": "760600001",
+            "6Yc4RkdM": "1",
+            "G4L0YIB2": "Dark Bismarck",
+            "a9qg8vnP": "3",
+            "0dQ4JPAp": "0",
+            "8zH7CioM": "1",
+            "7wV3QZ80": "99",
+            "fh31sk7B": "17407714",
+            "PC97pWQj": "9999",
+            "9NBV1XCS": "10000",
+            "Pn5w9dfh": "2100000000",
+            "84FJM3PD": "10000",
+            "T8xMDAZ4": "2100000000",
+            "hn42BL3Q": "0,0,0,0,0,0,0,0,0",
+            "D9Nb7jgd": "100,100,100,100,100,100,100,100",
+            "tPh7ue1c": "",
+            "G5HbL0vM": "0",
+            "f67khsQZ": "100",
+            "Q1qLbx93": "0",
+            "zPu2iUK8": "1,2,7",
+            "Y9Vz8WNH": "0",
+            "Rcqa1Zt7": "0,0,0,0,100,100,100",
+            "n0UEb71s": "0,100",
+            "4Y2DGP7m": "50,50",
+            "u2I6pR9T": "85,100",
+            "8a6gAwN9": "114",
+            "H4zD2IQ5": "0",
+            "A5x02C6a": "403200001",
+            "jmKe42Yg": "100187",
+            "a9DvZ70c": "42:100:2:2",
+            "5A8SmwyC": "40:1000770:1",
+            "7KYufEd5": "180:482:330:324",
+            "w04FtZqB": "91:100",
+            "B6H34Mea": "0",
+            "7UR4J2SE": "0",
+            "h8V3AzqP": "5000:5000",
+            "9BetM2Ds": "",
+            "MZn8LC6H": "",
+            "g4voc2Aw": "",
+            "3frn4ILX": "",
+            "IRf10dwx": "",
+            "ATM35pjf": "3000",
+            "e5xoiC84": "",
+            "Wm93vGVU": "1",
+            "Vf5DGw07": "",
+            "9rXm2fJP": "0,0",
+            "3HriTp6B": "",
+            "rtw4F6hn": "0",
+            "rB70Ls63": "0",
+            "2RZQ0yfb": "-175:-150",
+            "LBye01Wi": "0:0",
+            "c76s0ehT": "1",
+            "kSL0M69n": "0",
+            "cNzS27x6": "0",
+            "wDW93BxJ": "0",
+            "e56NZY42": "0",
+            "m28pD1GM": "0"
+          }
+        ]
+      },
+      "boss_profile": {
+        "approval": "approved_offline_adaptation 2026-12-04",
+        "displayed_stats": "https://img.altema.jp/ffbe/uploads/2025/09/2025y09m30d_1739049287.jpg",
+        "damage_immunity": "https://altema.jp/ffbe/darkvisions#02",
+        "shared_combat_profile": "Japan content/Shared sources/memorial_battle_decoded/F_MONSTER_PARTS_MST.ndjson#210010005",
+        "model_profile": "Japan content/Shared sources/memorial_battle_decoded/F_MONSTER_PARTS_MST.ndjson#403200000",
+        "AI_profile": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_AI_MST.ndjson#114",
+        "original_skill_set": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MONSTER_SKILL_SET_MST.ndjson#403200001"
+      }
+    },
+    "480560201": {
+      "source": "480560201",
+      "waves": 1,
+      "event": "Dark Visions 56 (JP)",
+      "source_kind": "approved_offline_adaptation",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25150201",
+      "archived_source": "25150201",
+      "native_original_group_ids": {
+        "760600102": "251502010"
+      },
+      "native_original_enemy_ids": {
+        "760600002": "412060008"
+      },
+      "field_bundle": {
+        "wbet57nF": [
+          {
+            "xqartN26": "760600002",
+            "G4L0YIB2": "Dark Anima",
+            "VgrT60cL": "Dark Anima",
+            "V9j8wJcC": "4120600"
+          }
+        ],
+        "bV34YIJQ": [
+          {
+            "xqartN26": "760600002",
+            "6Yc4RkdM": "1",
+            "G4L0YIB2": "Dark Anima",
+            "a9qg8vnP": "12",
+            "0dQ4JPAp": "0",
+            "8zH7CioM": "1",
+            "7wV3QZ80": "99",
+            "fh31sk7B": "17407714",
+            "PC97pWQj": "9999",
+            "9NBV1XCS": "10000",
+            "Pn5w9dfh": "2100000000",
+            "84FJM3PD": "10000",
+            "T8xMDAZ4": "2100000000",
+            "hn42BL3Q": "0,0,0,0,0,0,0,0,0",
+            "D9Nb7jgd": "100,100,100,100,100,100,100,100",
+            "tPh7ue1c": "",
+            "G5HbL0vM": "0",
+            "f67khsQZ": "0",
+            "Q1qLbx93": "100",
+            "zPu2iUK8": "1,2,7",
+            "Y9Vz8WNH": "0",
+            "Rcqa1Zt7": "0,0,0,0,100,100,100",
+            "n0UEb71s": "80,100",
+            "4Y2DGP7m": "50,50",
+            "u2I6pR9T": "85,100",
+            "8a6gAwN9": "114",
+            "H4zD2IQ5": "0",
+            "A5x02C6a": "412060008",
+            "jmKe42Yg": "0",
+            "a9DvZ70c": "42:100:2:2",
+            "5A8SmwyC": "40:1000770:1",
+            "7KYufEd5": "93:193:248:371",
+            "w04FtZqB": "1:0",
+            "B6H34Mea": "0",
+            "7UR4J2SE": "0",
+            "h8V3AzqP": "5000:5000",
+            "9BetM2Ds": "",
+            "MZn8LC6H": "",
+            "g4voc2Aw": "",
+            "3frn4ILX": "",
+            "IRf10dwx": "",
+            "ATM35pjf": "5000",
+            "e5xoiC84": "",
+            "Wm93vGVU": "1",
+            "Vf5DGw07": "",
+            "9rXm2fJP": "1,121",
+            "3HriTp6B": "",
+            "rtw4F6hn": "0",
+            "rB70Ls63": "0",
+            "2RZQ0yfb": "0,0",
+            "LBye01Wi": "0:0",
+            "c76s0ehT": "1",
+            "kSL0M69n": "0",
+            "cNzS27x6": "0",
+            "wDW93BxJ": "0",
+            "e56NZY42": "0",
+            "m28pD1GM": "0"
+          }
+        ]
+      },
+      "boss_profile": {
+        "approval": "approved_offline_adaptation 2026-12-04",
+        "displayed_stats": "https://img.altema.jp/ffbe/uploads/2025/09/2025y09m30d_1739058342.jpg",
+        "damage_immunity": "https://altema.jp/ffbe/darkvisions#02",
+        "shared_combat_profile": "Japan content/Shared sources/memorial_battle_decoded/F_MONSTER_PARTS_MST.ndjson#405120002",
+        "model_profile": "Japan content/Shared sources/memorial_battle_decoded/F_MONSTER_PARTS_MST.ndjson#412060007",
+        "AI_profile": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_AI_MST.ndjson#114",
+        "original_skill_set": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MONSTER_SKILL_SET_MST.ndjson#412060008"
+      }
+    },
+    "480560301": {
+      "source": "480560301",
+      "waves": 1,
+      "event": "Dark Visions 56 (JP)",
+      "source_kind": "approved_offline_adaptation",
+      "provenance": "Japan content/Shared sources/memorial_battle_decoded/F_MISSION_PHASE_MST.ndjson#25150301",
+      "archived_source": "25150301",
+      "native_original_group_ids": {
+        "760600103": "251503010"
+      },
+      "native_original_enemy_ids": {
+        "760600003": "407030004"
+      },
+      "field_bundle": {
+        "wbet57nF": [
+          {
+            "xqartN26": "760600003",
+            "G4L0YIB2": "Dark Bahamut",
+            "VgrT60cL": "Dark Bahamut",
+            "V9j8wJcC": "4070300"
+          }
+        ],
+        "bV34YIJQ": [
+          {
+            "xqartN26": "760600003",
+            "6Yc4RkdM": "1",
+            "G4L0YIB2": "Dark Bahamut",
+            "a9qg8vnP": "7",
+            "0dQ4JPAp": "0",
+            "8zH7CioM": "1",
+            "7wV3QZ80": "99",
+            "fh31sk7B": "17407714",
+            "PC97pWQj": "9999",
+            "9NBV1XCS": "10000",
+            "Pn5w9dfh": "2100000000",
+            "84FJM3PD": "10000",
+            "T8xMDAZ4": "2100000000",
+            "hn42BL3Q": "0,0,0,0,0,0,0,0,0",
+            "D9Nb7jgd": "100,100,100,100,100,100,100,100",
+            "tPh7ue1c": "",
+            "G5HbL0vM": "0",
+            "f67khsQZ": "0",
+            "Q1qLbx93": "0",
+            "zPu2iUK8": "1,2,7",
+            "Y9Vz8WNH": "0",
+            "Rcqa1Zt7": "0,0,0,0,100,100,100",
+            "n0UEb71s": "0,100",
+            "4Y2DGP7m": "50,50",
+            "u2I6pR9T": "85,100",
+            "8a6gAwN9": "116",
+            "H4zD2IQ5": "0",
+            "A5x02C6a": "407030004",
+            "jmKe42Yg": "0",
+            "a9DvZ70c": "72:100:2:2",
+            "5A8SmwyC": "40:1000770:1",
+            "7KYufEd5": "522:717:244:419",
+            "w04FtZqB": "75:100",
+            "B6H34Mea": "0",
+            "7UR4J2SE": "0",
+            "h8V3AzqP": "5000:5000",
+            "9BetM2Ds": "",
+            "MZn8LC6H": "",
+            "g4voc2Aw": "",
+            "3frn4ILX": "",
+            "IRf10dwx": "",
+            "ATM35pjf": "0",
+            "e5xoiC84": "",
+            "Wm93vGVU": "1",
+            "Vf5DGw07": "",
+            "9rXm2fJP": "85,146",
+            "3HriTp6B": "",
+            "rtw4F6hn": "0",
+            "rB70Ls63": "0",
+            "2RZQ0yfb": "-350,0",
+            "LBye01Wi": "0:0",
+            "c76s0ehT": "1",
+            "kSL0M69n": "0",
+            "cNzS27x6": "0",
+            "wDW93BxJ": "0",
+            "e56NZY42": "0",
+            "m28pD1GM": "0"
+          }
+        ]
+      },
+      "boss_profile": {
+        "approval": "approved_offline_adaptation 2026-12-04",
+        "displayed_stats": "https://img.altema.jp/ffbe/uploads/2025/09/2025y09m30d_1739066361.jpg",
+        "damage_immunity": "https://altema.jp/ffbe/darkvisions#02",
+        "shared_combat_profile": "Japan content/Shared sources/memorial_battle_decoded/F_MONSTER_PARTS_MST.ndjson#302040008",
+        "model_profile": "Japan content/Shared sources/memorial_battle_decoded/F_MONSTER_PARTS_MST.ndjson#407030003",
+        "AI_profile": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_AI_MST.ndjson#116",
+        "original_skill_set": "Data dump/FFBE JP EOS Archive/FFBE JP Complete Recovery - Multipart RAR/Master Tables/F_MONSTER_SKILL_SET_MST.ndjson#407030004"
       }
     }
   },

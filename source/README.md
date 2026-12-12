@@ -34,6 +34,10 @@ For a new release, upload the new data parts and APK as release assets, then upd
 
 ## Simplified Chinese UI preview
 
+### Syncing upstream and releasing the Chinese preview
+
+Merge upstream into an integration branch and review the release manifests, Android launcher, and overlap with fork changes before updating the fork main branch. A source merge does not migrate the Chinese APK. Match the preview base APK, native library and story data revision, then verify fresh startup, same-key upgrades, and both language options before changing the download link. The Chinese preview must only offer APK updates signed with its own release key.
+
 The preview builder takes the published `release/exvius-offline-v0.1.93.apk` and adds a Simplified Chinese choice to the game's language picker. `--options-text` supplies the Options and language dialog translations. `--navigation-text` supplies the shared navigation, main menu, and first-level screen translations. English and any keys without a translation use the original resources. This preview uses the same game data as the published build.
 
 From the repository root in PowerShell, install the assembler with `python -m pip install keystone-engine==0.9.2`. Set `FFBE_PREVIEW_SIGNING_PASSWORD` to the password for a local test key. The example uses Android SDK Build-Tools 36.0.0 and Java on `PATH`.

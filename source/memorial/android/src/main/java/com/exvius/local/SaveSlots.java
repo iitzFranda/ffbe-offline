@@ -23,6 +23,12 @@ public final class SaveSlots {
 
     private SaveSlots() {}
 
+    public static String raidMatchId() { return UUID.randomUUID().toString(); }
+    public static String raidDeviceMetadata() throws Exception { return Diagnostics.metadata(context); }
+    public static String raidBoard(String user) { return RaidRanking.board(context, user); }
+    public static boolean raidUpload(String matches) { return RaidRanking.submit(context, matches); }
+    public static boolean raidAcknowledged(String match) { return RaidRanking.acknowledged(context, match); }
+
     public static boolean isRestartProcess() {
         try (FileInputStream in = new FileInputStream("/proc/self/cmdline")) {
             byte[] name = new byte[256]; int size = in.read(name);
