@@ -1,22 +1,28 @@
 package com.exvius.local;
 
 import android.app.Activity;
+import android.content.ActivityNotFoundException;
 import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.net.Uri;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.Gravity;
 import android.view.View;
+import android.view.WindowManager;
 import android.widget.Button;
 import android.widget.LinearLayout;
 import android.widget.ProgressBar;
+import android.widget.ScrollView;
 import android.widget.TextView;
 import java.util.Properties;
 
 /** Checks for and applies updates before entering the game. */
 public final class DataDownloadActivity extends Activity implements DataUpdates.Progress {
+    private static final int PICK_BUNDLE = 54;
     private TextView status;
     private ProgressBar progress;
-    private Button retry, playOffline;
+    private Button retry, playOffline, importFile, download;
     private boolean repairAssets;
     private boolean appReady, resumed, installerPrompted;
     private boolean awaitingInstallerPermission;
@@ -38,7 +44,7 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
         }
         repairAssets = DataUpdates.clientAssetsMissing(this);
         showDownloadPage();
-        if (DataUpdates.ready(this)) status.setText("Checking for updates...");
+        if (DataUpdates.ready(this)) status.setText("正在检查游戏资源……");
         DataUpdates.prepare(this, this, repairAssets);
     }
 
@@ -47,22 +53,53 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
         LinearLayout page = new LinearLayout(this);
         page.setOrientation(LinearLayout.VERTICAL);
         page.setGravity(Gravity.CENTER);
+        page.setBackgroundColor(0xff0c1930);
         int padding = (int) (24 * getResources().getDisplayMetrics().density);
         page.setPadding(padding, padding, padding, padding);
         TextView title = new TextView(this);
         title.setText("Exvius Offline");
+        title.setTextColor(0xfff4f8ff);
         title.setTextSize(28);
         title.setGravity(Gravity.CENTER);
         page.addView(title);
         status = new TextView(this);
-        status.setText("Preparing the complete game data download.\nAfter setup, you can play offline.");
-        status.setTextSize(17);
+        status.setText("正在准备游戏资源……");
+        status.setTextColor(0xffcddcf3);
+        status.setTextSize(16);
+        status.setLineSpacing(0, 1.2f);
         status.setGravity(Gravity.CENTER);
         status.setPadding(0, padding, 0, padding);
         page.addView(status);
         progress = new ProgressBar(this, null, android.R.attr.progressBarStyleHorizontal);
         progress.setMax(1000);
+        progress.setProgressTintList(ColorStateList.valueOf(0xff79dcff));
         page.addView(progress, new LinearLayout.LayoutParams(-1, -2));
+        importFile = new Button(this);
+        importFile.setText("从本地导入资源");
+        importFile.setTextColor(0xff082342);
+        importFile.setBackgroundTintList(ColorStateList.valueOf(0xff79dcff));
+        importFile.setVisibility(View.GONE);
+        importFile.setOnClickListener(view -> {
+            Intent picker = new Intent(Intent.ACTION_OPEN_DOCUMENT)
+                .addCategory(Intent.CATEGORY_OPENABLE)
+                .setType("*/*")
+                .putExtra(Intent.EXTRA_LOCAL_ONLY, true);
+            try {
+                startActivityForResult(picker, PICK_BUNDLE);
+            } catch (ActivityNotFoundException error) {
+                chooseSource("未找到系统文件选择器，请启用系统文件应用。");
+            }
+        });
+        page.addView(importFile);
+        download = new Button(this);
+        download.setTextColor(0xfff4f8ff);
+        download.setBackgroundTintList(ColorStateList.valueOf(0xff243c5b));
+        download.setVisibility(View.GONE);
+        download.setOnClickListener(view -> {
+            startSetup("正在检查游戏资源……");
+            DataUpdates.retry(this, this, repairAssets);
+        });
+        page.addView(download);
         retry = new Button(this);
         retry.setText("Retry");
         retry.setVisibility(View.GONE);
@@ -85,7 +122,48 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
             if (!repairAssets && DataUpdates.ready(this)) openGame();
         });
         page.addView(playOffline);
-        setContentView(page);
+        ScrollView scroll = new ScrollView(this);
+        scroll.setFillViewport(true);
+        scroll.addView(page);
+        setContentView(scroll);
+    }
+
+    @Override public void chooseSource(String message) {
+        int attempt = displayAttempt;
+        runOnUiThread(() -> {
+            if (!showingAttempt(attempt)) return;
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            status.setText(message);
+            progress.setVisibility(View.GONE);
+            retry.setVisibility(View.GONE);
+            playOffline.setVisibility(View.GONE);
+            download.setText(DataUpdates.downloadLabel(this, repairAssets));
+            importFile.setVisibility(View.VISIBLE);
+            download.setVisibility(View.VISIBLE);
+        });
+    }
+
+    private void startSetup(String message) {
+        displayAttempt++;
+        status.setText(message);
+        importFile.setVisibility(View.GONE);
+        download.setVisibility(View.GONE);
+        retry.setVisibility(View.GONE);
+        progress.setVisibility(View.VISIBLE);
+        progress.setIndeterminate(true);
+        getWindow().addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+    }
+
+    @Override protected void onActivityResult(int request, int result, Intent data) {
+        super.onActivityResult(request, result, data);
+        if (request != PICK_BUNDLE || result != RESULT_OK) return;
+        Uri uri = data == null ? null : data.getData();
+        if (uri == null || !"content".equals(uri.getScheme())) {
+            chooseSource("无法读取所选文件。请使用系统文件选择器。");
+            return;
+        }
+        startSetup("正在打开本地资源包……");
+        DataUpdates.importBundle(this, this, repairAssets, uri);
     }
 
     private void openGame() {
@@ -96,7 +174,7 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
                 if (patch != null && !DataUpdates.gameOpened()) {
                     storyPatchInstalling = true;
                     showDownloadPage();
-                    status.setText("Preparing Simplified Chinese story data...");
+                    status.setText("正在应用简中剧情补丁……");
                     progress.setIndeterminate(true);
                     retry.setVisibility(View.GONE);
                     playOffline.setVisibility(View.GONE);
@@ -115,7 +193,9 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
             android.util.Log.e("ExviusUpdates", "Could not open downloaded client assets", error);
             repairAssets = true;
             showDownloadPage();
-            failed("The game assets could not be opened. Connect to the internet and tap Retry to repair them.");
+            if (DataUpdates.hasBundledManifest(this))
+                chooseSource("无法打开游戏资源。请导入完整包或联网修复。");
+            else failed("The game assets could not be opened. Connect to the internet and tap Retry to repair them.");
             return;
         }
         Intent game = new Intent();
@@ -144,7 +224,7 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
         storyPatchInstalling = false;
         Log.e("ExviusStoryPatch", "Could not apply the bundled story data", error);
         showDownloadPage();
-        failed("Could not prepare the Simplified Chinese story data. Tap Retry to try again.");
+        failed("简中剧情补丁安装失败。请检查剩余空间后重试。");
     }
     @Override public void onDestroy() {
         DataUpdates.detach(this);
@@ -222,10 +302,16 @@ public final class DataDownloadActivity extends Activity implements DataUpdates.
         int attempt = displayAttempt;
         runOnUiThread(() -> {
             if (!showingAttempt(attempt)) return;
+            getWindow().clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON);
+            if (!storyPatchInstalling && !DataUpdates.ready(this) && !DataUpdates.gameOpened() &&
+                    DataUpdates.hasBundledManifest(this)) {
+                chooseSource(message);
+                return;
+            }
             appReady = false;
             status.setText(message);
             progress.setIndeterminate(false);
-            retry.setText("Retry");
+            retry.setText("重试");
             retry.setVisibility(View.VISIBLE);
             showOfflineOption();
         });

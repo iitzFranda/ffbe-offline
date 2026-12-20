@@ -8,6 +8,18 @@
 
 首次安装默认简体中文，设置中可切回 English。APK 内置剧情和战斗对白补丁。首次启动需联网下载约 24.3 GB 游戏资源。已安装旧简中测试版的玩家可以直接覆盖安装，保留存档并复用已有资源。Raid 联网排行榜已停用。
 
+**本地导入功能已加入 v0.2.11 / r54 源码。** 上面的 v0.2.7 下载版仍使用 r50，没有本地导入按钮。请勿卸载已有游戏来解决签名冲突，卸载可能清除存档。
+
+使用支持导入的简中 APK 时，把匹配的 ZIP 传到手机的“下载”目录。打开游戏，点“从本地导入资源”，直接选择 ZIP，无需解压。全新安装选完整包，升级时可选对应增量包。导入中断后重新选同一文件即可继续。也可以点“联网下载”补齐缺少的分包。
+
+| 当前资源 | 传到手机的文件 | 大小 |
+| --- | --- | --- |
+| 首次安装 | `Exvius-r54-full.zip` | 约 24.92 GB |
+| r39 | `Exvius-r39-to-r54.zip` | 约 3.35 GB |
+| r50 | `Exvius-r50-to-r54.zip` | 约 633 MB |
+
+升级需使用同包名、同签名的 APK。资源包编制步骤见[构建说明](source/README.md#offline-resource-bundles)。
+
 
 
 This is a fan project built from the original Global game. Download the game data once, then play it offline.
@@ -28,7 +40,7 @@ This project is still being worked on. It is unofficial and is not affiliated wi
 
 The source tracks **v0.2.11, Android build 9145** with data revision r54. The published Chinese preview above still targets r50.
 
-Install over the existing app to keep your save.
+Only install updates signed with the same key as the installed app to retain your save.
 
 
 
@@ -120,7 +132,7 @@ The Chinese preview uses a bundled game data manifest and does not offer the ups
 
 
 
-Changed data downloads in the background and is installed after you close and reopen the app. Existing data is reused across app updates.
+When the bundled revision changes, choose a local ZIP or download missing packs. The installer reuses verified packs recorded on the device.
 
 
 

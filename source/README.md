@@ -38,7 +38,26 @@ For a new release, upload the new data parts and APK as release assets, then upd
 
 Merge upstream into an integration branch and review the release manifests, Android launcher, and overlap with fork changes before updating the fork main branch. A source merge does not migrate the Chinese APK. Match the preview base APK, native library and story data revision, then verify fresh startup, same-key upgrades, and both language options before changing the download link. The Chinese preview must only offer APK updates signed with its own release key.
 
-For v0.2.7, put the upstream APK outside the repository and pass it as the first build argument. The builder checks its hash, includes the fork’s r50 data manifest, and removes the ranked raid network code from the APK. Supply the reviewed story archive with `--story-column 8` and the rebased r50 battle DAT with `--battle-patch`. Sign with the same preview key to support updates over existing preview installs.
+For v0.2.11 (r54), put the upstream APK outside the repository and pass it as the first build argument. The builder checks the APK and library hashes, includes the fork’s pinned data manifest, removes ranked raid networking and rebuilds the save bridge with local-only methods. Supply the reviewed story archive with `--story-column 8` and the matching bilingual battle DAT with `--battle-patch`. The r51–r54 packs leave the r50 battle table and previously translated story paths unchanged. Sign with the same preview key to support updates over existing preview installs. Historical builds v0.2.7 and v0.1.93 use r50 and r39 manifests from Git history.
+
+### Offline resource bundles
+
+Use Python 3.10+ from the repository root. Original ZIPs and output bundles stay outside Git. The following PowerShell commands use the filenames in the release URLs. Omit `--download` when all originals are already present. Only missing packs are fetched with curl. A failed download can resume from its `.zip.part` file.
+
+```powershell
+$local = 'D:/ffbe-local/r54'
+python source/exvius/build_offline_bundle.py "$local/Exvius-r54-full.zip" --packs "$local/packs" --download
+python source/exvius/build_offline_bundle.py "$local/Exvius-r54-full.zip" --verify
+git show 09a7342:data/latest.json | Set-Content -Encoding utf8 "$local/r50.json"
+python source/exvius/build_offline_bundle.py "$local/Exvius-r50-to-r54.zip" --packs "$local/packs" --base-manifest "$local/r50.json"
+python source/exvius/build_offline_bundle.py "$local/Exvius-r50-to-r54.zip" --verify --base-manifest "$local/r50.json"
+```
+
+For r39, use `34d9971:data/latest.json` as the base and change the output name accordingly. On macOS, run the same Python commands with `python3`, set `local="$HOME/ffbe-local/r54"` and use `git show 09a7342:data/latest.json > "$local/r50.json"`. A base must match an exact prefix of the current pack list. If older entries change, use a full bundle.
+
+The outer ZIP64 archive stores the original ZIPs in manifest order as `r54/<pack-id>.zip`. Transfer just one bundle to Downloads over a connection and filesystem supporting large files. Leave it zipped and keep space for the installed data and one temporary pack. The app uses Android’s document picker and the manifest inside the signed APK. It checks each required pack’s size and SHA-256 before extraction, tracks completed packs across restarts, and applies the bundled language patch after installation. It never imports a save or preferences from the source device. After the game starts successfully, the transfer ZIP can be removed from Downloads.
+
+### Building a preview APK
 
 The preview builder takes the published `release/exvius-offline-v0.1.93.apk` and adds a Simplified Chinese choice to the game's language picker. `--options-text` supplies the Options and language dialog translations. `--navigation-text` supplies the shared navigation, main menu, and first-level screen translations. English and any keys without a translation use the original resources. This preview uses the same game data as the published build.
 

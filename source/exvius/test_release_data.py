@@ -154,7 +154,9 @@ public class Os {
         prefs = project / 'data/overlay/shared_prefs/gamedata.xml'
         prefs.parent.mkdir(parents=True)
         prefs.write_text('<map><string name="keyF_TEST">7</string><string name="private_login">secret</string></map>')
-        with patch.object(self.builder, 'ROOT', project):
+        # This synthetic tree has no master tables or original Global APK.
+        # Keep the real resource precedence, filtering and registry construction.
+        with patch.object(self.builder, 'ROOT', project), patch('native_master_index.client_manifest', return_value={}):
             files = self.builder.inputs()
         self.assertEqual(files['native/en/test.dat'].read_text(), 'repaired')
         self.assertFalse(any('state' in name for name in files))

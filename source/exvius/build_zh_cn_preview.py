@@ -16,6 +16,8 @@ import zipfile
 from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 
 
+APK_HASH_V0211 = '86d540d1f4030e6321683a73f15a938acdc9f642559de9fa05cd36d866f1c1b3'
+LIB_HASH_V0211 = '8ed3cadda2185d2967e090c85774aceb59fc22d86726571ac00062e7f10217de'
 APK_HASH_V027 = '52f0946ea19c0b43bda45e6f3d727a26dae67529e75f943ec9b7d72883a8e342'
 LIB_HASH_V027 = '73549692b13081ffbd630f48155c03a96dd86cb35cff6e639a78ed793a1c4b39'
 APK_HASH = 'e839a805b8736d8a529ac3d0c3d7ddf535b23aa2ead5a9639d1461b30862602e'
@@ -33,6 +35,7 @@ NAVIGATION_ASSEMBLY = Path(__file__).with_name('zh_cn_navigation_arm64.s')
 PREVIEW_LABEL = '简体中文'.encode('utf-8') + b'\0'
 LANGUAGE_KEY_OFFSET = 0x03dbf7a9
 LANGUAGE_KEY_OFFSET_V027 = 0x03e561d1
+LANGUAGE_KEY_OFFSET_V0211 = 0x03e7ef89
 PROGRAM_HEADER = struct.Struct('<IIQQQQQQ')
 GAME_SCENE_GET_TEXT = 0x0132ec50
 TEXT_MANAGER_GET_TEXT = 0x0137ca80
@@ -587,10 +590,10 @@ def pack_sort_sprites(path):
 def patch_library(original, options_text=None, navigation_text=None, story_column=None, battle_dialogue=False,
                   npc_names=None, mst_text=None, unit_ui=None, sort_sprites=b'', quest_details=False):
     digest = hashlib.sha256(original).hexdigest()
-    if digest not in (LIB_HASH, LIB_HASH_V027):
-        raise ValueError('The native library differs from the supported v0.1.93 and v0.2.7 builds')
-    modern = digest == LIB_HASH_V027
-    # v0.2.7 keeps the original game addresses and rebuilds the appended offline code.
+    if digest not in (LIB_HASH, LIB_HASH_V027, LIB_HASH_V0211):
+        raise ValueError('The native library differs from the supported v0.1.93, v0.2.7 and v0.2.11 builds')
+    modern = digest != LIB_HASH
+    # The original game addresses remain stable. Appended offline functions move per build.
     moved = {
         0x041b957c: 0x0420f158,
         0x040142cc: 0x0402a124,
@@ -602,6 +605,18 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         0x041af820: 0x0420064c,
         0x041b0228: 0x041ffac8,
     } if modern else {}
+    if digest == LIB_HASH_V0211:
+        moved = {
+            0x041b957c: 0x0422888c,
+            0x040142cc: 0x0402ea2c,
+            0x04012e0c: 0x0402d2b8,
+            0x04190ae4: 0x041eb0d0,
+            0x041afd08: 0x04217fa4,
+            0x041b008c: 0x042181f4,
+            0x041b02c0: 0x042183a0,
+            0x041af820: 0x04218f50,
+            0x041b0228: 0x042183cc,
+        }
 
     def address_in_build(address):
         return moved.get(address, address)
@@ -656,8 +671,9 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     if unit_ui:
         entry_labels += ('unit_layout_caption', 'inventory_refresh_caption')
     if text or sort_sprites:
+        state_position = {LIB_HASH: 0x03de4000, LIB_HASH_V027: 0x03e80000, LIB_HASH_V0211: 0x03ea8000}[digest]
         state_header = next(offset for offset in load_headers if PROGRAM_HEADER.unpack_from(original, offset)[:4] ==
-                            (1, 6, 0x03e80000 if modern else 0x03de4000, 0x04710000))
+                            (1, 6, state_position, 0x04710000))
         _, _, state_file, state_start, _, state_filesize, state_memsize, _ = PROGRAM_HEADER.unpack_from(original, state_header)
         if state_file + state_filesize != len(original) or state_filesize > state_memsize:
             raise ValueError('The UI catalog requires the verified final writable segment')
@@ -706,12 +722,9 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                             '@SORT_SPRITE_CODE@'):
             source = source.replace(placeholder, '')
     if modern:
-        for old, new in {
-            '#0x041b9580': '#0x0420f15c',
-            '#0x04190ae4': '#0x041d8ed8',
-            '#0x041af820': '#0x0420064c',
-        }.items():
-            source = source.replace(old, new)
+        for old, new in ((0x041b9580, moved[0x041b957c] + 4),
+                         (0x04190ae4, moved[0x04190ae4]), (0x041af820, moved[0x041af820])):
+            source = source.replace(f'#0x{old:08x}', f'#0x{new:08x}')
     blob = assemble_block(assembler, source, patch_virtual)
     quest_entry = None
     if quest_details:
@@ -867,7 +880,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             raise ValueError(f'Unexpected language fallback instruction at {address:#x}')
         patched[offset:offset + 4] = assemble(assembler, new, address)
 
-    language_key_offset = LANGUAGE_KEY_OFFSET_V027 if modern else LANGUAGE_KEY_OFFSET
+    language_key_offset = {LIB_HASH: LANGUAGE_KEY_OFFSET, LIB_HASH_V027: LANGUAGE_KEY_OFFSET_V027,
+                           LIB_HASH_V0211: LANGUAGE_KEY_OFFSET_V0211}[digest]
     language_list_offset = language_key_offset + 0x50
     language_key = b'P_GS_ACTIVE_LANGUAGES\0'
     if original[language_key_offset:language_key_offset + len(language_key)] != language_key:
@@ -920,30 +934,6 @@ def decode_dex(args, staging, entry):
     return apktool, decoded
 
 
-def isolate_ranked_raids(launcher):
-    slots = launcher / 'SaveSlots.smali'
-    body = slots.read_text(encoding='utf-8')
-    replacements = {
-        'raidDeviceMetadata()Ljava/lang/String;': 'const-string v0, "{}"\n    return-object v0',
-        'raidBoard(Ljava/lang/String;)Ljava/lang/String;': 'const-string v0, ""\n    return-object v0',
-        'raidUpload(Ljava/lang/String;)Z': 'const/4 v0, 0x0\n    return v0',
-        'raidAcknowledged(Ljava/lang/String;)Z': 'const/4 v0, 0x0\n    return v0',
-    }
-    for signature, instructions in replacements.items():
-        pattern = rf'(?m)^\.method public static {re.escape(signature)}\n.*?^\.end method'
-        replacement = f'.method public static {signature}\n    .locals 1\n    {instructions}\n.end method'
-        body, count = re.subn(pattern, lambda _: replacement, body, flags=re.DOTALL)
-        if count != 1:
-            raise ValueError(f'Expected one upstream ranking bridge: {signature}')
-    slots.write_text(body, encoding='utf-8')
-    (launcher / 'RaidRanking.smali').unlink()
-    for companion in launcher.glob('RaidRanking$*.smali'):
-        companion.unlink()
-    if any('Lcom/exvius/local/RaidRanking;' in path.read_text(encoding='utf-8')
-           for path in launcher.glob('*.smali')):
-        raise ValueError('An upstream ranking reference survived isolation')
-
-
 def rebuild_bootstrap_dex(args, staging, modern=False):
     # Keep unrelated classes from the matching upstream APK.
     apktool, decoded = decode_dex(args, staging, BOOTSTRAP_DEX)
@@ -953,21 +943,28 @@ def rebuild_bootstrap_dex(args, staging, modern=False):
     dex_output = staging / 'dex'
     dex_output.mkdir()
     launcher = decoded / 'smali/com/exvius/local'
+    # Use the fork's complete SaveSlots class so new native raid entry points
+    # cannot accidentally call upstream networking or collect device metadata.
+    replace = ['DataDownloadActivity', 'DataUpdates']
     if modern:
-        isolate_ranked_raids(launcher)
-    for name in ('DataDownloadActivity', 'DataUpdates'):
+        replace.append('SaveSlots')
+    for name in replace + (['RaidRanking'] if modern else []):
         (launcher / f'{name}.smali').unlink()
         for companion in launcher.glob(f'{name}$*.smali'):
             companion.unlink()
+    if modern and any('Lcom/exvius/local/RaidRanking;' in path.read_text(encoding='utf-8')
+                      for path in decoded.rglob('*.smali')):
+        raise ValueError('An upstream ranking reference survived isolation')
     subprocess.run([*apktool, 'b', '-o', rebuilt, decoded], check=True)
     with zipfile.ZipFile(rebuilt) as output:
         stripped_dex.write_bytes(output.read('classes.dex'))
 
-    activity = ANDROID_SOURCE / 'com/exvius/local/DataDownloadActivity.java'
+    local = ANDROID_SOURCE / 'com/exvius/local'
     subprocess.run([args.javac, '--release', '8', '-encoding', 'UTF-8', '-classpath', args.android_jar,
-                    '-sourcepath', ANDROID_SOURCE, '-d', classes, activity], check=True)
+                    '-sourcepath', ANDROID_SOURCE, '-d', classes,
+                    *(local / f'{name}.java' for name in replace)], check=True)
     compiled = classes / 'com/exvius/local'
-    replacements = sorted(path for name in ('DataDownloadActivity', 'DataUpdates', 'BundledStoryPatch')
+    replacements = sorted(path for name in replace + ['BundledStoryPatch', 'OfflineBundle']
                           for path in compiled.glob(f'{name}*.class'))
     d8 = args.build_tools / 'lib/d8.jar'
     subprocess.run([args.java, '-cp', d8, 'com.android.tools.r8.D8', '--min-api', '24',
@@ -1034,11 +1031,11 @@ def rebuild_webview_dex(args, staging):
 
 def build_apk(args):
     digest = hashlib.sha256(args.apk.read_bytes()).hexdigest()
-    if digest not in (APK_HASH, APK_HASH_V027):
-        raise ValueError('Supply the published Exvius Offline v0.1.93 or v0.2.7 APK')
-    modern = digest == APK_HASH_V027
+    if digest not in (APK_HASH, APK_HASH_V027, APK_HASH_V0211):
+        raise ValueError('Supply the published Exvius Offline v0.1.93, v0.2.7 or v0.2.11 APK')
+    modern = digest != APK_HASH
     if modern and not args.story_patch:
-        raise ValueError('v0.2.7 requires a reviewed r50 story patch and the isolated Android launcher')
+        raise ValueError('This build requires a matching story patch and the isolated Android launcher')
     if args.apk.resolve() == args.output.resolve():
         raise ValueError('Choose a separate output path for the preview APK')
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -1061,15 +1058,17 @@ def build_apk(args):
         aligned = staging / 'aligned.apk'
         signed = staging / 'signed.apk'
         if args.story_patch:
-            revision = 50 if modern else 39
-            manifest_path = REPO_ROOT / 'data/latest.json'
-            if modern:
-                manifest = json.loads(manifest_path.read_text(encoding='utf-8'))
-            else:
+            revision, version_code, snapshot = {
+                APK_HASH: (39, 9133, '34d997151f8c5cd7c66c8b66bf9efc045f18ba25'),
+                APK_HASH_V027: (50, 9141, '09a73421890381d5b584bb2ea658aa0818557526'),
+                APK_HASH_V0211: (54, 9145, None),
+            }[digest]
+            if snapshot:
                 manifest = json.loads(subprocess.check_output(
-                    ['git', 'show', '34d997151f8c5cd7c66c8b66bf9efc045f18ba25:data/latest.json'],
-                    cwd=REPO_ROOT))
-            if manifest['revision'] != revision or manifest['minAppVersionCode'] > (9141 if modern else 9133):
+                    ['git', 'show', f'{snapshot}:data/latest.json'], cwd=REPO_ROOT))
+            else:
+                manifest = json.loads((REPO_ROOT / 'data/latest.json').read_bytes())
+            if manifest['revision'] != revision or manifest['minAppVersionCode'] > version_code:
                 raise ValueError('The data manifest does not match the preview APK and story patch')
             manifest.pop('app', None)
             story_archive, story_metadata = pack_story_data(args.story_patch, staging, args.battle_patch, revision)
@@ -1090,6 +1089,10 @@ def build_apk(args):
                     contents = bootstrap_dex
                 elif (args.story_patch or args.quest_details) and member.filename == WEBVIEW_DEX:
                     contents = webview_dex
+                if modern and member.filename.endswith('.dex') and any(marker in contents for marker in (
+                        b'Lcom/exvius/local/RaidRanking', b'ffbeoffline.space/api/raid-ranking',
+                        b'last-fused-battle.json.gz')):
+                    raise ValueError(f'Unexpected ranked raid code in {member.filename}')
                 output.writestr(member, contents)
             if args.story_patch:
                 output.writestr('assets/preview-data-manifest.json', json.dumps(manifest))
@@ -1118,8 +1121,8 @@ def main():
     parser.add_argument('--navigation-text', type=Path, help='Simplified Chinese navigation translation catalog')
     parser.add_argument('--story-column', type=int,
                         help='Zero-based text column (after the row ID) for map/event story text')
-    parser.add_argument('--story-patch', type=Path, help='Local TAR containing patched r39 story CPKs')
-    parser.add_argument('--battle-patch', type=Path, help='Local bilingual r39 battle dialogue DAT')
+    parser.add_argument('--story-patch', type=Path, help='Local TAR containing patched story CPKs')
+    parser.add_argument('--battle-patch', type=Path, help='Local bilingual battle dialogue DAT')
     parser.add_argument('--npc-names', type=Path, help='Local Simplified Chinese dialogue NPC catalogue')
     parser.add_argument('--mst-text', type=Path, help='Local Simplified Chinese master text catalogue')
     parser.add_argument('--quest-details', type=Path, help='Local bilingual special quest detail catalogue')

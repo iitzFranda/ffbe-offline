@@ -45,6 +45,7 @@ public final class DataUpdates {
 
     public interface Progress {
         void update(String message, long done, long total, boolean retryAvailable);
+        void chooseSource(String message);
         void complete();
         void appReady();
         void failed(String message);
@@ -200,12 +201,13 @@ public final class DataUpdates {
     public static boolean gameOpened() { return gameOpened; }
     public static boolean hasPending(Context context) { return state(context, "pending.json").isFile(); }
     public static boolean clientAssetsMissing(Context context) {
-        return installedManifestComplete(context, REQUIRED_DATA_REVISION) && !GameAssets.archive(context).isFile();
+        return installedManifestComplete(context, REQUIRED_DATA_REVISION, false) && !GameAssets.archive(context).isFile();
     }
-    private static boolean installedManifestComplete(Context context, long minimumRevision) {
+    private static boolean installedManifestComplete(Context context, long required, boolean pinned) {
         try {
             JSONObject current = installed(context);
-            if (current.optLong("revision", 0) < minimumRevision) return false;
+            long revision = current.optLong("revision", 0);
+            if (pinned ? revision != required : revision < required) return false;
             JSONArray packs = current.optJSONArray("packs");
             if (packs == null || packs.length() < 1) return false;
             for (int i = 0; i < packs.length(); i++) {
@@ -225,7 +227,7 @@ public final class DataUpdates {
         try {
             JSONObject bundled = bundledManifest(context);
             long required = bundled == null ? REQUIRED_DATA_REVISION : bundled.getLong("revision");
-            return installedManifestComplete(context, required) && requiredFilesPresent(context);
+            return installedManifestComplete(context, required, bundled != null) && requiredFilesPresent(context);
         } catch (Exception error) {
             android.util.Log.w("ExviusUpdates", "Bundled data manifest is unreadable", error);
             return false;
@@ -540,48 +542,82 @@ public final class DataUpdates {
         downloadFile(context, key, suffix).delete();
         downloadFile(context, key, ".verified").delete();
     }
-    private static void installData(Context context, JSONObject manifest, boolean repairAssets) throws Exception {
+    /** Both sources use the same verified prefix and per-pack recovery journal. */
+    private static final class InstallPlan {
+        final JSONArray packs, completed;
+        final File journalFile;
+        final boolean[] present;
+        long bytesNeeded;
+
+        InstallPlan(Context context, JSONObject manifest, boolean repairAssets) throws Exception {
+            JSONObject current = installed(context);
+            packs = manifest.getJSONArray("packs");
+            journalFile = state(context, "install-progress.json");
+            JSONObject journal = journalFile.isFile() ? new JSONObject(read(journalFile)) : new JSONObject();
+            JSONArray entries = journal.optLong("revision") == manifest.getLong("revision") ?
+                journal.optJSONArray("completed") : null;
+            completed = entries != null ? entries : new JSONArray();
+            java.util.HashSet<String> hashes = new java.util.HashSet<>();
+            for (int i = 0; i < completed.length(); i++) hashes.add(completed.getString(i));
+            // For the pinned previews, later releases replace the old client-assets APK.
+            // Replay its final writer instead of restoring the superseded r38 copy.
+            long revision = manifest.getLong("revision");
+            String assetPack = revision == 54 ? "content-r54" : revision == 50 ? "content-r50" :
+                revision == 39 ? "trust-reward-ids-r39" : "client-assets";
+            present = new boolean[packs.length()];
+            for (int i = 0; i < packs.length(); i++) {
+                JSONObject pack = packs.getJSONObject(i);
+                boolean force = repairAssets && pack.getString("id").equals(assetPack);
+                present[i] = !force && (installedPack(current, pack) || hashes.contains(pack.getString("sha256")));
+                if (!present[i]) bytesNeeded += pack.getLong("size");
+            }
+        }
+
+        void record(long revision, String hash) throws Exception {
+            completed.put(hash);
+            write(journalFile, new JSONObject().put("revision", revision).put("completed", completed).toString());
+        }
+    }
+
+    private static void installData(Context context, JSONObject manifest, boolean repairAssets,
+                                    OfflineBundle local) throws Exception {
         File pendingFile = state(context, "pending.json");
-        JSONObject current = installed(context);
-        JSONArray packs = manifest.getJSONArray("packs");
-        File journalFile = state(context, "install-progress.json");
-        JSONObject journal = journalFile.isFile() ? new JSONObject(read(journalFile)) : new JSONObject();
-        JSONArray completed = journal.optLong("revision") == manifest.getLong("revision") ?
-            journal.optJSONArray("completed") : null;
-        if (completed == null) completed = new JSONArray();
-        java.util.HashSet<String> installedHashes = new java.util.HashSet<>();
-        for (int i = 0; i < completed.length(); i++) installedHashes.add(completed.getString(i));
-        long total = 0, transferred = 0;
-        for (int i = 0; i < packs.length(); i++) total += packs.getJSONObject(i).getLong("size");
+        InstallPlan plan = new InstallPlan(context, manifest, repairAssets);
+        JSONArray packs = plan.packs;
+        long transferred = 0;
+        final long total = plan.bytesNeeded;
         for (int i = 0; i < packs.length(); i++) {
             JSONObject pack = packs.getJSONObject(i);
-            boolean forcePack = repairAssets && pack.getString("id").equals("client-assets");
-            if (!forcePack && (installedPack(current, pack) || installedHashes.contains(pack.getString("sha256")))) {
-                transferred += pack.getLong("size");
-                continue;
+            boolean present = plan.present[i];
+            File archive = null;
+            if (local != null) {
+                final long base = transferred;
+                final String label = (present ? "正在跳过已安装的资源" : "正在读取并校验资源") +
+                    packNumber(i, packs.length());
+                archive = local.stage(pack.getString("id"), pack.getLong("size"), pack.getString("sha256"),
+                    present, n -> progress(label, present ? base : base + n, total));
             }
-            File archive = downloadFile(context, "data_" + pack.getString("sha256"), ".zip");
-            File verified = downloadFile(context, "data_" + pack.getString("sha256"), ".verified");
-            if (!archive.isFile() || archive.length() != pack.getLong("size") || !verified.isFile() ||
-                !read(verified).equals(pack.getString("sha256"))) {
-                if (!archive.isFile() && !online(context))
-                    throw new IOException("Connect to the internet to finish the game data installation.");
+            if (present) continue;
+            if (local == null) {
                 archive = verifiedPack(context, pack, transferred, total, i, packs.length());
+                progress("Installing game data (" + (i + 1) + "/" + packs.length() + ")...",
+                    transferred + pack.getLong("size"), total);
+            } else {
+                progress("正在安装资源" + packNumber(i, packs.length()), transferred + pack.getLong("size"), total);
             }
-            progress("Installing game data (" + (i + 1) + "/" + packs.length() + ")...", i, packs.length());
             startDataInstall(pendingFile, manifest);
             try {
                 DataPack.extract(archive, context.getFilesDir(), pack.getLong("unpackedSize"));
             } catch (IOException error) {
+                if (local != null) throw new OfflineBundle.Problem("分包安装失败。请检查剩余空间，然后重新选择资源包继续。", error);
                 clearDownload(context, "data_" + pack.getString("sha256"), ".zip");
                 throw new IOException("A game data pack could not be installed. Please retry.", error);
             }
             transferred += pack.getLong("size");
-            completed.put(pack.getString("sha256"));
-            journal.put("revision", manifest.getLong("revision")).put("completed", completed);
-            write(journalFile, journal.toString());
-            clearDownload(context, "data_" + pack.getString("sha256"), ".zip");
+            plan.record(manifest.getLong("revision"), pack.getString("sha256"));
+            if (local == null) clearDownload(context, "data_" + pack.getString("sha256"), ".zip");
         }
+        if (local != null) local.finish();
         if (!requiredFilesPresent(context))
             throw new IOException("The downloaded game data is incomplete");
         File registryFile = state(context, "registry.json");
@@ -597,7 +633,7 @@ public final class DataUpdates {
         if (!registryEdit.commit()) throw new IOException("Cannot save game resource versions");
         write(state(context, "installed.json"), manifest.toString());
         if (!pendingFile.delete()) throw new IOException("Cannot finish the game data installation. Please retry.");
-        journalFile.delete();
+        plan.journalFile.delete();
         for (int i = 0; i < packs.length(); i++)
             clearDownload(context, "data_" + packs.getJSONObject(i).getString("sha256"), ".zip");
     }
@@ -606,9 +642,63 @@ public final class DataUpdates {
         if (gameOpened) throw new IOException("Fully close Exvius and reopen it to install the update.");
         if (!pendingFile.isFile()) write(pendingFile, manifest.toString());
     }
+    static String downloadLabel(Context context, boolean repairAssets) {
+        try {
+            long bytes = new InstallPlan(context, bundledManifest(context), repairAssets).bytesNeeded;
+            if (bytes == 0) return "继续安装";
+            String size;
+            if (bytes >= 1000000000L) {
+                long hundredths = (bytes + 5000000L) / 10000000L;
+                size = digits(hundredths / 100) + "．" + digits(hundredths % 100 + 100).substring(1) + " ＧＢ";
+            } else {
+                size = digits((bytes + 999999L) / 1000000L) + " ＭＢ";
+            }
+            return "联网下载（约" + size + "）";
+        } catch (Exception invalid) {
+            return "联网下载资源";
+        }
+    }
+
+    private static String digits(long value) {
+        StringBuilder text = new StringBuilder();
+        for (char ch : Long.toString(value).toCharArray()) text.append((char) ('０' + ch - '0'));
+        return text.toString();
+    }
+
+    private static String packNumber(int i, int count) {
+        return "（" + digits(i + 1) + "／" + digits(count) + "）";
+    }
+
     public static synchronized void prepare(Context context, Progress progress, boolean repairAssets) {
+        if (!working.get() && (repairAssets || !ready(context))) {
+            try {
+                JSONObject manifest = bundledManifest(context);
+                if (manifest != null) {
+                    validate(manifest);
+                    long revision = manifest.getLong("revision");
+                    long existing = installed(context).optLong("revision");
+                    if (existing > revision) {
+                        progress.failed("现有游戏资源版本较新，请升级简中客户端。");
+                        return;
+                    }
+                    String guidance = existing > 0 && existing < revision && !repairAssets ?
+                        "当前为 ｒ" + digits(existing) + "，可选对应增量包或完整包。" :
+                        "请选择完整资源包，无需解压。";
+                    progress.chooseSource("安装游戏资源　ｒ" + digits(revision) + "\n" + guidance +
+                        "\n已安装的分包会自动跳过。");
+                    return;
+                }
+            } catch (Exception error) {
+                progress.failed("无法读取资源版本信息。请检查安装包。");
+                return;
+            }
+        }
         listener = progress;
-        begin(context.getApplicationContext(), repairAssets);
+        begin(context.getApplicationContext(), repairAssets, null);
+    }
+    static synchronized void importBundle(Context context, Progress progress, boolean repairAssets, Uri uri) {
+        listener = progress;
+        begin(context.getApplicationContext(), repairAssets, uri);
     }
     public static synchronized void retry(Context context, Progress progress, boolean repairAssets) {
         listener = progress;
@@ -616,11 +706,11 @@ public final class DataUpdates {
             retryRequested = true;
             if (activeAttempt != null) activeAttempt.cancel();
         } else {
-            begin(context.getApplicationContext(), repairAssets);
+            begin(context.getApplicationContext(), repairAssets, null);
         }
     }
-    public static void detach(Progress progress) { if (listener == progress) listener = null; }
-    private static synchronized void begin(Context context, boolean repairAssets) {
+    public static synchronized void detach(Progress progress) { if (listener == progress) listener = null; }
+    private static synchronized void begin(Context context, boolean repairAssets, Uri source) {
         if (!working.compareAndSet(false, true)) return;
         new Thread(() -> {
             for (;;) {
@@ -633,13 +723,18 @@ public final class DataUpdates {
                 String failure = null;
                 boolean appReady = false;
                 try {
-                    appReady = prepareStartup(context, repairAssets);
+                    appReady = prepareStartup(context, repairAssets, source);
                     if (!appReady && !ready(context))
                         failure = "The downloaded game data is incomplete. Please retry.";
                 } catch (Exception error) {
                     android.util.Log.w("ExviusUpdates", "Update unavailable: " + error.getClass().getSimpleName());
                     failure = error.getMessage() == null ?
                         "Game data could not be downloaded. Please retry." : error.getMessage();
+                    if (!(error instanceof OfflineBundle.Problem)) {
+                        if (source != null) failure = "导入中断。请检查文件与可用空间，重新选择资源包即可继续。";
+                        else if (hasBundledManifest(context))
+                            failure = "下载未完成。请检查网络和可用空间，或选择本地资源包继续。";
+                    }
                 } finally {
                     attempt.close();
                 }
@@ -653,7 +748,8 @@ public final class DataUpdates {
                     listener = null;
                     working.set(false);
                     if (current != null) {
-                        if (failure != null) current.failed(failure);
+                        if (failure != null && source != null) current.chooseSource(failure);
+                        else if (failure != null) current.failed(failure);
                         else if (appReady) current.appReady();
                         else current.complete();
                     }
@@ -662,6 +758,11 @@ public final class DataUpdates {
             }
         }, "ExviusDataDownload").start();
     }
+    static boolean hasBundledManifest(Context context) {
+        try { return bundledManifest(context) != null; }
+        catch (Exception invalid) { return false; }
+    }
+
     private static JSONObject bundledManifest(Context context) throws Exception {
         try (InputStream input = context.getAssets().open("preview-data-manifest.json")) {
             return new JSONObject(readUpdateInfo(input));
@@ -670,28 +771,39 @@ public final class DataUpdates {
         }
     }
 
-    private static boolean prepareStartup(Context context, boolean repairAssets) throws Exception {
+    private static boolean prepareStartup(Context context, boolean repairAssets, Uri source) throws Exception {
         if (gameOpened) throw new IOException("Fully close Exvius and reopen it to install the update.");
         cancelLegacyDownloads(context);
         int version = appVersion(context);
         JSONObject bundled = bundledManifest(context);
-        if (bundled == null) return prepareUpstream(context, repairAssets, version);
+        if (bundled == null) {
+            if (source != null) throw new OfflineBundle.Problem("此版本未内置资源清单。");
+            return prepareUpstream(context, repairAssets, version);
+        }
 
         // The translated files and preview signing key have their own release lifecycle.
         validate(bundled);
+        if (bundled.getInt("minAppVersionCode") > version)
+            throw new OfflineBundle.Problem("请先安装匹配的简中版本。");
         long revision = bundled.getLong("revision");
         long installedRevision = installed(context).optLong("revision");
         File pending = state(context, "pending.json");
         if (installedRevision > revision ||
             (pending.isFile() && new JSONObject(read(pending)).getLong("revision") > revision))
-            throw new IOException("The existing game data is newer than this preview supports.");
+            throw new OfflineBundle.Problem("现有游戏资源版本较新，请升级简中客户端。");
         String apkHash = pendingApk(context);
         if (apkHash != null) clearPendingApk(context, apkHash);
         File available = state(context, "available.json");
         if (available.isFile() && !available.delete())
             throw new IOException("Cannot clear the incompatible app update. Please retry.");
-        if (repairAssets || installedRevision < revision || !ready(context))
-            installData(context, bundled, repairAssets);
+        File staging = new File(context.getCacheDir(), "offline-import.part");
+        if (staging.exists() && !staging.delete()) throw new OfflineBundle.Problem("无法清理导入临时文件。");
+        if (repairAssets || installedRevision < revision || !ready(context)) {
+            try (OfflineBundle local = source == null ? null : new OfflineBundle(
+                    context.getContentResolver().openInputStream(source), revision, staging)) {
+                installData(context, bundled, repairAssets, local);
+            }
+        }
         return false;
     }
 
@@ -732,7 +844,7 @@ public final class DataUpdates {
         if (manifest.getInt("minAppVersionCode") > version)
             throw new IOException("A newer Exvius app is required for this update.");
         if (repairAssets || !ready(context) || manifest.getLong("revision") > installed(context).optLong("revision"))
-            installData(context, manifest, repairAssets);
+            installData(context, manifest, repairAssets, null);
         if (!repairAssets && available.isFile() && !available.delete())
             throw new IOException("Cannot clear the finished update. Please retry.");
         return false;
