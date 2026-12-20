@@ -547,21 +547,41 @@ public final class DataUpdates {
         final JSONArray packs, completed;
         final File journalFile;
         final boolean[] present;
+        boolean migrating;
         long bytesNeeded;
+
+        // A preview upgrade can interrupt the first install. Only carry the old
+        // journal forward if every pack it described still has the same position
+        // and digest. Applying overlapping packs out of order changes final files.
+        private boolean matchesPrevious(Context context, long previous) throws Exception {
+            File pending = state(context, "pending.json");
+            if (!pending.isFile()) return false;
+            JSONObject old = new JSONObject(read(pending));
+            JSONArray prefix = old.optJSONArray("packs");
+            if (old.optLong("revision") != previous || prefix == null ||
+                prefix.length() < 1 || prefix.length() > packs.length()) return false;
+            for (int i = 0; i < prefix.length(); i++) {
+                JSONObject a = prefix.getJSONObject(i), b = packs.getJSONObject(i);
+                if (!b.getString("id").equals(a.optString("id")) ||
+                    !b.getString("sha256").equals(a.optString("sha256"))) return false;
+            }
+            return true;
+        }
 
         InstallPlan(Context context, JSONObject manifest, boolean repairAssets) throws Exception {
             JSONObject current = installed(context);
             packs = manifest.getJSONArray("packs");
             journalFile = state(context, "install-progress.json");
             JSONObject journal = journalFile.isFile() ? new JSONObject(read(journalFile)) : new JSONObject();
-            JSONArray entries = journal.optLong("revision") == manifest.getLong("revision") ?
+            long revision = manifest.getLong("revision"), previous = journal.optLong("revision");
+            migrating = previous > 0 && previous < revision && matchesPrevious(context, previous);
+            JSONArray entries = previous == revision || migrating ?
                 journal.optJSONArray("completed") : null;
             completed = entries != null ? entries : new JSONArray();
             java.util.HashSet<String> hashes = new java.util.HashSet<>();
             for (int i = 0; i < completed.length(); i++) hashes.add(completed.getString(i));
             // For the pinned previews, later releases replace the old client-assets APK.
             // Replay its final writer instead of restoring the superseded r38 copy.
-            long revision = manifest.getLong("revision");
             String assetPack = revision == 54 ? "content-r54" : revision == 50 ? "content-r50" :
                 revision == 39 ? "trust-reward-ids-r39" : "client-assets";
             present = new boolean[packs.length()];
@@ -573,8 +593,7 @@ public final class DataUpdates {
             }
         }
 
-        void record(long revision, String hash) throws Exception {
-            completed.put(hash);
+        void save(long revision) throws Exception {
             write(journalFile, new JSONObject().put("revision", revision).put("completed", completed).toString());
         }
     }
@@ -605,6 +624,10 @@ public final class DataUpdates {
             } else {
                 progress("正在安装资源" + packNumber(i, packs.length()), transferred + pack.getLong("size"), total);
             }
+            if (plan.migrating) {
+                plan.save(manifest.getLong("revision"));
+                plan.migrating = false;
+            }
             startDataInstall(pendingFile, manifest);
             try {
                 DataPack.extract(archive, context.getFilesDir(), pack.getLong("unpackedSize"));
@@ -614,7 +637,8 @@ public final class DataUpdates {
                 throw new IOException("A game data pack could not be installed. Please retry.", error);
             }
             transferred += pack.getLong("size");
-            plan.record(manifest.getLong("revision"), pack.getString("sha256"));
+            plan.completed.put(pack.getString("sha256"));
+            plan.save(manifest.getLong("revision"));
             if (local == null) clearDownload(context, "data_" + pack.getString("sha256"), ".zip");
         }
         if (local != null) local.finish();
@@ -640,7 +664,9 @@ public final class DataUpdates {
     private static void startDataInstall(File pendingFile, JSONObject manifest) throws Exception {
         checkCancelled();
         if (gameOpened) throw new IOException("Fully close Exvius and reopen it to install the update.");
-        if (!pendingFile.isFile()) write(pendingFile, manifest.toString());
+        if (!pendingFile.isFile() ||
+                new JSONObject(read(pendingFile)).getLong("revision") < manifest.getLong("revision"))
+            write(pendingFile, manifest.toString());
     }
     static String downloadLabel(Context context, boolean repairAssets) {
         try {
