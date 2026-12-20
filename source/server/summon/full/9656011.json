@@ -1077,7 +1077,8 @@
       {
         "reward": {
           "kind": 20,
-          "id": 882000299,
+          "id": 310001030,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am, F_SACRIFICE_MST.ndjson woghJa61=401014407",
           "count": 50
         },
         "copies": 1,

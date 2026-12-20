@@ -6041,7 +6041,8 @@
       "bonus_rewards": [
         {
           "kind": 20,
-          "id": "250029900",
+          "id": "310001040",
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am, F_SACRIFICE_MST.ndjson woghJa61=401014507",
           "count": 20
         }
       ],
@@ -7725,7 +7726,8 @@
       "bonus_rewards": [
         {
           "kind": 20,
-          "id": "250029900",
+          "id": "310001040",
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am, F_SACRIFICE_MST.ndjson woghJa61=401014507",
           "count": 30
         }
       ],

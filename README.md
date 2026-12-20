@@ -22,11 +22,11 @@ This project is still being worked on. It is unofficial and is not affiliated wi
 
 
 
-[What changed in v0.2.7](release/notes-v0.2.7.md)
+[Upstream changes in v0.2.11](release/notes-v0.2.11.md)
 
 
 
-**v0.2.7, Android build 9141** is available with data revision r50.
+The source tracks **v0.2.11, Android build 9145** with data revision r54. The published Chinese preview above still targets r50.
 
 Install over the existing app to keep your save.
 

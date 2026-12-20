@@ -7727,7 +7727,8 @@
           {
             "reward": {
               "kind": 20,
-              "id": 250026100,
+              "id": 872000010,
+              "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am, F_SACRIFICE_MST.ndjson woghJa61=312000917",
               "count": 25
             },
             "copies": 1,
@@ -8039,7 +8040,8 @@
           {
             "reward": {
               "kind": 20,
-              "id": 250026100,
+              "id": 872000010,
+              "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am, F_SACRIFICE_MST.ndjson woghJa61=312000917",
               "count": 25
             },
             "copies": 1,
@@ -8386,7 +8388,8 @@
           {
             "reward": {
               "kind": 20,
-              "id": 250026300,
+              "id": 872000011,
+              "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am, F_SACRIFICE_MST.ndjson woghJa61=312000717",
               "count": 50
             },
             "copies": 1,
@@ -8783,7 +8786,8 @@
           {
             "reward": {
               "kind": 20,
-              "id": 250026100,
+              "id": 872000010,
+              "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am, F_SACRIFICE_MST.ndjson woghJa61=312000917",
               "count": 25
             },
             "copies": 1,
@@ -8793,7 +8797,8 @@
           {
             "reward": {
               "kind": 20,
-              "id": 250026300,
+              "id": 872000011,
+              "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am, F_SACRIFICE_MST.ndjson woghJa61=312000717",
               "count": 25
             },
             "copies": 1,

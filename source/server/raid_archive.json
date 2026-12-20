@@ -592,10 +592,13 @@
         "699801"
       ],
       "name": "Twinkling Treant",
+      "fused_mission": "69980104",
+      "fused_provenance": "approved_offline_adaptation 2026-12-13 | Drive 19BPF3cYK7aPr8tcYS5DAbPLba5mLabYq | weights per 1000",
       "scoring_boss_ids": {
         "69980101": "869980102",
         "69980102": "869980112",
-        "69980103": "869980122"
+        "69980103": "869980122",
+        "69980104": "869980130"
       },
       "menu_background": "raid_twinkling_treant.png",
       "reward_banner_id": "900006998",
@@ -615,12 +618,14 @@
       },
       "required_clears": {
         "69980102": "69980101",
-        "69980103": "69980102"
+        "69980103": "69980102",
+        "69980104": "69980103"
       },
       "mission_points": {
         "69980101": 800,
         "69980102": 2400,
-        "69980103": 7000
+        "69980103": 7000,
+        "69980104": 10000
       },
       "level_bonus_percent": 8,
       "solo_pacing": {
@@ -906,6 +911,17 @@
             "id": 106990403,
             "count": 1
           }
+        ],
+        "69980104": [
+          {"weight": 400, "kind": 20, "id": 106990403, "count": 2},
+          {"weight": 230, "kind": 20, "id": 106990403, "count": 3},
+          {"weight": 150, "kind": 20, "id": 106990403, "count": 4},
+          {"weight": 90, "kind": 20, "id": 106990403, "count": 5},
+          {"weight": 50, "kind": 20, "id": 106990403, "count": 6},
+          {"weight": 30, "kind": 20, "id": 106990403, "count": 7},
+          {"weight": 25, "kind": 20, "id": 106990403, "count": 8},
+          {"weight": 15, "kind": 20, "id": 106990403, "count": 9},
+          {"weight": 10, "kind": 20, "id": 106990403, "count": 10}
         ],
         "69980103": [
           {
@@ -84850,21 +84866,24 @@
       "chosen_enemy_rewards": {
         "1000360800": {
           "kind": 20,
-          "id": 872000012,
+          "id": 250031000,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "348000107",
           "source_name_jp": "アルベルト"
         },
         "1000360900": {
           "kind": 20,
-          "id": 872000013,
+          "id": 250031100,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "349000107",
           "source_name_jp": "ロックブーケ"
         },
         "1000361000": {
           "kind": 20,
-          "id": 872000014,
+          "id": 250031200,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "309000507",
           "source_name_jp": "エレン"
@@ -84878,21 +84897,24 @@
       "chosen_enemy_rewards": {
         "1000360800": {
           "kind": 20,
-          "id": 872000012,
+          "id": 250031000,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "348000107",
           "source_name_jp": "アルベルト"
         },
         "1000360900": {
           "kind": 20,
-          "id": 872000013,
+          "id": 250031100,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "349000107",
           "source_name_jp": "ロックブーケ"
         },
         "1000361000": {
           "kind": 20,
-          "id": 872000014,
+          "id": 250031200,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "309000507",
           "source_name_jp": "エレン"
@@ -84906,21 +84928,24 @@
       "chosen_enemy_rewards": {
         "1000360800": {
           "kind": 20,
-          "id": 872000012,
+          "id": 250031000,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "348000107",
           "source_name_jp": "アルベルト"
         },
         "1000360900": {
           "kind": 20,
-          "id": 872000013,
+          "id": 250031100,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "349000107",
           "source_name_jp": "ロックブーケ"
         },
         "1000361000": {
           "kind": 20,
-          "id": 872000014,
+          "id": 250031200,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "309000507",
           "source_name_jp": "エレン"
@@ -84934,21 +84959,24 @@
       "chosen_enemy_rewards": {
         "1000360800": {
           "kind": 20,
-          "id": 872000012,
+          "id": 250031000,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "348000107",
           "source_name_jp": "アルベルト"
         },
         "1000360900": {
           "kind": 20,
-          "id": 872000013,
+          "id": 250031100,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "349000107",
           "source_name_jp": "ロックブーケ"
         },
         "1000361000": {
           "kind": 20,
-          "id": 872000014,
+          "id": 250031200,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "309000507",
           "source_name_jp": "エレン"
@@ -84962,21 +84990,24 @@
       "chosen_enemy_rewards": {
         "1000360800": {
           "kind": 20,
-          "id": 872000012,
+          "id": 250031000,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "348000107",
           "source_name_jp": "アルベルト"
         },
         "1000360900": {
           "kind": 20,
-          "id": 872000013,
+          "id": 250031100,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "349000107",
           "source_name_jp": "ロックブーケ"
         },
         "1000361000": {
           "kind": 20,
-          "id": 872000014,
+          "id": 250031200,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "309000507",
           "source_name_jp": "エレン"
@@ -84990,21 +85021,24 @@
       "chosen_enemy_rewards": {
         "1000360800": {
           "kind": 20,
-          "id": 872000012,
+          "id": 250031000,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "348000107",
           "source_name_jp": "アルベルト"
         },
         "1000360900": {
           "kind": 20,
-          "id": 872000013,
+          "id": 250031100,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "349000107",
           "source_name_jp": "ロックブーケ"
         },
         "1000361000": {
           "kind": 20,
-          "id": 872000014,
+          "id": 250031200,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "309000507",
           "source_name_jp": "エレン"
@@ -85018,21 +85052,24 @@
       "chosen_enemy_rewards": {
         "1000360800": {
           "kind": 20,
-          "id": 872000012,
+          "id": 250031000,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "348000107",
           "source_name_jp": "アルベルト"
         },
         "1000360900": {
           "kind": 20,
-          "id": 872000013,
+          "id": 250031100,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "349000107",
           "source_name_jp": "ロックブーケ"
         },
         "1000361000": {
           "kind": 20,
-          "id": 872000014,
+          "id": 250031200,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "309000507",
           "source_name_jp": "エレン"
@@ -85046,21 +85083,24 @@
       "chosen_enemy_rewards": {
         "1000360800": {
           "kind": 20,
-          "id": 872000012,
+          "id": 250031000,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "348000107",
           "source_name_jp": "アルベルト"
         },
         "1000360900": {
           "kind": 20,
-          "id": 872000013,
+          "id": 250031100,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "349000107",
           "source_name_jp": "ロックブーケ"
         },
         "1000361000": {
           "kind": 20,
-          "id": 872000014,
+          "id": 250031200,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "309000507",
           "source_name_jp": "エレン"
@@ -85074,21 +85114,24 @@
       "chosen_enemy_rewards": {
         "1000360800": {
           "kind": 20,
-          "id": 872000012,
+          "id": 250031000,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "348000107",
           "source_name_jp": "アルベルト"
         },
         "1000360900": {
           "kind": 20,
-          "id": 872000013,
+          "id": 250031100,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "349000107",
           "source_name_jp": "ロックブーケ"
         },
         "1000361000": {
           "kind": 20,
-          "id": 872000014,
+          "id": 250031200,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "309000507",
           "source_name_jp": "エレン"
@@ -85102,21 +85145,24 @@
       "chosen_enemy_rewards": {
         "1000360800": {
           "kind": 20,
-          "id": 872000012,
+          "id": 250031000,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "348000107",
           "source_name_jp": "アルベルト"
         },
         "1000360900": {
           "kind": 20,
-          "id": 872000013,
+          "id": 250031100,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "349000107",
           "source_name_jp": "ロックブーケ"
         },
         "1000361000": {
           "kind": 20,
-          "id": 872000014,
+          "id": 250031200,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "309000507",
           "source_name_jp": "エレン"
@@ -85130,14 +85176,16 @@
       "chosen_enemy_rewards": {
         "1000361100": {
           "kind": 20,
-          "id": 872000015,
+          "id": 250031300,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "350000107",
           "source_name_jp": "アセルス"
         },
         "1000361200": {
           "kind": 20,
-          "id": 872000016,
+          "id": 250031400,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "351000107",
           "source_name_jp": "ギュスターヴ13世"
@@ -85151,14 +85199,16 @@
       "chosen_enemy_rewards": {
         "1000361100": {
           "kind": 20,
-          "id": 872000015,
+          "id": 250031300,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "350000107",
           "source_name_jp": "アセルス"
         },
         "1000361200": {
           "kind": 20,
-          "id": 872000016,
+          "id": 250031400,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "351000107",
           "source_name_jp": "ギュスターヴ13世"
@@ -85172,14 +85222,16 @@
       "chosen_enemy_rewards": {
         "1000361100": {
           "kind": 20,
-          "id": 872000015,
+          "id": 250031300,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "350000107",
           "source_name_jp": "アセルス"
         },
         "1000361200": {
           "kind": 20,
-          "id": 872000016,
+          "id": 250031400,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "351000107",
           "source_name_jp": "ギュスターヴ13世"
@@ -85193,14 +85245,16 @@
       "chosen_enemy_rewards": {
         "1000361100": {
           "kind": 20,
-          "id": 872000015,
+          "id": 250031300,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "350000107",
           "source_name_jp": "アセルス"
         },
         "1000361200": {
           "kind": 20,
-          "id": 872000016,
+          "id": 250031400,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "351000107",
           "source_name_jp": "ギュスターヴ13世"
@@ -85214,14 +85268,16 @@
       "chosen_enemy_rewards": {
         "1000361100": {
           "kind": 20,
-          "id": 872000015,
+          "id": 250031300,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "350000107",
           "source_name_jp": "アセルス"
         },
         "1000361200": {
           "kind": 20,
-          "id": 872000016,
+          "id": 250031400,
+          "provenance": "data/mst_decoded/F_NV_EX_CLASS_UP_MST.ndjson KCk8u0am and F_ITEM_MST.ndjson",
           "count": 10,
           "source_unit_id": "351000107",
           "source_name_jp": "ギュスターヴ13世"

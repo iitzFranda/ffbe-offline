@@ -48769,7 +48769,8 @@
   ],
   "art": {
     "banner": "summon_list_d9e770df3817101b.png",
-    "detail_banner": "generalpu_bn_gacha1_FFBECGHyohStepup.png",
+    "detail_banner": "summon_list_d9e770df3817101b.png",
+    "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d9e770df3817101b.png (existing wide art for this summon, r54)",
     "anime_file": "gacha_animation",
     "anime_name": "gacha_moogle_rare/anime",
     "img_btn": "gacha_btn_n"

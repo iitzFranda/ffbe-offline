@@ -1,8 +1,8 @@
 {
   "schema": 1,
-  "revision": 50,
-  "version": "2026.12.11.50",
-  "minAppVersionCode": 9141,
+  "revision": 54,
+  "version": "2026.12.14.54",
+  "minAppVersionCode": 9145,
   "packs": [
     {
       "id": "data-001",
@@ -297,9 +297,37 @@
       "unpackedSize": 120792871,
       "sha256": "53ec9b09e8a2a7eddddcd2174c2ff4cace87e97c73d54ddedf99234fe5fcb7a5",
       "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.7/exvius-content-r50.zip"
+    },
+    {
+      "id": "content-r51",
+      "size": 126257246,
+      "unpackedSize": 189794300,
+      "sha256": "a1f4342b3c2d72a457a00118fb97db95dc8470867c87574d6353a76e21dbd35c",
+      "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.10/exvius-content-r51.zip"
+    },
+    {
+      "id": "content-r52",
+      "size": 135049163,
+      "unpackedSize": 312351081,
+      "sha256": "c03d8565e59eb22f16869d3f997d838f04b0635553a187370c0e03b6a2af8288",
+      "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.10/exvius-content-r52.zip"
+    },
+    {
+      "id": "content-r53",
+      "size": 239647112,
+      "unpackedSize": 622313683,
+      "sha256": "ed548be6dce9937b85f724036f378577dbd175acd08d41698e89b56530354d0d",
+      "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.10/exvius-content-r53.zip"
+    },
+    {
+      "id": "content-r54",
+      "size": 131630377,
+      "unpackedSize": 255231587,
+      "sha256": "e492950460bdd6bee1c14ed5f9b739322a6770a54dbe46f8d09e06e6823808d0",
+      "url": "https://github.com/Elvlin/exvius-offline/releases/download/v0.2.11/exvius-content-r54.zip"
     }
   ],
-  "downloadBytes": 24172515598,
-  "installedBytes": 16982467896,
-  "files": 15639
+  "downloadBytes": 24918337764,
+  "installedBytes": 16991783977,
+  "files": 15642
 }

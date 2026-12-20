@@ -53,6 +53,7 @@
     {
       "area": "6998",
       "name": "Twinkling Treant",
+      "fused_provenance": "approved_offline_adaptation 2026-12-13 | Drive 19BPF3cYK7aPr8tcYS5DAbPLba5mLabYq",
       "group": "special",
       "kind": "raid",
       "release": "2026-12-10",
@@ -63,7 +64,8 @@
       "missions": [
         "69980101",
         "69980102",
-        "69980103"
+        "69980103",
+        "69980104"
       ],
       "first_dungeon": "699801",
       "first_mission": "69980101",
@@ -29816,6 +29818,30 @@
       "date_source": "https://exvius.fandom.com/wiki/Return_to_the_Halloween_Castle",
       "vortex_tab": 0,
       "vortex_category": "event"
+    },
+    {
+      "area": "921",
+      "name": "Halloween Castle Inner Chamber",
+      "group": "season1",
+      "release": "2017-10-20",
+      "kind": "FFBE - Unique Event",
+      "collaboration": null,
+      "dungeons": [
+        "92100"
+      ],
+      "missions": [
+        "9210001",
+        "9210002"
+      ],
+      "first_dungeon": "92100",
+      "first_mission": "9210001",
+      "banner_title": "File:Banner-Inner Chamber.png",
+      "filename": "event_921.png",
+      "source_page": "https://exvius.fandom.com/wiki/Return_to_the_Halloween_Castle",
+      "date_source": "https://exvius.fandom.com/wiki/Return_to_the_Halloween_Castle",
+      "vortex_tab": 0,
+      "vortex_category": "event",
+      "provenance": "approved_offline_adaptation 2026-12-14. https://exvius.fandom.com/wiki/Return_to_the_Halloween_Castle (revision 277583). F_DUNGEON_MST 92100, F_ICON_MST 9000026 and F_MISSION_MST 9210001/9210002. INT and ELT only."
     },
     {
       "area": "940",

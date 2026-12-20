@@ -2510,6 +2510,17 @@
           "order": 51
         },
         {
+          "area_id": "921",
+          "dungeon_id": "92100",
+          "label": "Halloween Castle Inner Chamber",
+          "filename": "event_921.png",
+          "release": "2017-10-20",
+          "season": "season1",
+          "source": "season1",
+          "order": 52,
+          "provenance": "approved_offline_adaptation 2026-12-14. https://exvius.fandom.com/wiki/Return_to_the_Halloween_Castle (revision 277583). F_DUNGEON_MST 92100, F_ICON_MST 9000026 and F_MISSION_MST 9210001/9210002. INT and ELT only."
+        },
+        {
           "area_id": "748",
           "dungeon_id": "74801",
           "label": "The Frozen Cavern",
@@ -20396,6 +20407,7 @@
     "3252",
     "908",
     "919",
+    "921",
     "940",
     "958",
     "990",

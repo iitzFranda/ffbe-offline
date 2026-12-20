@@ -12740,9 +12740,9 @@
     },
     {
       "id": "801950",
-      "name": "A.I. Katy Featured Summon",
+      "name": "A.I. Katy Step-Up Summon",
       "name_override": true,
-      "type": "normal",
+      "type": "step",
       "tab": "limited",
       "release": "2019-09-19",
       "state_id": "9100209",
@@ -12752,7 +12752,7 @@
         "detail_banner": "Gacha-A.I. Katy.png",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_normal/anime",
-        "img_btn": "gacha_btn_n"
+        "img_btn": "gacha_btn_r_multi"
       },
       "schedule": {
         "disp_order": 1209,
@@ -12764,12 +12764,10 @@
       },
       "cost": {
         "kind": "lapis",
-        "amount": 500
+        "amount": 5000
       },
-      "draws": 1,
-      "ticket_group_id": 10020,
+      "draws": 11,
       "exe_type": "primary",
-      "img_btn_primary": "gacha_btns_gold_1",
       "provenance": "community",
       "_list_only": true,
       "_list_permanent": false,
@@ -12777,19 +12775,30 @@
         "release": "2019-09-19",
         "_present": true
       },
-      "secondary_offer": {
-        "cost": {
-          "kind": "lapis",
-          "amount": 5000
-        },
-        "draws": 11,
-        "exe_count": 1,
-        "img_btn": "gacha_btns_gold_11"
-      },
       "preview_units": [
         "401007405"
       ],
-      "_list_unit_name": "A.I. Katy"
+      "_list_unit_name": "A.I. Katy",
+      "step_provenance": "https://www.reddit.com/r/FFBraveExvius/comments/d5f94y/ https://www.reddit.com/r/FFBraveExvius/comments/d6gxmp/ https://www.reddit.com/r/FFBraveExvius/comments/d6bbuu/ data/gacha_community/art/Gacha-A.I. Katy.png",
+      "lap_limit": 4,
+      "steps": [
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 5000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 5000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        }
+      ]
     },
     {
       "id": "801960",
@@ -17223,11 +17232,37 @@
       "secondary_offer": {
         "cost": {
           "kind": "lapis",
-          "amount": 5000
+          "amount": 3500
         },
         "draws": 11,
         "exe_count": 1,
-        "img_btn": "gacha_btns_gold_11"
+        "img_btn": "gacha_btns_gold_11",
+        "paid_before_free": 3,
+        "free_offer": {
+          "cost": {
+            "kind": "free"
+          },
+          "draws": 11,
+          "exe_count": 1,
+          "img_btn": "gacha_btn_r_free",
+          "bonus_rewards": [
+            {
+              "kind": 20,
+              "id": 1209001485,
+              "count": 1
+            },
+            {
+              "kind": 20,
+              "id": 1209001486,
+              "count": 1
+            },
+            {
+              "kind": 23,
+              "id": 110260,
+              "count": 2
+            }
+          ]
+        }
       },
       "preview_units": [
         "401010107",
@@ -17284,7 +17319,33 @@
         },
         "draws": 11,
         "exe_count": 1,
-        "img_btn": "gacha_btns_gold_11"
+        "img_btn": "gacha_btns_gold_11",
+        "paid_before_free": 3,
+        "free_offer": {
+          "cost": {
+            "kind": "free"
+          },
+          "draws": 11,
+          "exe_count": 1,
+          "img_btn": "gacha_btn_r_free",
+          "bonus_rewards": [
+            {
+              "kind": 20,
+              "id": 1209001483,
+              "count": 1
+            },
+            {
+              "kind": 20,
+              "id": 1209001484,
+              "count": 1
+            },
+            {
+              "kind": 23,
+              "id": 110260,
+              "count": 2
+            }
+          ]
+        }
       },
       "preview_units": [
         "401012107",
@@ -17562,9 +17623,9 @@
     },
     {
       "id": "9100281",
-      "name": "Al Bhed Girl Rikku Featured Summon",
+      "name": "Al Bhed Girl Rikku Step-Up Summon",
       "name_override": true,
-      "type": "normal",
+      "type": "step",
       "tab": "limited",
       "release": "2021-11-29",
       "detail_id": "91002811",
@@ -17573,7 +17634,7 @@
         "detail_banner": "Gacha-NV Rikku.png",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_normal/anime",
-        "img_btn": "gacha_btn_n"
+        "img_btn": "gacha_btn_r_multi"
       },
       "schedule": {
         "disp_order": 1281,
@@ -17587,10 +17648,8 @@
         "kind": "lapis",
         "amount": 500
       },
-      "draws": 1,
-      "ticket_group_id": 10020,
+      "draws": 3,
       "exe_type": "primary",
-      "img_btn_primary": "gacha_btns_gold_1",
       "provenance": "community",
       "_list_only": true,
       "_list_permanent": false,
@@ -17598,19 +17657,62 @@
         "release": "2021-11-29",
         "_present": true
       },
-      "secondary_offer": {
-        "cost": {
-          "kind": "lapis",
-          "amount": 5000
-        },
-        "draws": 11,
-        "exe_count": 1,
-        "img_btn": "gacha_btns_gold_11"
-      },
       "preview_units": [
         "210002207"
       ],
-      "_list_unit_name": "Al Bhed Girl Rikku"
+      "_list_unit_name": "Al Bhed Girl Rikku",
+      "step_provenance": "https://www.reddit.com/r/FFBraveExvius/comments/r0a4zu/ data/gacha_community/art/Gacha-NV Rikku.png",
+      "lap_limit": 1,
+      "steps": [
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 500
+          },
+          "draws": 3,
+          "img_btn": "gacha_btn_r_3times"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 1000
+          },
+          "draws": 5,
+          "img_btn": "gacha_btn_r_5times"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 3000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 5000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 5000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 5000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        }
+      ]
     },
     {
       "id": "9100282",
@@ -19485,11 +19587,37 @@
       "secondary_offer": {
         "cost": {
           "kind": "lapis",
-          "amount": 5000
+          "amount": 4500
         },
         "draws": 11,
         "exe_count": 1,
-        "img_btn": "gacha_btns_gold_11"
+        "img_btn": "gacha_btns_gold_11",
+        "paid_before_free": 3,
+        "free_offer": {
+          "cost": {
+            "kind": "free"
+          },
+          "draws": 11,
+          "exe_count": 1,
+          "img_btn": "gacha_btn_r_free",
+          "bonus_rewards": [
+            {
+              "kind": 20,
+              "id": 1209001464,
+              "count": 1
+            },
+            {
+              "kind": 20,
+              "id": 1209001465,
+              "count": 1
+            },
+            {
+              "kind": 23,
+              "id": 110260,
+              "count": 2
+            }
+          ]
+        }
       },
       "preview_units": [
         "401012007"
@@ -20378,7 +20506,17 @@
         "331000405",
         "331000705"
       ],
-      "_list_unit_name": "Fei"
+      "_list_unit_name": "Fei",
+      "step_up_tracks": [
+        {
+          "id": "9100377",
+          "label": "Id"
+        },
+        {
+          "id": "9100378",
+          "label": "Grahf"
+        }
+      ]
     },
     {
       "id": "9100338",
@@ -21584,7 +21722,17 @@
         "344000607",
         "344000707"
       ],
-      "_list_unit_name": "Dragon Knight Baran"
+      "_list_unit_name": "Dragon Knight Baran",
+      "secondary_offer": {
+        "cost": {
+          "kind": "lapis",
+          "amount": 5000
+        },
+        "draws": 11,
+        "exe_count": 1,
+        "img_btn": "gacha_btns_gold_11"
+      },
+      "ticket_group_id": 10020
     },
     {
       "id": "9100361",
@@ -21641,9 +21789,9 @@
     },
     {
       "id": "9100362",
-      "name": "Lasswell -FFIV Form- Featured Summon",
+      "name": "Lasswell -FFIV Form- Step-Up Summon",
       "name_override": true,
-      "type": "normal",
+      "type": "step",
       "tab": "limited",
       "release": "2022-07-14",
       "detail_id": "91003621",
@@ -21652,7 +21800,7 @@
         "detail_banner": "Gacha-Lasswell FF4.png",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_normal/anime",
-        "img_btn": "gacha_btn_n"
+        "img_btn": "gacha_btn_r_multi"
       },
       "schedule": {
         "disp_order": 1362,
@@ -21666,10 +21814,8 @@
         "kind": "lapis",
         "amount": 500
       },
-      "draws": 1,
-      "ticket_group_id": 10020,
+      "draws": 3,
       "exe_type": "primary",
-      "img_btn_primary": "gacha_btns_gold_1",
       "provenance": "community",
       "_list_only": true,
       "_list_permanent": false,
@@ -21677,19 +21823,62 @@
         "release": "2022-07-14",
         "_present": true
       },
-      "secondary_offer": {
-        "cost": {
-          "kind": "lapis",
-          "amount": 5000
-        },
-        "draws": 11,
-        "exe_count": 1,
-        "img_btn": "gacha_btns_gold_11"
-      },
       "preview_units": [
         "100038407"
       ],
-      "_list_unit_name": "Lasswell -FFIV Form-"
+      "_list_unit_name": "Lasswell -FFIV Form-",
+      "step_provenance": "https://www.reddit.com/r/FFBraveExvius/comments/vypkyx/ data/gacha_community/art/Gacha-Lasswell FF4.png",
+      "lap_limit": 1,
+      "steps": [
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 500
+          },
+          "draws": 3,
+          "img_btn": "gacha_btn_r_3times"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 1000
+          },
+          "draws": 5,
+          "img_btn": "gacha_btn_r_5times"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 3000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 5000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 5000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 5000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        }
+      ]
     },
     {
       "id": "9100363",
@@ -21852,9 +22041,9 @@
     },
     {
       "id": "9100366",
-      "name": "Rain -FFI Form- Featured Summon",
+      "name": "Rain -FFI Form- Step-Up Summon",
       "name_override": true,
-      "type": "normal",
+      "type": "step",
       "tab": "limited",
       "release": "2022-08-12",
       "detail_id": "91003661",
@@ -21863,7 +22052,7 @@
         "detail_banner": "Gacha-Rain FF1.png",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_normal/anime",
-        "img_btn": "gacha_btn_n"
+        "img_btn": "gacha_btn_r_multi"
       },
       "schedule": {
         "disp_order": 1366,
@@ -21877,10 +22066,8 @@
         "kind": "lapis",
         "amount": 500
       },
-      "draws": 1,
-      "ticket_group_id": 10020,
+      "draws": 3,
       "exe_type": "primary",
-      "img_btn_primary": "gacha_btns_gold_1",
       "provenance": "community",
       "_list_only": true,
       "_list_permanent": false,
@@ -21888,19 +22075,62 @@
         "release": "2022-08-12",
         "_present": true
       },
-      "secondary_offer": {
-        "cost": {
-          "kind": "lapis",
-          "amount": 5000
-        },
-        "draws": 11,
-        "exe_count": 1,
-        "img_btn": "gacha_btns_gold_11"
-      },
       "preview_units": [
         "100038507"
       ],
-      "_list_unit_name": "Rain -FFI Form-"
+      "_list_unit_name": "Rain -FFI Form-",
+      "step_provenance": "https://www.reddit.com/r/FFBraveExvius/comments/wmfkyd/ data/gacha_community/art/Gacha-Rain FF1.png",
+      "lap_limit": 1,
+      "steps": [
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 500
+          },
+          "draws": 3,
+          "img_btn": "gacha_btn_r_3times"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 1000
+          },
+          "draws": 5,
+          "img_btn": "gacha_btn_r_5times"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 3000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 5000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 5000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 5000
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        }
+      ]
     },
     {
       "id": "9100367",
@@ -22908,7 +23138,16 @@
       "preview_units": [
         "100043107"
       ],
-      "_list_unit_name": "Lasswell -Esper of Destruction-"
+      "_list_unit_name": "Lasswell -Esper of Destruction-",
+      "secondary_offer": {
+        "cost": {
+          "kind": "lapis",
+          "amount": 5000
+        },
+        "draws": 11,
+        "exe_count": 1,
+        "img_btn": "gacha_btns_gold_11"
+      }
     },
     {
       "id": "9200008",
@@ -22946,7 +23185,16 @@
       "preview_units": [
         "100045007"
       ],
-      "_list_unit_name": "Hero Resurrected Taivas"
+      "_list_unit_name": "Hero Resurrected Taivas",
+      "secondary_offer": {
+        "cost": {
+          "kind": "lapis",
+          "amount": 5000
+        },
+        "draws": 11,
+        "exe_count": 1,
+        "img_btn": "gacha_btns_gold_11"
+      }
     },
     {
       "id": "9200009",
@@ -27247,7 +27495,8 @@
       "detail_id": "94001151",
       "art": {
         "banner": "summon_list_2b5fad4a8ee193f2.png",
-        "detail_banner": "mana-20210219-collab-english.png",
+        "detail_banner": "summon_list_2b5fad4a8ee193f2.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_2b5fad4a8ee193f2.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -27897,7 +28146,8 @@
       "release": "2017-01-20",
       "detail_id": "94001281",
       "art": {
-        "detail_banner": "saga-20170120-rare-official-promo-english.png",
+        "detail_banner": "summon_list_9400128.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9400128.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n",
@@ -27947,7 +28197,8 @@
       "release": "2018",
       "detail_id": "94001291",
       "art": {
-        "detail_banner": "saga-20181023-revival-rare-notice-english.png",
+        "detail_banner": "summon_list_9400129.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9400129.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n",
@@ -30617,7 +30868,8 @@
       "detail_id": "95001011",
       "art": {
         "banner": "summon_list_4797456ef160b19b.png",
-        "detail_banner": "generalpu_bn_gacha1_XenogearDec2022Stepup.png",
+        "detail_banner": "summon_list_4797456ef160b19b.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_4797456ef160b19b.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -30680,7 +30932,8 @@
       "detail_id": "95001041",
       "art": {
         "banner": "summon_list_4797456ef160b19b.png",
-        "detail_banner": "generalpu_bn_gacha1_XenogearDec2022Stepup.png",
+        "detail_banner": "summon_list_4797456ef160b19b.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_4797456ef160b19b.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -30774,7 +31027,8 @@
       "detail_id": "95001051",
       "art": {
         "banner": "summon_list_fe283a46fba82188.png",
-        "detail_banner": "generalpu_bn_gacha1_XenogearDec2022PStepup.png",
+        "detail_banner": "summon_list_fe283a46fba82188.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_fe283a46fba82188.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -30852,7 +31106,8 @@
       "detail_id": "95001061",
       "art": {
         "banner": "summon_list_6c6c88ad532b2f95.png",
-        "detail_banner": "generalpu_bn_gacha1_FF7RStepup.png",
+        "detail_banner": "summon_list_6c6c88ad532b2f95.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_6c6c88ad532b2f95.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -30915,7 +31170,8 @@
       "detail_id": "95001091",
       "art": {
         "banner": "summon_list_6c6c88ad532b2f95.png",
-        "detail_banner": "generalpu_bn_gacha1_FF7RStepup.png",
+        "detail_banner": "summon_list_6c6c88ad532b2f95.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_6c6c88ad532b2f95.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31009,7 +31265,8 @@
       "detail_id": "95001101",
       "art": {
         "banner": "summon_list_368edb5ccf14ae23.png",
-        "detail_banner": "generalpu_bn_gacha1_FF7RPStepup.png",
+        "detail_banner": "summon_list_368edb5ccf14ae23.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_368edb5ccf14ae23.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31087,7 +31344,8 @@
       "detail_id": "95001111",
       "art": {
         "banner": "summon_list_99c6c9951abd5053.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBECCAyakaStepup.png",
+        "detail_banner": "summon_list_99c6c9951abd5053.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_99c6c9951abd5053.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31149,7 +31407,8 @@
       "detail_id": "95001141",
       "art": {
         "banner": "summon_list_99c6c9951abd5053.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBECCAyakaStepup.png",
+        "detail_banner": "summon_list_99c6c9951abd5053.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_99c6c9951abd5053.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31242,7 +31501,8 @@
       "detail_id": "95001151",
       "art": {
         "banner": "summon_list_74dc8fc983d56fc5.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBECCAyakaPStepup.png",
+        "detail_banner": "summon_list_74dc8fc983d56fc5.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_74dc8fc983d56fc5.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31319,7 +31579,8 @@
       "detail_id": "95001161",
       "art": {
         "banner": "summon_list_bf83dbeabca5b5ba.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBESKCharlotteStepup.png",
+        "detail_banner": "summon_list_bf83dbeabca5b5ba.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_bf83dbeabca5b5ba.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31377,7 +31638,8 @@
       "detail_id": "95001191",
       "art": {
         "banner": "summon_list_bf83dbeabca5b5ba.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBESKCharlotteStepup.png",
+        "detail_banner": "summon_list_bf83dbeabca5b5ba.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_bf83dbeabca5b5ba.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31470,7 +31732,8 @@
       "detail_id": "95001201",
       "art": {
         "banner": "summon_list_c1ad9b87ffe84a46.png",
-        "detail_banner": "generalpu_bn_gacha1_FF7YuffieStepup.png",
+        "detail_banner": "summon_list_c1ad9b87ffe84a46.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_c1ad9b87ffe84a46.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31532,7 +31795,8 @@
       "detail_id": "95001231",
       "art": {
         "banner": "summon_list_c1ad9b87ffe84a46.png",
-        "detail_banner": "generalpu_bn_gacha1_FF7YuffieStepup.png",
+        "detail_banner": "summon_list_c1ad9b87ffe84a46.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_c1ad9b87ffe84a46.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31625,7 +31889,8 @@
       "detail_id": "95001241",
       "art": {
         "banner": "summon_list_87e8f929be47ca70.png",
-        "detail_banner": "generalpu_bn_gacha1_FF7YuffiePStepup.png",
+        "detail_banner": "summon_list_87e8f929be47ca70.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_87e8f929be47ca70.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31702,7 +31967,8 @@
       "detail_id": "95001251",
       "art": {
         "banner": "summon_list_116f406d42490205.png",
-        "detail_banner": "generalpu_bn_gacha1_FF9QuinaStepup.png",
+        "detail_banner": "summon_list_116f406d42490205.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_116f406d42490205.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31761,7 +32027,8 @@
       "detail_id": "95001281",
       "art": {
         "banner": "summon_list_116f406d42490205.png",
-        "detail_banner": "generalpu_bn_gacha1_FF9QuinaStepup.png",
+        "detail_banner": "summon_list_116f406d42490205.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_116f406d42490205.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31839,7 +32106,8 @@
       "detail_id": "95001291",
       "art": {
         "banner": "summon_list_a279caa37ee00085.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEEllesperisStepup.png",
+        "detail_banner": "summon_list_a279caa37ee00085.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_a279caa37ee00085.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31901,7 +32169,8 @@
       "detail_id": "95001321",
       "art": {
         "banner": "summon_list_a279caa37ee00085.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEEllesperisStepup.png",
+        "detail_banner": "summon_list_a279caa37ee00085.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_a279caa37ee00085.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -31994,7 +32263,8 @@
       "detail_id": "95001331",
       "art": {
         "banner": "summon_list_d4b415f89b276cc6.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEEllesperisPremiumStepup.png",
+        "detail_banner": "summon_list_d4b415f89b276cc6.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d4b415f89b276cc6.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32071,7 +32341,8 @@
       "detail_id": "95001341",
       "art": {
         "banner": "summon_list_b220a9eef4782a71.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEDressyAyaka.png",
+        "detail_banner": "summon_list_b220a9eef4782a71.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_b220a9eef4782a71.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32129,7 +32400,8 @@
       "detail_id": "95001371",
       "art": {
         "banner": "summon_list_b220a9eef4782a71.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEDressyAyaka.png",
+        "detail_banner": "summon_list_b220a9eef4782a71.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_b220a9eef4782a71.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32222,7 +32494,8 @@
       "detail_id": "95001381",
       "art": {
         "banner": "summon_list_c8a46aad7d8f55d1.png",
-        "detail_banner": "generalpu_bn_gacha1_FF13VanilleStepup.png",
+        "detail_banner": "summon_list_c8a46aad7d8f55d1.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_c8a46aad7d8f55d1.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32285,7 +32558,8 @@
       "detail_id": "95001411",
       "art": {
         "banner": "summon_list_c8a46aad7d8f55d1.png",
-        "detail_banner": "generalpu_bn_gacha1_FF13VanilleStepup.png",
+        "detail_banner": "summon_list_c8a46aad7d8f55d1.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_c8a46aad7d8f55d1.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32379,7 +32653,8 @@
       "detail_id": "95001421",
       "art": {
         "banner": "summon_list_e0cce77572d7b0f7.png",
-        "detail_banner": "generalpu_bn_gacha1_FF13VanillePremiumStepup.png",
+        "detail_banner": "summon_list_e0cce77572d7b0f7.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_e0cce77572d7b0f7.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32457,7 +32732,8 @@
       "detail_id": "95001431",
       "art": {
         "banner": "summon_list_d35980d70fd86a4f.png",
-        "detail_banner": "generalpu_bn_gacha1_PEAyaBreaStepup.png",
+        "detail_banner": "summon_list_d35980d70fd86a4f.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d35980d70fd86a4f.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32527,7 +32803,8 @@
       "detail_id": "95001461",
       "art": {
         "banner": "summon_list_d35980d70fd86a4f.png",
-        "detail_banner": "generalpu_bn_gacha1_PEAyaBreaStepup.png",
+        "detail_banner": "summon_list_d35980d70fd86a4f.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d35980d70fd86a4f.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32620,7 +32897,8 @@
       "detail_id": "95001471",
       "art": {
         "banner": "summon_list_be969a3ef1c3cda8.png",
-        "detail_banner": "generalpu_bn_gacha1_PEAyaBreaSpecialStepup.png",
+        "detail_banner": "summon_list_be969a3ef1c3cda8.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_be969a3ef1c3cda8.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32705,7 +32983,8 @@
       "detail_id": "95001481",
       "art": {
         "banner": "summon_list_c836c2200c0e6769.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEDRocaStepup.png",
+        "detail_banner": "summon_list_c836c2200c0e6769.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_c836c2200c0e6769.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32780,7 +33059,8 @@
       "detail_id": "95001511",
       "art": {
         "banner": "summon_list_c836c2200c0e6769.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEDRocaStepup.png",
+        "detail_banner": "summon_list_c836c2200c0e6769.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_c836c2200c0e6769.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32876,7 +33156,8 @@
       "detail_id": "95001521",
       "art": {
         "banner": "summon_list_3012b3734b01cc13.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEDRocaSpecialStepup.png",
+        "detail_banner": "summon_list_3012b3734b01cc13.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_3012b3734b01cc13.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -32964,7 +33245,8 @@
       "detail_id": "95001531",
       "art": {
         "banner": "summon_list_862a1cc59a3961af.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBECNeilikkaPremiumStepup.png",
+        "detail_banner": "summon_list_862a1cc59a3961af.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_862a1cc59a3961af.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -33566,7 +33848,8 @@
       "detail_id": "95001641",
       "art": {
         "banner": "summon_list_ba9af0f7e01f65ae.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBECGHyohAlliedStepup.png",
+        "detail_banner": "summon_list_ba9af0f7e01f65ae.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_ba9af0f7e01f65ae.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -33634,7 +33917,8 @@
       "detail_id": "95001671",
       "art": {
         "banner": "summon_list_ba9af0f7e01f65ae.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBECGHyohAlliedStepup.png",
+        "detail_banner": "summon_list_ba9af0f7e01f65ae.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_ba9af0f7e01f65ae.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -33729,7 +34013,8 @@
       "detail_id": "95001681",
       "art": {
         "banner": "summon_list_090511327dade0f3.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBECGHyohAlliedSpecialStepup.png",
+        "detail_banner": "summon_list_090511327dade0f3.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_090511327dade0f3.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -33816,7 +34101,8 @@
       "detail_id": "95001691",
       "art": {
         "banner": "summon_list_d9e770df3817101b.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBECGHyohStepup.png",
+        "detail_banner": "summon_list_d9e770df3817101b.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d9e770df3817101b.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -33911,7 +34197,8 @@
       "detail_id": "95001701",
       "art": {
         "banner": "summon_list_ecaf7ad50df833ef.png",
-        "detail_banner": "generalpu_bn_gacha1_FFTHLockeStepup.png",
+        "detail_banner": "summon_list_ecaf7ad50df833ef.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_ecaf7ad50df833ef.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -33970,7 +34257,8 @@
       "detail_id": "95001731",
       "art": {
         "banner": "summon_list_ecaf7ad50df833ef.png",
-        "detail_banner": "generalpu_bn_gacha1_FFTHLockeStepup.png",
+        "detail_banner": "summon_list_ecaf7ad50df833ef.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_ecaf7ad50df833ef.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34056,7 +34344,8 @@
       "detail_id": "95001741",
       "art": {
         "banner": "summon_list_d4dc0c0655e72e64.png",
-        "detail_banner": "generalpu_bn_gacha1_FFTRamzaAlliedSpecialStepup.png",
+        "detail_banner": "summon_list_d4dc0c0655e72e64.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d4dc0c0655e72e64.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34127,7 +34416,8 @@
       "detail_id": "95001771",
       "art": {
         "banner": "summon_list_d4dc0c0655e72e64.png",
-        "detail_banner": "generalpu_bn_gacha1_FFTRamzaAlliedSpecialStepup.png",
+        "detail_banner": "summon_list_d4dc0c0655e72e64.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d4dc0c0655e72e64.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34215,7 +34505,8 @@
       "detail_id": "95001781",
       "art": {
         "banner": "summon_list_fcfc75c4b9ad076c.png",
-        "detail_banner": "generalpu_bn_gacha1_FFTAgriasPremiumStepup.png",
+        "detail_banner": "summon_list_fcfc75c4b9ad076c.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_fcfc75c4b9ad076c.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34295,7 +34586,8 @@
       "detail_id": "95001791",
       "art": {
         "banner": "summon_list_7fa02cd2979f32a1.png",
-        "detail_banner": "generalpu_bn_gacha1_FFTOrlandeauAlliedSpecialStepup.png",
+        "detail_banner": "summon_list_7fa02cd2979f32a1.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_7fa02cd2979f32a1.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34353,7 +34645,8 @@
       "detail_id": "95001821",
       "art": {
         "banner": "summon_list_7fa02cd2979f32a1.png",
-        "detail_banner": "generalpu_bn_gacha1_FFTOrlandeauAlliedSpecialStepup.png",
+        "detail_banner": "summon_list_7fa02cd2979f32a1.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_7fa02cd2979f32a1.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34438,7 +34731,8 @@
       "detail_id": "95001831",
       "art": {
         "banner": "summon_list_7de0d32fcc040f45.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEGWPBerylAlliedStepup.png",
+        "detail_banner": "summon_list_7de0d32fcc040f45.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_7de0d32fcc040f45.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34508,7 +34802,8 @@
       "detail_id": "95001861",
       "art": {
         "banner": "summon_list_7de0d32fcc040f45.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEGWPBerylAlliedStepup.png",
+        "detail_banner": "summon_list_7de0d32fcc040f45.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_7de0d32fcc040f45.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34601,7 +34896,8 @@
       "detail_id": "95001871",
       "art": {
         "banner": "summon_list_64a0337f0458a026.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEGWPBerylPremiumStepup.png",
+        "detail_banner": "summon_list_64a0337f0458a026.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_64a0337f0458a026.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34678,7 +34974,8 @@
       "detail_id": "95001881",
       "art": {
         "banner": "summon_list_8e7a73d633bab4eb.png",
-        "detail_banner": "generalpu_bn_gacha1_FF15TKNoctisStepup.png",
+        "detail_banner": "summon_list_8e7a73d633bab4eb.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_8e7a73d633bab4eb.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34752,7 +35049,8 @@
       "detail_id": "95001911",
       "art": {
         "banner": "summon_list_8e7a73d633bab4eb.png",
-        "detail_banner": "generalpu_bn_gacha1_FF15TKNoctisStepup.png",
+        "detail_banner": "summon_list_8e7a73d633bab4eb.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_8e7a73d633bab4eb.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34837,7 +35135,8 @@
       "detail_id": "95001921",
       "art": {
         "banner": "summon_list_6a312ab6668fee2d.png",
-        "detail_banner": "generalpu_bn_gacha1_FF15TCKBFPromptoStepup.png",
+        "detail_banner": "summon_list_6a312ab6668fee2d.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_6a312ab6668fee2d.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34903,7 +35202,8 @@
       "detail_id": "95001951",
       "art": {
         "banner": "summon_list_6a312ab6668fee2d.png",
-        "detail_banner": "generalpu_bn_gacha1_FF15TCKBFPromptoStepup.png",
+        "detail_banner": "summon_list_6a312ab6668fee2d.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_6a312ab6668fee2d.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -34980,7 +35280,8 @@
       "detail_id": "95001961",
       "art": {
         "banner": "summon_list_29cc306d9b3778d9.png",
-        "detail_banner": "generalpu_bn_gacha1_FF15KTIgnisPremiumStepup.png",
+        "detail_banner": "summon_list_29cc306d9b3778d9.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_29cc306d9b3778d9.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35046,7 +35347,8 @@
       "detail_id": "95001991",
       "art": {
         "banner": "summon_list_29cc306d9b3778d9.png",
-        "detail_banner": "generalpu_bn_gacha1_FF15KTIgnisPremiumStepup.png",
+        "detail_banner": "summon_list_29cc306d9b3778d9.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_29cc306d9b3778d9.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35123,7 +35425,8 @@
       "detail_id": "95002001",
       "art": {
         "banner": "summon_list_85cd49b65975ba83.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEMireiAlliedStepup.png",
+        "detail_banner": "summon_list_85cd49b65975ba83.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_85cd49b65975ba83.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35201,7 +35504,8 @@
       "detail_id": "95002031",
       "art": {
         "banner": "summon_list_85cd49b65975ba83.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEMireiAlliedStepup.png",
+        "detail_banner": "summon_list_85cd49b65975ba83.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_85cd49b65975ba83.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35294,7 +35598,8 @@
       "detail_id": "95002041",
       "art": {
         "banner": "summon_list_f50ee660e7ef64fd.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEMireiAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_f50ee660e7ef64fd.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_f50ee660e7ef64fd.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35371,7 +35676,8 @@
       "detail_id": "95002051",
       "art": {
         "banner": "summon_list_d7988c08bf0f4e79.png",
-        "detail_banner": "generalpu_bn_gacha1_FFVISetzerStepup.png",
+        "detail_banner": "summon_list_d7988c08bf0f4e79.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d7988c08bf0f4e79.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35437,7 +35743,8 @@
       "detail_id": "95002081",
       "art": {
         "banner": "summon_list_d7988c08bf0f4e79.png",
-        "detail_banner": "generalpu_bn_gacha1_FFVISetzerStepup.png",
+        "detail_banner": "summon_list_d7988c08bf0f4e79.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d7988c08bf0f4e79.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35514,7 +35821,8 @@
       "detail_id": "95002091",
       "art": {
         "banner": "summon_list_e64459f911a57420.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEMMPhysalisMetzeStepup.png",
+        "detail_banner": "summon_list_e64459f911a57420.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_e64459f911a57420.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35581,7 +35889,8 @@
       "detail_id": "95002121",
       "art": {
         "banner": "summon_list_e64459f911a57420.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEMMPhysalisMetzeStepup.png",
+        "detail_banner": "summon_list_e64459f911a57420.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_e64459f911a57420.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35659,7 +35968,8 @@
       "detail_id": "95002131",
       "art": {
         "banner": "summon_list_624f8e4d451f5137.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEDAAngAlliedStepup.png",
+        "detail_banner": "summon_list_624f8e4d451f5137.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_624f8e4d451f5137.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35721,7 +36031,8 @@
       "detail_id": "95002161",
       "art": {
         "banner": "summon_list_624f8e4d451f5137.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEDAAngAlliedStepup.png",
+        "detail_banner": "summon_list_624f8e4d451f5137.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_624f8e4d451f5137.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35814,7 +36125,8 @@
       "detail_id": "95002171",
       "art": {
         "banner": "summon_list_601c469ed156ef2e.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEDAAngAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_601c469ed156ef2e.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_601c469ed156ef2e.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35891,7 +36203,8 @@
       "detail_id": "95002181",
       "art": {
         "banner": "summon_list_2c508a9c69643359.png",
-        "detail_banner": "generalpu_bn_gacha1_SoMMSHRandiSHPrimmAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_2c508a9c69643359.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_2c508a9c69643359.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -35958,7 +36271,8 @@
       "detail_id": "95002211",
       "art": {
         "banner": "summon_list_2c508a9c69643359.png",
-        "detail_banner": "generalpu_bn_gacha1_SoMMSHRandiSHPrimmAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_2c508a9c69643359.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_2c508a9c69643359.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36036,7 +36350,8 @@
       "detail_id": "95002221",
       "art": {
         "banner": "summon_list_16853219ac0b4ce4.png",
-        "detail_banner": "generalpu_bn_gacha1_SoMLGMPopoiNVPremiumStepup.png",
+        "detail_banner": "summon_list_16853219ac0b4ce4.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_16853219ac0b4ce4.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36102,7 +36417,8 @@
       "detail_id": "95002251",
       "art": {
         "banner": "summon_list_16853219ac0b4ce4.png",
-        "detail_banner": "generalpu_bn_gacha1_SoMLGMPopoiNVPremiumStepup.png",
+        "detail_banner": "summon_list_16853219ac0b4ce4.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_16853219ac0b4ce4.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36179,7 +36495,8 @@
       "detail_id": "95002261",
       "art": {
         "banner": "summon_list_d9f92e8745e38ab8.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBERainFinaEsperofRuinStepup.png",
+        "detail_banner": "summon_list_d9f92e8745e38ab8.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d9f92e8745e38ab8.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36246,7 +36563,8 @@
       "detail_id": "95002291",
       "art": {
         "banner": "summon_list_d9f92e8745e38ab8.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBERainFinaEsperofRuinStepup.png",
+        "detail_banner": "summon_list_d9f92e8745e38ab8.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d9f92e8745e38ab8.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36332,7 +36650,8 @@
       "detail_id": "95002301",
       "art": {
         "banner": "summon_list_44e8235b6d6028ae.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEZyrusAlliedStepup.png",
+        "detail_banner": "summon_list_44e8235b6d6028ae.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_44e8235b6d6028ae.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36394,7 +36713,8 @@
       "detail_id": "95002331",
       "art": {
         "banner": "summon_list_44e8235b6d6028ae.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEZyrusAlliedStepup.png",
+        "detail_banner": "summon_list_44e8235b6d6028ae.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_44e8235b6d6028ae.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36487,7 +36807,8 @@
       "detail_id": "95002341",
       "art": {
         "banner": "summon_list_596f778fa07e9f03.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEZyrusAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_596f778fa07e9f03.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_596f778fa07e9f03.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36564,7 +36885,8 @@
       "detail_id": "95002351",
       "art": {
         "banner": "summon_list_8b049ad86ea69f99.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEDarkFinaEoDStepup.png",
+        "detail_banner": "summon_list_8b049ad86ea69f99.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_8b049ad86ea69f99.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36622,7 +36944,8 @@
       "detail_id": "95002381",
       "art": {
         "banner": "summon_list_8b049ad86ea69f99.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEDarkFinaEoDStepup.png",
+        "detail_banner": "summon_list_8b049ad86ea69f99.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_8b049ad86ea69f99.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36699,7 +37022,8 @@
       "detail_id": "95002391",
       "art": {
         "banner": "summon_list_3f2caa8413d45619.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBESophieStepup.png",
+        "detail_banner": "summon_list_3f2caa8413d45619.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_3f2caa8413d45619.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36773,7 +37097,8 @@
       "detail_id": "95002421",
       "art": {
         "banner": "summon_list_3f2caa8413d45619.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBESophieStepup.png",
+        "detail_banner": "summon_list_3f2caa8413d45619.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_3f2caa8413d45619.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36858,7 +37183,8 @@
       "detail_id": "95002431",
       "art": {
         "banner": "summon_list_e11a3ca03a4c72a7.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEWOCelesteAlliedStepup.png",
+        "detail_banner": "summon_list_e11a3ca03a4c72a7.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_e11a3ca03a4c72a7.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -36920,7 +37246,8 @@
       "detail_id": "95002461",
       "art": {
         "banner": "summon_list_e11a3ca03a4c72a7.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEWOCelesteAlliedStepup.png",
+        "detail_banner": "summon_list_e11a3ca03a4c72a7.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_e11a3ca03a4c72a7.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37013,7 +37340,8 @@
       "detail_id": "95002471",
       "art": {
         "banner": "summon_list_d606ba106d1f67d5.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEWOCelesteAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_d606ba106d1f67d5.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d606ba106d1f67d5.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37090,7 +37418,8 @@
       "detail_id": "95002481",
       "art": {
         "banner": "summon_list_d85ecb05462705c9.png",
-        "detail_banner": "generalpu_bn_gacha1_XenogearsSWBMariaDKBartAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_d85ecb05462705c9.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d85ecb05462705c9.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37149,7 +37478,8 @@
       "detail_id": "95002511",
       "art": {
         "banner": "summon_list_d85ecb05462705c9.png",
-        "detail_banner": "generalpu_bn_gacha1_XenogearsSWBMariaDKBartAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_d85ecb05462705c9.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_d85ecb05462705c9.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37227,7 +37557,8 @@
       "detail_id": "95002521",
       "art": {
         "banner": "summon_list_dcfc3fcc9d821cf3.png",
-        "detail_banner": "generalpu_bn_gacha1_XenogearsFeiStepup.png",
+        "detail_banner": "summon_list_dcfc3fcc9d821cf3.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_dcfc3fcc9d821cf3.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37293,7 +37624,8 @@
       "detail_id": "95002551",
       "art": {
         "banner": "summon_list_dcfc3fcc9d821cf3.png",
-        "detail_banner": "generalpu_bn_gacha1_XenogearsFeiStepup.png",
+        "detail_banner": "summon_list_dcfc3fcc9d821cf3.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_dcfc3fcc9d821cf3.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37370,7 +37702,8 @@
       "detail_id": "95002561",
       "art": {
         "banner": "summon_list_0f7f2e0e59eba8e6.png",
-        "detail_banner": "generalpu_bn_gacha1_XenogearsEmeraldaStepup.png",
+        "detail_banner": "summon_list_0f7f2e0e59eba8e6.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_0f7f2e0e59eba8e6.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37428,7 +37761,8 @@
       "detail_id": "95002591",
       "art": {
         "banner": "summon_list_0f7f2e0e59eba8e6.png",
-        "detail_banner": "generalpu_bn_gacha1_XenogearsEmeraldaStepup.png",
+        "detail_banner": "summon_list_0f7f2e0e59eba8e6.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_0f7f2e0e59eba8e6.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37505,7 +37839,8 @@
       "detail_id": "95002601",
       "art": {
         "banner": "summon_list_7946196eeca67dbb.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEXonAlliedStepup.png",
+        "detail_banner": "summon_list_7946196eeca67dbb.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_7946196eeca67dbb.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37579,7 +37914,8 @@
       "detail_id": "95002631",
       "art": {
         "banner": "summon_list_7946196eeca67dbb.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEXonAlliedStepup.png",
+        "detail_banner": "summon_list_7946196eeca67dbb.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_7946196eeca67dbb.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37672,7 +38008,8 @@
       "detail_id": "95002641",
       "art": {
         "banner": "summon_list_1b3b0b997d8d5c5e.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEXonNVPremiumStepup.png",
+        "detail_banner": "summon_list_1b3b0b997d8d5c5e.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_1b3b0b997d8d5c5e.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37749,7 +38086,8 @@
       "detail_id": "95002651",
       "art": {
         "banner": "summon_list_3417f56e0ef97035.png",
-        "detail_banner": "generalpu_bn_gacha1_FF10NVPremiumStepup.png",
+        "detail_banner": "summon_list_3417f56e0ef97035.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_3417f56e0ef97035.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37807,7 +38145,8 @@
       "detail_id": "95002681",
       "art": {
         "banner": "summon_list_3417f56e0ef97035.png",
-        "detail_banner": "generalpu_bn_gacha1_FF10NVPremiumStepup.png",
+        "detail_banner": "summon_list_3417f56e0ef97035.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_3417f56e0ef97035.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37884,7 +38223,8 @@
       "detail_id": "95002691",
       "art": {
         "banner": "summon_list_6841342e17e92458.png",
-        "detail_banner": "generalpu_bn_gacha1_FF10BLJechtAlliedNVSpecialStepup.png",
+        "detail_banner": "summon_list_6841342e17e92458.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_6841342e17e92458.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -37954,7 +38294,8 @@
       "detail_id": "95002721",
       "art": {
         "banner": "summon_list_6841342e17e92458.png",
-        "detail_banner": "generalpu_bn_gacha1_FF10BLJechtAlliedNVSpecialStepup.png",
+        "detail_banner": "summon_list_6841342e17e92458.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_6841342e17e92458.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38031,7 +38372,8 @@
       "detail_id": "95002731",
       "art": {
         "banner": "summon_list_6841342e17e92458.png",
-        "detail_banner": "generalpu_bn_gacha1_FF10BLJechtAlliedNVSpecialStepup.png",
+        "detail_banner": "summon_list_6841342e17e92458.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_6841342e17e92458.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38116,7 +38458,8 @@
       "detail_id": "95002741",
       "art": {
         "banner": "summon_list_38b336b05fda7384.png",
-        "detail_banner": "generalpu_bn_gacha1_FF10YunaAlliedStepup.png",
+        "detail_banner": "summon_list_38b336b05fda7384.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_38b336b05fda7384.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38178,7 +38521,8 @@
       "detail_id": "95002771",
       "art": {
         "banner": "summon_list_38b336b05fda7384.png",
-        "detail_banner": "generalpu_bn_gacha1_FF10YunaAlliedStepup.png",
+        "detail_banner": "summon_list_38b336b05fda7384.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_38b336b05fda7384.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38255,7 +38599,8 @@
       "detail_id": "95002781",
       "art": {
         "banner": "summon_list_38b336b05fda7384.png",
-        "detail_banner": "generalpu_bn_gacha1_FF10YunaAlliedStepup.png",
+        "detail_banner": "summon_list_38b336b05fda7384.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_38b336b05fda7384.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38340,7 +38685,8 @@
       "detail_id": "95002791",
       "art": {
         "banner": "summon_list_a88f1d8a651a5a90.png",
-        "detail_banner": "generalpu_bn_gacha1_FF16CliveAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_a88f1d8a651a5a90.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_a88f1d8a651a5a90.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38406,7 +38752,8 @@
       "detail_id": "95002821",
       "art": {
         "banner": "summon_list_a88f1d8a651a5a90.png",
-        "detail_banner": "generalpu_bn_gacha1_FF16CliveAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_a88f1d8a651a5a90.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_a88f1d8a651a5a90.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38483,7 +38830,8 @@
       "detail_id": "95002831",
       "art": {
         "banner": "summon_list_1c08f09f90f9488d.png",
-        "detail_banner": "generalpu_bn_gacha1_FF16CidNVPremiumStepUpSummon.png",
+        "detail_banner": "summon_list_1c08f09f90f9488d.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_1c08f09f90f9488d.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38542,7 +38890,8 @@
       "detail_id": "95002861",
       "art": {
         "banner": "summon_list_1c08f09f90f9488d.png",
-        "detail_banner": "generalpu_bn_gacha1_FF16CidNVPremiumStepUpSummon.png",
+        "detail_banner": "summon_list_1c08f09f90f9488d.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_1c08f09f90f9488d.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38620,7 +38969,8 @@
       "detail_id": "95002871",
       "art": {
         "banner": "summon_list_9157656bb75f9b09.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEWilhelmAlliedStepup.png",
+        "detail_banner": "summon_list_9157656bb75f9b09.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9157656bb75f9b09.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38682,7 +39032,8 @@
       "detail_id": "95002901",
       "art": {
         "banner": "summon_list_9157656bb75f9b09.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEWilhelmAlliedStepup.png",
+        "detail_banner": "summon_list_9157656bb75f9b09.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9157656bb75f9b09.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38775,7 +39126,8 @@
       "detail_id": "95002911",
       "art": {
         "banner": "summon_list_69c52ffd2b05962e.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEWilhelmAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_69c52ffd2b05962e.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_69c52ffd2b05962e.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38852,7 +39204,8 @@
       "detail_id": "95002921",
       "art": {
         "banner": "summon_list_9500292.png",
-        "detail_banner": "generalpu_bn_gacha1_PEAyaBreaStepup.png",
+        "detail_banner": "summon_list_9500292.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500292.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38892,7 +39245,8 @@
       "detail_id": "95002931",
       "art": {
         "banner": "summon_list_9500293.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEDRocaStepup.png",
+        "detail_banner": "summon_list_9500293.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500293.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -38979,7 +39333,8 @@
       "detail_id": "95002951",
       "art": {
         "banner": "summon_list_9500295.png",
-        "detail_banner": "generalpu_bn_gacha1_FFTRamzaAlliedSpecialStepup.png",
+        "detail_banner": "summon_list_9500295.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500295.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39019,7 +39374,8 @@
       "detail_id": "95002961",
       "art": {
         "banner": "summon_list_9500296.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEGWPBerylAlliedStepup.png",
+        "detail_banner": "summon_list_9500296.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500296.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39059,7 +39415,8 @@
       "detail_id": "95002971",
       "art": {
         "banner": "summon_list_9500297.png",
-        "detail_banner": "generalpu_bn_gacha1_FF15TKNoctisStepup.png",
+        "detail_banner": "summon_list_9500297.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500297.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39099,7 +39456,8 @@
       "detail_id": "95002981",
       "art": {
         "banner": "summon_list_9500298.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEMireiAlliedStepup.png",
+        "detail_banner": "summon_list_9500298.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500298.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39139,7 +39497,8 @@
       "detail_id": "95002991",
       "art": {
         "banner": "summon_list_9500299.png",
-        "detail_banner": "generalpu_bn_gacha1_FFVISetzerStepup.png",
+        "detail_banner": "summon_list_9500299.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500299.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39179,7 +39538,8 @@
       "detail_id": "95003001",
       "art": {
         "banner": "summon_list_9500300.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBERainFinaEsperofRuinStepup.png",
+        "detail_banner": "summon_list_9500300.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500300.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39219,7 +39579,8 @@
       "detail_id": "95003011",
       "art": {
         "banner": "summon_list_9500301.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBESophieStepup.png",
+        "detail_banner": "summon_list_9500301.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500301.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39259,7 +39620,8 @@
       "detail_id": "95003021",
       "art": {
         "banner": "summon_list_9500302.png",
-        "detail_banner": "generalpu_bn_gacha1_XenogearsFeiStepup.png",
+        "detail_banner": "summon_list_9500302.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500302.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39299,7 +39661,8 @@
       "detail_id": "95003031",
       "art": {
         "banner": "summon_list_9500303.png",
-        "detail_banner": "generalpu_bn_gacha1_FF10BLJechtAlliedNVSpecialStepup.png",
+        "detail_banner": "summon_list_9500303.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500303.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39339,7 +39702,8 @@
       "detail_id": "95003041",
       "art": {
         "banner": "summon_list_9500304.png",
-        "detail_banner": "generalpu_bn_gacha1_FF16CliveAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_9500304.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_9500304.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39379,7 +39743,8 @@
       "detail_id": "95003051",
       "art": {
         "banner": "summon_list_8e7a73d633bab4eb.png",
-        "detail_banner": "generalpu_bn_gacha1_FF15TKNoctisStepup.png",
+        "detail_banner": "summon_list_8e7a73d633bab4eb.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_8e7a73d633bab4eb.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39419,7 +39784,8 @@
       "detail_id": "95003061",
       "art": {
         "banner": "summon_list_6a312ab6668fee2d.png",
-        "detail_banner": "generalpu_bn_gacha1_FF15TCKBFPromptoStepup.png",
+        "detail_banner": "summon_list_6a312ab6668fee2d.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_6a312ab6668fee2d.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39459,7 +39825,8 @@
       "detail_id": "95003071",
       "art": {
         "banner": "summon_list_29cc306d9b3778d9.png",
-        "detail_banner": "generalpu_bn_gacha1_FF15KTIgnisPremiumStepup.png",
+        "detail_banner": "summon_list_29cc306d9b3778d9.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_29cc306d9b3778d9.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39499,7 +39866,8 @@
       "detail_id": "95003081",
       "art": {
         "banner": "summon_list_85cd49b65975ba83.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEMireiAlliedStepup.png",
+        "detail_banner": "summon_list_85cd49b65975ba83.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_85cd49b65975ba83.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39539,7 +39907,8 @@
       "detail_id": "95003091",
       "art": {
         "banner": "summon_list_e64459f911a57420.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEMMPhysalisMetzeStepup.png",
+        "detail_banner": "summon_list_e64459f911a57420.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_e64459f911a57420.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39579,7 +39948,8 @@
       "detail_id": "95003101",
       "art": {
         "banner": "summon_list_2c508a9c69643359.png",
-        "detail_banner": "generalpu_bn_gacha1_SoMMSHRandiSHPrimmAlliedNVPremiumStepup.png",
+        "detail_banner": "summon_list_2c508a9c69643359.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_2c508a9c69643359.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39619,7 +39989,8 @@
       "detail_id": "95003111",
       "art": {
         "banner": "summon_list_16853219ac0b4ce4.png",
-        "detail_banner": "generalpu_bn_gacha1_SoMLGMPopoiNVPremiumStepup.png",
+        "detail_banner": "summon_list_16853219ac0b4ce4.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_16853219ac0b4ce4.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39659,7 +40030,8 @@
       "detail_id": "95003121",
       "art": {
         "banner": "summon_list_3f2caa8413d45619.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBESophieStepup.png",
+        "detail_banner": "summon_list_3f2caa8413d45619.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_3f2caa8413d45619.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -39699,7 +40071,8 @@
       "detail_id": "95003131",
       "art": {
         "banner": "summon_list_7946196eeca67dbb.png",
-        "detail_banner": "generalpu_bn_gacha1_FFBEXonAlliedStepup.png",
+        "detail_banner": "summon_list_7946196eeca67dbb.png",
+        "provenance": "data/overlay/en/sd/static_banner/gacha/main/summon_list_7946196eeca67dbb.png (existing wide art for this summon, r54)",
         "anime_file": "gacha_animation",
         "anime_name": "gacha_moogle_rare/anime",
         "img_btn": "gacha_btn_n"
@@ -61990,7 +62363,149 @@
       }
     },
     {"id":"9400900","detail_id":"94009001","type":"box","name":"Plot Waiting in the Snowfield Box Summon","name_override":true,"exe_type":"primary","draws":1,"release":"2024-03-11","season":"season4","region":"jp","tab":"pay","raid_event_id":"4510","raid_currency_id":106324000,"schedule":{"disp_order":940900,"banner_type":0,"window":{"from":"2024-03-11 00:00:00","to":"2099-12-31 23:59:59"}},"art":{"banner":"gacha_20250131_FF2_event_box_reprint_top.png","detail_banner":"gacha_20250131_FF2_event_box_reprint_01.png","anime_file":"gacha_animation","anime_name":"gacha_moogle_rare/anime","img_btn":"gacha_btn_n"},"cost":{"kind":"item","item_id":106324000,"amount":400,"is_coin":true},"box_base_id":981451,"img_btn_primary":"gacha_btns_gold_1","_list_permanent":false,"_list_only":true,"preview_units":[],"boxes":[[],[],[],[]],"_list_unit_name":""},
-    {"id":"9400768","detail_id":"94007681","type":"normal","name":"Plot Waiting in the Snowfield Guaranteed NV Ticket Summon","name_override":true,"exe_type":"primary","draws":1,"release":"2025-10-01","season":"season5","region":"jp","tab":"free","schedule":{"disp_order":400768,"banner_type":0,"window":{"from":"2025-10-01 00:00:00","to":"2099-12-31 23:59:59"}},"art":{"banner":"gacha_20250131_reprintevent_NVticket_top.png","detail_banner":"gacha_20250131_reprintevent_NVticket_top.png","anime_file":"gacha_animation","anime_name":"gacha_moogle_rare/anime","img_btn":"gacha_btn_r_ticket"},"cost":{"kind":"item","amount":1,"item_id":106234180,"is_coin":false},"img_btn_primary":"gacha_btn_r_ticket","_list_permanent":false,"_list_only":true,"preview_units":[]}
+    {"id":"9400768","detail_id":"94007681","type":"normal","name":"Plot Waiting in the Snowfield Guaranteed NV Ticket Summon","name_override":true,"exe_type":"primary","draws":1,"release":"2025-10-01","season":"season5","region":"jp","tab":"free","schedule":{"disp_order":400768,"banner_type":0,"window":{"from":"2025-10-01 00:00:00","to":"2099-12-31 23:59:59"}},"art":{"banner":"gacha_20250131_reprintevent_NVticket_top.png","detail_banner":"gacha_20250131_reprintevent_NVticket_top.png","anime_file":"gacha_animation","anime_name":"gacha_moogle_rare/anime","img_btn":"gacha_btn_r_ticket"},"cost":{"kind":"item","amount":1,"item_id":106234180,"is_coin":false},"img_btn_primary":"gacha_btn_r_ticket","_list_permanent":false,"_list_only":true,"preview_units":[]},
+    {
+      "tab": "limited",
+      "release": "2022-02-10",
+      "art": {
+        "banner": "Gacha-Grahf.png",
+        "detail_banner": "Gacha-Grahf.png",
+        "anime_file": "gacha_animation",
+        "anime_name": "gacha_moogle_normal/anime",
+        "img_btn": "gacha_btn_r_multi"
+      },
+      "schedule": {
+        "disp_order": 9100377,
+        "banner_type": 0,
+        "window": {
+          "from": "2026-01-01 00:00:00",
+          "to": "2030-12-31 23:59:59"
+        }
+      },
+      "id": "9100377",
+      "name": "Id Step-Up Summon",
+      "name_override": true,
+      "type": "step",
+      "detail_id": "91003771",
+      "cost": {
+        "kind": "lapis",
+        "amount": 4500
+      },
+      "draws": 11,
+      "exe_type": "primary",
+      "unified_under": "9100337",
+      "preview_units": [
+        "331001007"
+      ],
+      "lap_limit": 6,
+      "provenance": "https://www.reddit.com/r/FFBraveExvius/comments/sozzyk/ https://www.reddit.com/r/FFBraveExvius/comments/snhnos/ https://www.reddit.com/r/FFBraveExvius/comments/souez5/ logs/reference/summons/summon-rate-history-wiki.json, single featured NV at 1% and 2% other NV. Per-unit shares from 9100337.",
+      "steps": [
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 4500
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 4500
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 4500
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "free"
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_free"
+        }
+      ],
+      "_list_only": true,
+      "_list_permanent": false
+    },
+    {
+      "tab": "limited",
+      "release": "2022-02-10",
+      "art": {
+        "banner": "Gacha-Grahf.png",
+        "detail_banner": "Gacha-Grahf.png",
+        "anime_file": "gacha_animation",
+        "anime_name": "gacha_moogle_normal/anime",
+        "img_btn": "gacha_btn_r_multi"
+      },
+      "schedule": {
+        "disp_order": 9100378,
+        "banner_type": 0,
+        "window": {
+          "from": "2026-01-01 00:00:00",
+          "to": "2030-12-31 23:59:59"
+        }
+      },
+      "id": "9100378",
+      "name": "Grahf Step-Up Summon",
+      "name_override": true,
+      "type": "step",
+      "detail_id": "91003781",
+      "cost": {
+        "kind": "lapis",
+        "amount": 4500
+      },
+      "draws": 11,
+      "exe_type": "primary",
+      "unified_under": "9100337",
+      "preview_units": [
+        "331001107"
+      ],
+      "lap_limit": 6,
+      "provenance": "https://www.reddit.com/r/FFBraveExvius/comments/sozzyk/ https://www.reddit.com/r/FFBraveExvius/comments/snhnos/ https://www.reddit.com/r/FFBraveExvius/comments/souez5/ logs/reference/summons/summon-rate-history-wiki.json, single featured NV at 1% and 2% other NV. Per-unit shares from 9100337.",
+      "steps": [
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 4500
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 4500
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "lapis",
+            "amount": 4500
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_multi"
+        },
+        {
+          "cost": {
+            "kind": "free"
+          },
+          "draws": 11,
+          "img_btn": "gacha_btn_r_free"
+        }
+      ],
+      "_list_only": true,
+      "_list_permanent": false
+    }
   ],
   "groups": [
     {
@@ -63107,19 +63622,19 @@
       "group": "collaborations",
       "release": "2024-01-11"
     },
-    "20:872000012": {
+    "20:250031000": {
       "group": "collaborations",
       "release": "2024-01-11"
     },
-    "20:872000014": {
+    "20:250031200": {
       "group": "collaborations",
       "release": "2024-01-11"
     },
-    "20:872000015": {
+    "20:250031300": {
       "group": "collaborations",
       "release": "2024-01-19"
     },
-    "20:872000016": {
+    "20:250031400": {
       "group": "collaborations",
       "release": "2024-01-19"
     },

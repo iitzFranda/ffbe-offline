@@ -7506,8 +7506,9 @@
         {
           "price": 8,
           "limit": 1,
-          "reward": "20:250036200:50",
-          "label": "Revenge of the Lost Kingdom Ibara Fragment x50"
+          "reward": "20:310001030:50",
+          "provenance": "JP EOS F_ITEM_MST 250036200, Exvius F_NV_EX_CLASS_UP_MST 401014407",
+          "label": "Blade of Vengeance Ibara Fragment x50"
         },
         {
           "price": 8,

@@ -25,6 +25,15 @@ public final class SaveSlots {
 
     // Preserve the native entry points while ranked raids are disabled in this fork.
     public static String raidMatchId() { return UUID.randomUUID().toString(); }
+    public static String raidRunLabel() { return ""; }
+    public static boolean raidSubmitRun() { return false; }
+    public static boolean raidSubmitted(String id) { return false; }
+    public static String raidGift(String user) { return ""; }
+    public static String raidClaimState() { return ""; }
+    public static boolean raidClaimReward() { return false; }
+    public static boolean raidRefresh() { return false; }
+    public static String raidRefreshResult() { return ""; }
+    public static String raidBattleReplay(String battle) { return ""; }
     public static String raidDeviceMetadata() { return "{}"; }
     public static String raidBoard(String user) { return ""; }
     public static boolean raidUpload(String matches) { return false; }

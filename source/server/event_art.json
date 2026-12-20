@@ -12445,6 +12445,42 @@
       "vortex_category": "event",
       "archive_ready": true
     },
+    "921": {
+      "name": "Halloween Castle Inner Chamber",
+      "canonical_name": "Halloween Castle Inner Chamber",
+      "filename": "event_921.png",
+      "source_file": "data/cpk_extract/en/area/Ver461_spdungeon1/global_spd_bn_list_00023.png",
+      "source_sha256": "9260c923128cbe9794ccee1bccdccb67ffdf936cff32657e8c7a4fb14162b46e",
+      "native_cpk": "en/sd/area/Ver461_spdungeon1.cpk",
+      "source_package": "repository snapshots/ffbe_gl_contentserver_archive/FFBE_GL/d3syu63yncawjw.cloudfront.net/lapis-static-prod/dlc_assets_prod/en/sd/area/Ver461_spdungeon1.cpk",
+      "member": "global_spd_bn_list_00023.png",
+      "size": [
+        640,
+        240
+      ],
+      "source_evidence": {
+        "selected_original_icon_id": "9000026",
+        "selected_original_icon_label": "Halloween Castle Inner Chamber",
+        "selected_original_icon_filename": "global_spd_bn_list_00023.png",
+        "binding": "Original dungeon 92100 icon in F_DUNGEON_MST and F_ICON_MST."
+      },
+      "runtime_file": "data/overlay/en/sd/area/event_921.png",
+      "runtime_sha256": "9260c923128cbe9794ccee1bccdccb67ffdf936cff32657e8c7a4fb14162b46e",
+      "conversion": "Whole original English PNG bytes retained. No pixel, dimension, text or aspect changes.",
+      "source_size": [
+        640,
+        240
+      ],
+      "archive_alias": "Return to the Halloween Castle",
+      "source_page": "https://exvius.fandom.com/wiki/Return_to_the_Halloween_Castle",
+      "banner_title": "File:Banner-Inner Chamber.png",
+      "release": "2017-10-20",
+      "release_source_page": null,
+      "vortex_tab": 0,
+      "vortex_category": "event",
+      "archive_ready": true,
+      "provenance": "approved_offline_adaptation 2026-12-14. https://exvius.fandom.com/wiki/Return_to_the_Halloween_Castle (revision 277583). F_DUNGEON_MST 92100, F_ICON_MST 9000026 and F_MISSION_MST 9210001/9210002. INT and ELT only."
+    },
     "919": {
       "name": "Halloween Castle Dungeon",
       "canonical_name": "Halloween Castle Dungeon",
@@ -28024,6 +28060,13 @@
       "original_image": "",
       "source_page": "https://exvius.fandom.com/wiki/The_Misty_Bamboo_Forest",
       "fallback": "Same campaign original English artwork with the original English stage caption."
+    },
+    "92100": {
+      "name": "Halloween Castle Inner Chamber",
+      "filename": "event_921.png",
+      "original_image": "",
+      "source_page": "https://exvius.fandom.com/wiki/Return_to_the_Halloween_Castle",
+      "provenance": "approved_offline_adaptation 2026-12-14. https://exvius.fandom.com/wiki/Return_to_the_Halloween_Castle (revision 277583). F_DUNGEON_MST 92100, F_ICON_MST 9000026 and F_MISSION_MST 9210001/9210002. INT and ELT only."
     },
     "91900": {
       "name": "Halloween Castle Dungeon",
