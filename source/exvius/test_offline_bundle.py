@@ -110,6 +110,35 @@ class BundleTest(unittest.TestCase):
             bundle.build(self.root, self.output, 54, self.packs)
         self.assertEqual(self.output.read_bytes(), b'previous build')
 
+    def test_reuse_earlier_archive_without_unpacking_or_downloading(self):
+        previous = self.root / 'old.zip'
+        bundle.build(self.root, previous, 50, self.packs[:1])
+        (self.root / 'data-001.zip').unlink()
+        bundle.build(self.root, self.output, 54, self.packs, reuse=previous)
+        bundle.verify(self.output, 54, self.packs)
+        self.run_reader()
+        self.assertFalse((self.root / 'data-001.zip').exists())
+        with self.assertRaises(ValueError):
+            bundle.build(self.root, previous, 54, self.packs, reuse=previous)
+        bundle.verify(previous, 50, self.packs[:1])
+
+    def test_reuse_checks_new_manifest_and_preserves_previous_output(self):
+        previous = self.root / 'old.zip'
+        bundle.build(self.root, previous, 50, self.packs[:1])
+        (self.root / 'data-001.zip').unlink()
+        self.packs[0]['sha256'] = '0' * 64
+        self.output.write_bytes(b'good output')
+        with self.assertRaisesRegex(ValueError, 'SHA-256'):
+            bundle.build(self.root, self.output, 54, self.packs, reuse=previous)
+        self.assertEqual(self.output.read_bytes(), b'good output')
+
+    def test_reject_unexpected_reusable_entry(self):
+        previous = self.root / 'old.zip'
+        with zipfile.ZipFile(previous, 'w') as z:
+            z.writestr('r54/../campaign.json', b'not a pack')
+        with self.assertRaises(ValueError):
+            bundle.build(self.root, self.output, 54, self.packs, reuse=previous)
+
     def test_reject_wrong_revision_and_unsafe_producer_inputs(self):
         bundle.build(self.root, self.output, 50, self.packs)
         self.run_reader(ok=False)
