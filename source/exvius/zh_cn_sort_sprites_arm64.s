@@ -170,12 +170,31 @@ movz w11, #0x6572 // "resu"
 movk w11, #0x7573, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
+movz w11, #0x6572 // "remo"
+movk w11, #0x6f6d, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6573 // "sear"
+movk w11, #0x7261, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x6172 // "rank"
 movk w11, #0x6b6e, lsl #16
 cmp w12, w11
 b.eq search_ui_frames
 cmp x9, #8
 b.lo stock_sort_frame
+movz w11, #0x6f63 // "comm"
+movk w11, #0x6d6d, lsl #16
+cmp w12, w11
+b.ne check_unit_quest_key
+ldr w12, [x10, #4]
+movz w11, #0x6e6f // "onR_"
+movk w11, #0x5f52, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+b stock_sort_frame
+check_unit_quest_key:
 movz w11, #0x7571 // "ques"
 movk w11, #0x7365, lsl #16
 cmp w12, w11
@@ -189,6 +208,38 @@ movk w11, #0x7469, lsl #16
 cmp w12, w11
 b.ne stock_sort_frame
 ldr w12, [x10, #4]
+movz w11, #0x625f // "_bs_"
+movk w11, #0x5f73, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6c5f // "_lab"
+movk w11, #0x6261, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6c5f // "_lea"
+movk w11, #0x6165, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6c5f // "_lat"
+movk w11, #0x7461, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x695f // "_ite"
+movk w11, #0x6574, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x725f // "_rat"
+movk w11, #0x7461, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x725f // "_rar"
+movk w11, #0x7261, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x775f // "_wav"
+movk w11, #0x7661, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 movz w11, #0x6c5f // "_lvu"
 movk w11, #0x7576, lsl #16
 cmp w12, w11

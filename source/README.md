@@ -40,6 +40,34 @@ Merge upstream into an integration branch and review the release manifests, Andr
 
 For v0.2.11 (r54), put the upstream APK outside the repository and pass it as the first build argument. The builder checks the APK and library hashes, includes the fork’s pinned data manifest, removes ranked raid networking and rebuilds the save bridge with local-only methods. Supply the reviewed story archive with `--story-column 8` and the matching bilingual battle DAT with `--battle-patch`. The r51–r54 packs leave the r50 battle table and previously translated story paths unchanged. Sign with the same preview key to support updates over existing preview installs. Historical builds v0.2.7 and v0.1.93 use r50 and r39 manifests from Git history.
 
+### Unit and inventory localization on r54
+
+The expanded Simplified Chinese build uses three local outputs from the sibling
+`FFBE_localization` repository. Follow its `docs/zh-cn-options.md` instructions
+for r54. From the fork root in PowerShell, point `$unitOut` to the output
+directory and pass these arguments alongside the existing r54 options,
+navigation, story, speaker, battle and quest inputs.
+
+```powershell
+--unit-ui "$unitOut/unit-ui.json" `
+--mst-text "$unitOut/mst-text.json" `
+--ui-sprites "$unitOut/unit-captions.zip"
+```
+
+The master index includes localized names, descriptions and parameterized
+skill effects. The renderer preserves the game's numerical values and control
+tags. The sprite archive includes both languages, the button states used by
+unit details and the original tutorial diagrams with translated labels.
+Unknown keys and frames use the stock resources. The language picker remains
+available. No new game data download is required on an existing r54 install.
+
+Run `python -m unittest discover -s source/exvius -p test_zh_cn_preview.py`
+to check the builder. On a test device, open a unit from the party, inspect
+equipment, hold a skill for details, open the maximum stats preview and return.
+Repeat after switching to English. Keep both the APK and its local inputs
+outside Git. The published r54 APK remains a separate release until rebuilt
+and published with a higher version code.
+
 ### Offline resource bundles
 
 Use Python 3.10+ from the repository root. Original ZIPs and output bundles stay outside Git. The following PowerShell commands use the filenames in the release URLs. Omit `--download` when all originals are already present. Only missing packs are fetched with curl. A failed download can resume from its `.zip.part` file.

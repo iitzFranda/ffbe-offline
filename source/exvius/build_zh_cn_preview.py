@@ -207,6 +207,24 @@ FOOTER_SPRITE_SITES = (
     0x02094ce0, 0x02094d10,  # Friends.
 )
 SUMMON_TAB_FRAME_SITES = (0x02123d20, 0x02123d58, 0x02123d78, 0x02123da8, 0x02123de4, 0x02123e04)
+# These scenes share the unit catalogue but also render dynamic artwork.
+# Only redirect the two text getters here, leaving frames and layouts alone.
+UNIT_TEXT_RANGES = (
+    (0x01a8c840, 0x01a9a5fc),  # Ability targets, effects and vocabulary.
+    (0x01aac030, 0x01ab03a0),  # Equipment properties and restrictions.
+    (0x01abf4fc, 0x01ac02c8),  # Exclusive ability owners.
+    (0x020a1d14, 0x020bd8bc),  # Crafting ingredients and equipment recipes.
+    (0x021fabbc, 0x0222e620),  # Inventory, item use, equipment and filters.
+    (0x022d2e68, 0x022dd7e8),  # Recipe, ability and item guides.
+    (0x022ea8e0, 0x022ec470),  # Unit guide detail.
+    (0x02529cac, 0x0253807c),  # Skill details and related ability list.
+    (0x025574a0, 0x02558980),  # Enhanced and latent skill descriptions.
+    (0x025c0174, 0x02612e70),  # Unit details, copy, compare and unequip dialogs.
+    (0x02618044, 0x02687fd0),  # Awakening, EX bonuses, trust rewards and fusion.
+    (0x0268dd20, 0x026ece0c),  # Unit lists, skills, bulk fusion and reserves.
+    (0x026f5cb8, 0x0271ae74),  # Vision card details, equipment and enhancement.
+)
+UNIT_TEXT_TARGETS = {GAME_SCENE_GET_TEXT: 'options_get_text', TEXT_MANAGER_GET_TEXT: 'options_text_manager'}
 UNIT_UI_CODE_RANGES = (
     (0x019cdbfc, 0x019ce4f8),  # Active unit sort criterion.
     (0x019d5218, 0x019d5558),  # Friend activity time display.
@@ -390,16 +408,28 @@ def byte_directive(data):
                      for start in range(0, len(data), 24))
 
 
-def read_catalog(path, max_bytes=1024):
+EFFECT_TEMPLATE = re.compile(
+    r'MST_(?:(?:AREA_)?PROCESS_(?:PASSIVE_)?TYPE_EXPLAIN_LONG_\d+|DESCRIPTION_FORMAT_[12](?:,\d+)+)')
+FIELD_EFFECT = re.compile(r'FIELD_EFFECT_EXPLAIN_(?:LONG|SHORT)_\d+')
+
+
+def read_catalog(path, max_bytes=1024, *, master=False):
     if path is None:
         return {}
     text = json.loads(path.read_text(encoding='utf-8'))
     if not isinstance(text, dict) or not text:
         raise ValueError(f'The UI catalog must be a nonempty JSON object: {path}')
     for key, value in text.items():
-        if not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_. -]{0,95}', key):
+        # Commas in the engine's composite effect keys separate numeric operation IDs.
+        template = master and EFFECT_TEMPLATE.fullmatch(key)
+        if len(key) > 96 or (not template and not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_. -]{0,95}', key)):
             raise ValueError(f'Invalid UI text key: {key}')
-        if not isinstance(value, str) or not value or '\0' in value or len(value.encode('utf-8')) > max_bytes:
+        if master and not (key.startswith('MST_') or FIELD_EFFECT.fullmatch(key)):
+            raise ValueError(f'Invalid master text key: {key}')
+        # Templates can include thousands of conditional tags. The catalog stores
+        # lengths in unsigned halfwords; ordinary labels keep their tighter limit.
+        limit = 0xffff if template else max_bytes
+        if not isinstance(value, str) or not value or '\0' in value or len(value.encode('utf-8')) > limit:
             raise ValueError(f'Invalid UI text value for {key}')
     notice = text.get('LANGUAGE_NOTICE')
     if notice is not None and (notice.count('%s') != 1 or '%' in notice.replace('%s', '')
@@ -451,12 +481,62 @@ def ui_call_sites(library, segments, ranges, targets):
                 yield address, file_start + offset * 4, targets[target]
 
 
+# Additional English-frame labels rendered by build_unit_captions.py.
+# Keep this separate from the older CN-atlas pairs and accept only reviewed controls.
+UNIT_CAPTION_FRAME = re.compile(
+    r'(?:search_bar|remove_(?:long|mini)2?|unit_leaderskillbg'
+    r'|commonR_btnDiamondM_(?:maxStatus|braveShift)-off'
+    r'|gacha_btn_(?:bs|raritymax_info)_(?:normal|on)|unit_bs_button[12]'
+    r'|unit_magic_lv|unit_raritystar_nv(?:plus)?2?'
+    r'|sort_label_(?:JumpDamageUp|MythicalBeastDamageUp)_l[12]'
+    r'|miniButton_(?:label_release|long_label_SLBbuff)'
+    r'|minibutton_label_(?:list|otherparts|warehouse)'
+    r'|middlebutton_label_(?:buy|check|exchange|increase|latent|purchase|recovery|reset|unit)'
+    r'|minibutton_label_(?:basechange|batchselection|bulkselection|cancellation|deckriset|evo_ex_reward'
+    r'|evodetail|itemfull|latentdetail|lvmax|materialclear|party_batchselection|powerupdetail|preemption'
+    r'|rating_(?:attack|endurance|normal|summon)|recommend|samename|(?:send|takeout)_warehouse'
+    r'|toevo(?:_ex|_nv)?|toggleview|topowerup|unittransform)'
+    r'|middlebutton_label_(?:acquisition|alluniteqp_remove|classup|conversion|exevo|fragmentconvert'
+    r'|gimmicklist|item|nvmenu|owneqp_remove|partyuniteqp_(?:except_)?remove|powerup_awake'
+    r'|powerup_braveability|rating_(?:attack|endurance|normal|summon)|skill_details|transform|union'
+    r'|unlock|upgrade|useitem|uselapis)'
+    r'|middlebutton_s_label_(?:display_switch|equipcopy|equipfav|remove_all|strongest)'
+    r'|largebutton_label_(?:equip|strengthen|vcstrengthen|visioncardlist|visioncardpowerup)'
+    r'|largebutton_slim_label_(?:abilitycrystallist|craft|equiplist|itemlist|materiallist|visioncardlist)'
+    r'|unit_chara_label_(?:activeskill2?|leaderskill2?|lv2|lv_red|nolatent|unitfix|used)'
+    r'|unit_item(?:-noUnit)?_label_have|unit_latentdetail_label_[1-4]'
+    r'|unit_label_(?:activeskill|drop_bonus|ep_bonus|exlv_reset|leaderskill2?|ls|status_bonus|unique)'
+    r'|unit_rating_label_(?:beaststup|lbpower)|unit_wave_button_label_[123]editing'
+    r'|unit_status_button_label_(?:chara|magic|special)'
+    r'|unit_status_label_(?:base(?:-exlv)?|damage_correction|dh|dhtdh|eqstats|esper|exlv|hit_correction'
+    r'|lv_red|magic_avoid|physics_avoid|stats|tdh|tdw|visions)'
+    r'|unit_tab_(?:awakenableabilities|awakening|gilchange|latentabilities'
+    r'|(?:classupprism|fragment|nvcoin|trustcoin)_transform)_[12])\.png'
+)
+
+
+# The reader uses a 32-bit count and relative offsets. Bound both record count
+# and uncompressed size, since a tutorial page alone costs nearly 4 MiB for
+# the pair of languages.
+MAX_UI_FRAMES = 2048
+MAX_UI_SPRITE_BYTES = 512 * 1024 * 1024
+
+
 def pack_sort_sprites(path):
     if path is None:
         return b''
     # Pixel rectangle, atlas size, payload offsets, then last uploaded GPU texture and locale.
     record = struct.Struct('<4f2H5IQ')
-    large_frame_sizes = {'unit_resistbg.png': (640, 232), 'unit_resistbg_s.png': (640, 156),
+    fixed_frame_sizes = {'unit_resistbg.png': (640, 232), 'unit_resistbg_s.png': (640, 156),
+                         'commonR_btnDiamondM_maxStatus-off.png': (112, 112),
+                         'commonR_btnDiamondM_braveShift-off.png': (112, 112),
+                         'unit_magic_lv.png': (28, 20),
+                         **{f'gacha_btn_bs_{state}.png': (84, 78) for state in ('normal', 'on')},
+                         **{f'gacha_btn_raritymax_info_{state}.png': (72, 78) for state in ('normal', 'on')},
+                         'unit_bs_button1.png': (112, 88), 'unit_bs_button2.png': (112, 88),
+                         'unit_raritystar_nv.png': (114, 32), 'unit_raritystar_nv2.png': (114, 48),
+                         'unit_raritystar_nvplus.png': (128, 32), 'unit_raritystar_nvplus2.png': (128, 48),
+                         'search_bar.png': (640, 28), 'unit_leaderskillbg.png': (640, 92),
                          'quest_result_animation.png': (943, 510), 'battle_animation.png': (880, 496),
                          'battle_chain_animation.png': (466, 736), 'title_animation.png': (523, 87),
                          'mission_clear_telop.png': (639, 96), 'mission_clearwindow_top.png': (569, 96),
@@ -471,12 +551,14 @@ def pack_sort_sprites(path):
                             for label in ('attendancerule', 'reward', 'specialrule', 'unitbonusrule')}}
     tutorial_page = re.compile(
         r'(?:tuto(?:(?:9000|28000)_[1-3]|(?:6000|8000|12000|19000)_1|(?:18000|20000)_[12])'
+        r'|global_unittypes_tuto1000_1|tuto(?:4000_[1-7]|5000_[1-3]|6600_[1-4]'
+        r'|7000_[1-6]|(?:32000|36000|37400)_[1-3]|34000_[12]|35000_(?:[1-9]|1[01])|37200_1|37300_[1-4])'
         r'|global_expd_tuto(?:2000_[1-3]|[345]000_[12]))\.png'
     )
     with zipfile.ZipFile(path) as bundle:
         frames = json.loads(bundle.read('frames.json'))
-        if not isinstance(frames, dict) or not 1 <= len(frames) <= 1024:
-            raise ValueError('Expected between 1 and 1024 UI frames')
+        if not isinstance(frames, dict) or not 1 <= len(frames) <= MAX_UI_FRAMES:
+            raise ValueError(f'Expected between 1 and {MAX_UI_FRAMES} UI frames')
         table = bytearray(struct.pack('<II', len(frames), 0))
         payload_base = len(table) + len(frames) * record.size
         pixels = bytearray()
@@ -542,7 +624,7 @@ def pack_sort_sprites(path):
                                 r'|mogmeter_(?:info|num|tap)'
                                 r'|largebutton_label_(?:commentedit|changename|setemblem)'
                                 r'|largebutton_label_inc_(?:unit|friend|item|material|equip|ability)capa'
-                                r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery)'
+                                r'|largebutton_label_dic_(?:item|material|equip|ability|recipe|unit|monster|summon|gallery|visioncard)'
                                 r'|minibutton_label_(?:sortfilter|filtering|selectall|selectclear|leaderchange|close'
                                 r'|cancel|load|save|mail_getall'
                                 r'|select(?:multi|single)(?:_s)?'
@@ -563,11 +645,12 @@ def pack_sort_sprites(path):
                                 r'|res_spd_title|quest(?:_result)?_animation|battle_animation(?:_ext2)?|battle_chain_animation'
                                 r'|title_animation|common_animation|rankingbattle_animation|equipgrow_animation|loading_txt'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
-                                r'|event_skip(?:button[12])?|event_pause-08)\.png', name) and not is_tutorial_page:
+                                r'|event_skip(?:button[12])?|event_pause-08)\.png', name) \
+                    and not is_tutorial_page and not UNIT_CAPTION_FRAME.fullmatch(name):
                 raise ValueError(f'Unsupported UI frame: {name}')
             left, top, width, height = frame['rect']
             atlas_width, atlas_height = frame['atlas']
-            expected_size = (640, 755) if is_tutorial_page else large_frame_sizes.get(name)
+            expected_size = (640, 755) if is_tutorial_page else fixed_frame_sizes.get(name)
             valid_size = (width, height) == expected_size if expected_size else 0 < width <= 512 and 0 < height <= 512
             if not (valid_size and 0 <= left and 0 <= top
                     and left + width <= atlas_width <= 4096 and top + height <= atlas_height <= 4096
@@ -576,6 +659,8 @@ def pack_sort_sprites(path):
             name_offset = payload_base + len(pixels)
             pixels.extend(name.encode('ascii') + b'\0')
             english_offset = payload_base + len(pixels)
+            if english_offset + width * height * 8 > MAX_UI_SPRITE_BYTES:
+                raise ValueError('UI frame catalog exceeds uncompressed size limit')
             for locale in ('en', 'cn'):
                 member = f'{locale}/{name}.rgba'
                 if bundle.getinfo(member).file_size != width * height * 4:
@@ -803,7 +888,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
 
     if text:
         ui_entries = {name: patch_virtual + index * 4 for index, name in enumerate(entry_labels, start=len(entries))}
-        targets = {GAME_SCENE_GET_TEXT: 'options_get_text', TEXT_MANAGER_GET_TEXT: 'options_text_manager',
+        targets = {**UNIT_TEXT_TARGETS,
                    GAME_SPRITE_FROM_FRAME: 'options_sprite',
                    LAYOUT_SPRITE_FROM_FRAME: 'options_batch_frame', LAYOUT_SPRITE_FROM_NAME: 'options_batch_named'}
         ranges = OPTIONS_CODE_RANGES if options_text else ()
@@ -814,6 +899,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         for address, offset, name in ui_call_sites(original, text_segments, ranges, targets):
             patched[offset:offset + 4] = assemble(assembler, f'bl #{ui_entries[name]:#x}', address)
         if unit_ui:
+            for address, offset, name in ui_call_sites(patched, text_segments, UNIT_TEXT_RANGES, UNIT_TEXT_TARGETS):
+                patched[offset:offset + 4] = assemble(assembler, f'bl #{ui_entries[name]:#x}', address)
             layout_target = {0x013621c0: 'unit_layout_caption'}
             for address, offset, name in ui_call_sites(original, text_segments, UNIT_UI_CODE_RANGES, layout_target):
                 patched[offset:offset + 4] = assemble(assembler, f'bl #{ui_entries[name]:#x}', address)
@@ -826,7 +913,6 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             specific_sites.append((0x0220ed50, 'bl', 0x0137bc70, 'inventory_refresh_caption'))
             specific_sites.extend((address, 'bl', GAME_SCENE_GET_TEXT, 'options_get_text')
                                   for address in (0x020302ec, 0x02030758))
-            specific_sites.append((0x01ab039c, 'bl', TEXT_MANAGER_GET_TEXT, 'options_text_manager'))
         if options_text:
             specific_sites.extend((
                 (0x0233e9c8, 'b', LAYOUT_SPRITE_FROM_NAME, 'options_batch_named'),
@@ -1085,11 +1171,9 @@ def build_apk(args):
     options_text = read_catalog(args.options_text)
     navigation_text = read_catalog(args.navigation_text)
     npc_names = read_catalog(args.npc_names)
-    mst_text = read_catalog(args.mst_text, max_bytes=8192)
+    mst_text = read_catalog(args.mst_text, max_bytes=8192, master=True)
     unit_ui = read_catalog(args.unit_ui)
     sort_sprites = pack_sort_sprites(args.sort_sprites)
-    if any(not name.startswith('MST_') for name in mst_text):
-        raise ValueError('The master text catalogue can only contain MST keys')
     if any(not re.fullmatch(r'MST_NPC_NAME_[0-9]+', name) for name in npc_names):
         raise ValueError('The dialogue NPC catalogue can only contain NPC name keys')
     zipalign = args.build_tools / ('zipalign.exe' if os.name == 'nt' else 'zipalign')

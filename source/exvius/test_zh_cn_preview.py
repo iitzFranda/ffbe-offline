@@ -1,12 +1,42 @@
+import json
+from pathlib import Path
+import tempfile
 import unittest
+from unittest.mock import patch
+import zipfile
 
 from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 
-from build_zh_cn_preview import (RELEASE_CERT_SHA256, assemble, assemble_block,
-                                 check_release_signer, standalone_identity)
+from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MAX_UI_FRAMES,
+                                 RELEASE_CERT_SHA256, TEXT_MANAGER_GET_TEXT,
+                                 UNIT_TEXT_RANGES, UNIT_TEXT_TARGETS, assemble,
+                                 assemble_block, check_release_signer, pack_sort_sprites, read_catalog, standalone_identity,
+                                 ui_call_sites)
 
 
 class SeparateInstallTests(unittest.TestCase):
+    def test_master_template_keys_and_unsigned_lengths(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'master.json'
+
+            def read(key, text, master=True):
+                path.write_text(json.dumps({key: text}), encoding='utf-8')
+                return read_catalog(path, 8192, master=master)
+
+            composite = 'MST_DESCRIPTION_FORMAT_1,13,69,22'
+            self.assertEqual(read(composite, '甲' * 21845)[composite], '甲' * 21845)
+            self.assertEqual(read('FIELD_EFFECT_EXPLAIN_LONG_12', '火'), {'FIELD_EFFECT_EXPLAIN_LONG_12': '火'})
+            for key in ('FIELD_UNRELATED_12', 'UI_NAME', 'MST_NAME_1,2', 'MST_DESCRIPTION_FORMAT_1,',
+                        'MST_DESCRIPTION_FORMAT_1,1,other', 'MST_DESCRIPTION_FORMAT_1,1' + ',2' * 50):
+                with self.assertRaises(ValueError):
+                    read(key, '火')
+            with self.assertRaises(ValueError):
+                read(composite, '火', master=False)
+            with self.assertRaises(ValueError):
+                read(composite, '甲' * 21846)
+            with self.assertRaises(ValueError):
+                read('MST_UNIT_NAME_1', '甲' * 2731)
+
     def test_package_authorities_and_launcher_are_isolated(self):
         package = 'com.exvius.offline.test'
         fields = [package + suffix for suffix in ('', '.androidx-startup', '.fileprovider',
@@ -44,7 +74,75 @@ class SeparateInstallTests(unittest.TestCase):
             standalone_identity('AndroidManifest.xml', b'other')
 
 
+class UnitFrameTests(unittest.TestCase):
+    def pack(self, key, width, height):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "unit.zip"
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("frames.json", json.dumps({key: {"rect": [0, 0, width, height],
+                                                           "atlas": [2048, 2048]}}))
+                for language, rgba in (("en", b"\x01"), ("cn", b"\x02")):
+                    z.writestr(f"{language}/{key}.rgba", rgba * (width * height * 4))
+            return pack_sort_sprites(path)
+
+    def test_equipment_and_skill_frames_keep_both_languages(self):
+        for key, width, height in (("search_bar.png", 640, 28), ("unit_leaderskillbg.png", 640, 92),
+                                   ("minibutton_label_party_batchselection.png", 128, 24),
+                                   ("unit_status_label_physics_avoid.png", 92, 20)):
+            n = width * height * 4
+            self.assertTrue(self.pack(key, width, height).endswith(b"\x01" * n + b"\x02" * n))
+
+    def test_unreviewed_and_resized_large_frames_are_rejected(self):
+        for key in ("unit_leaderskillbg.png", "search_bar.png", "unit_label_new.png",
+                    "commonR_btnDiamondM_other-off.png", "unit_magic_lv.png",
+                    "unit_raritystar_nvplus2.png", "tuto35000_12.png"):
+            with self.assertRaises(ValueError):
+                self.pack(key, 32, 32)
+
+    def test_both_preview_buttons_and_pressed_states_have_distinct_sizes(self):
+        for key, width, height in (("commonR_btnDiamondM_maxStatus-off.png", 112, 112),
+                                   ("gacha_btn_raritymax_info_normal.png", 72, 78),
+                                   ("gacha_btn_raritymax_info_on.png", 72, 78),
+                                   ("gacha_btn_bs_normal.png", 84, 78),
+                                   ("gacha_btn_bs_on.png", 84, 78),
+                                   ("unit_bs_button1.png", 112, 88), ("unit_bs_button2.png", 112, 88)):
+            self.assertEqual(self.pack(key, width, height)[:4], (1).to_bytes(4, "little"))
+            with self.assertRaises(ValueError):
+                self.pack(key, width - 1, height)
+
+    def test_expanded_catalog_keeps_count_and_payload_limits(self):
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "catalog.zip"
+            frames = {f"sort_test_{i}.png": {"rect": [0, 0, 1, 1], "atlas": [1, 1]}
+                      for i in range(1026)}
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("frames.json", json.dumps(frames))
+                for name in frames:
+                    for locale in ("en", "cn"):
+                        z.writestr(f"{locale}/{name}.rgba", bytes(4))
+            self.assertEqual(int.from_bytes(pack_sort_sprites(path)[:4], "little"), 1026)
+            with patch("build_zh_cn_preview.MAX_UI_SPRITE_BYTES", 1026 * 48 + 10):
+                with self.assertRaisesRegex(ValueError, "size limit"):
+                    pack_sort_sprites(path)
+            with zipfile.ZipFile(path, "w") as z:
+                z.writestr("frames.json", json.dumps(dict.fromkeys(range(MAX_UI_FRAMES + 1))))
+            with self.assertRaisesRegex(ValueError, "UI frames"):
+                pack_sort_sprites(path)
+
+
 class AssemblyTests(unittest.TestCase):
+    def test_extended_unit_scenes_redirect_only_direct_text_calls(self):
+        assembler = Ks(KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN)
+        start, end = UNIT_TEXT_RANGES[0]
+        self.assertTrue(all(begin < stop and begin % 4 == stop % 4 == 0
+                            for begin, stop in UNIT_TEXT_RANGES))
+        self.assertTrue(all(left[1] <= right[0] for left, right in zip(UNIT_TEXT_RANGES, UNIT_TEXT_RANGES[1:])))
+        targets = [GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, TEXT_MANAGER_GET_TEXT, 0x013621c0]
+        code = b''.join(assemble(assembler, f'bl #{address:#x}', start + i * 4)
+                        for i, address in enumerate(targets))
+        sites = list(ui_call_sites(code, [(0, start, len(code))], [(start, start + len(code))], UNIT_TEXT_TARGETS))
+        self.assertEqual(sites, [(start, 0, 'options_get_text'), (start + 8, 8, 'options_text_manager')])
+
     def test_external_addresses_after_inline_data(self):
         assembler = Ks(KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN)
         origin = 0x04355FF0
