@@ -4,15 +4,17 @@
 
 **Play Final Fantasy Brave Exvius offline on Android.**
 
-**[下载简体中文独立版 APK（v0.2.11 · r54）](https://github.com/iitzFranda/ffbe-offline/releases/download/v0.2.11-zh-cn/exvius-offline-v0.2.11-zh-cn.apk)** · [版本说明及 SHA-256 校验值](https://github.com/iitzFranda/ffbe-offline/releases/tag/v0.2.11-zh-cn)
+**[下载简体中文独立版 APK（v0.2.11 第 2 版 · 9146 · 约 156 MiB）](https://github.com/iitzFranda/ffbe-offline/releases/download/v0.2.11-zh-cn.2/exvius-offline-v0.2.11-zh-cn.2.apk)** · [版本说明及 SHA-256 校验值](https://github.com/iitzFranda/ffbe-offline/releases/tag/v0.2.11-zh-cn.2)
 
-首次安装默认简体中文，设置中可切回 English。APK 内置剧情和战斗对白补丁，部分内容仍为英文。Raid 联网排行榜已停用。
+**已装 r54 简中独立版，且能进入游戏的玩家，直接覆盖安装即可。** 无需卸载、清除数据、重新导入 ZIP 或下载游戏资源。新版沿用原有包名 `com.exvius.offline.zhcn` 和签名。
 
-**请保留旧版存档。** 本版包名为 `com.exvius.offline.zhcn`，可覆盖安装同签名的 r54 独立测试版。v0.2.7 等旧预览版与本版可并存，存档和资源各自独立。请勿卸载旧版。首次使用独立版需要完整资源，无法直接复用旧预览版的增量包。
+本次更新补充兵员、道具、装备、技能和相关教学的简中界面与说明，保留剧情和战斗对白补丁。首次安装默认简体中文，设置中可切换到 English。部分图标、教学插图和界面仍为英文。Raid 联网排行榜已停用。
+
+**还在使用 v0.2.7 等早期预览版的玩家，请保留旧应用和存档。** 旧预览版与本版可并存，存档和资源各自独立。首次使用独立版需要完整资源，无法直接复用旧预览版的增量包。
 
 ### 游戏资源
 
-本次发布只提供 APK。可在游戏中联网下载，或把匹配的 ZIP 传到手机的“下载”目录。全新安装建议在传输前留出 50 GB 可用空间，使用支持超过 4 GB 单个文件的存储介质。
+本次发布只提供 APK。资源版本仍为 r54，已有的 `Exvius-r54-full.zip` 可直接复用。首次安装可在游戏中联网下载，或把匹配的 ZIP 传到手机的“下载”目录。全新安装建议在传输前留出 50 GB 可用空间，使用支持超过 4 GB 单个文件的存储介质。
 
 打开游戏，点“从本地导入资源”，直接选择 ZIP，无需解压。全新安装选完整包，升级时可选对应增量包。导入中断后重新选同一文件即可继续。也可以点“联网下载”补齐缺少的分包。确认能正常进游戏后，手机上的 ZIP 就可以删除了。
 
@@ -42,7 +44,7 @@ This project is still being worked on. It is unofficial and is not affiliated wi
 
 
 
-The source tracks **v0.2.11, Android build 9145** with data revision r54. The Chinese APK above uses the same revision.
+The source tracks upstream **v0.2.11, Android build 9145** with data revision r54. The second Chinese release uses Android build **9146** and the same r54 resources.
 
 Only install updates signed with the same key as the installed app to retain your save.
 
@@ -126,7 +128,7 @@ Daily login rewards use your local save and date.
 
 ## Install
 
-[Download the Simplified Chinese APK](https://github.com/iitzFranda/ffbe-offline/releases/download/v0.2.11-zh-cn/exvius-offline-v0.2.11-zh-cn.apk). Keep the legacy preview installed to retain its saves. The new app has separate storage and needs a full r54 ZIP or network download on first use.
+[Download the Simplified Chinese APK, build 9146](https://github.com/iitzFranda/ffbe-offline/releases/download/v0.2.11-zh-cn.2/exvius-offline-v0.2.11-zh-cn.2.apk). Install over the previous standalone r54 Chinese build to keep your save and installed data. No new resource download or import is needed if the game already runs. Keep the legacy v0.2.7 preview installed to retain its separate saves. A fresh standalone installation needs the full r54 ZIP or a network download.
 
 ## Updates and offline play
 
