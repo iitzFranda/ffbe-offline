@@ -65,7 +65,14 @@ The outer ZIP64 archive stores the original ZIPs in manifest order as `r54/<pack
 
 ### Side-by-side testing
 
-For v0.2.11, add `--standalone-test` to the Chinese preview build when testing on a phone that already has Exvius installed. This optional build uses `com.exvius.offline.zhcn`, its own provider authorities, and a separate launcher label. It leaves the existing app, saves, and downloads in place. Choose the full ZIP on its first run. Future updates to this separate install must use the same package ID and test key. Leave the flag off for upgrades of the original preview with its original key.
+### Chinese release signing
+
+For public builds use `--zh-cn-release` with the reviewed r54 inputs above, `--keystore`, `--key-alias` and the local signing password supplied via `FFBE_PREVIEW_SIGNING_PASSWORD`. Keep credentials and the encrypted key outside Git. Never generate a replacement on missing configuration. Verify the final APK with `apksigner verify --print-certs` before publishing.
+
+- Package: `com.exvius.offline.zhcn`. The build disables Android debugging and verifies the release certificate before writing the output.
+- Certificate SHA-256: `8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed`. Keep this identity and increase versionCode on future releases. Review binary manifest attributes and base hashes when updating upstream.
+- The original r54 standalone test used this identity. The legacy v0.2.7 preview uses a separate sandbox. Keep that installation for its saves. A new sandbox needs the full resource bundle or network download.
+- Reserve `--standalone-test` for development on isolated devices with a separate development key. It has the same package ID as the release. Do not distribute debug builds or sign them with the release key.
 
 ### Building a preview APK (legacy r39 example)
 

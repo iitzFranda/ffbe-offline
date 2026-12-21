@@ -1029,15 +1029,32 @@ def rebuild_webview_dex(args, staging):
     return (dex_output / 'classes.dex').read_bytes()
 
 
-def standalone_identity(filename, contents):
-    """Give a local r54 test build its own Android sandbox and provider authorities."""
+RELEASE_CERT_SHA256 = '8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed'
+
+
+def check_release_signer(report):
+    digests = re.findall(r'^Signer #\d+ certificate SHA-256 digest: ([\da-fA-F]{64})$', report, re.M)
+    if [value.lower() for value in digests] != [RELEASE_CERT_SHA256]:
+        raise ValueError('Expected exactly the pinned Simplified Chinese release signer')
+
+
+def standalone_identity(filename, contents, release=False):
+    """Use the dedicated Chinese app sandbox and provider authorities."""
     # v0.2.11 uses UTF-16 string pools. Keep all lengths and offsets unchanged.
     original = 'com.exvius.offline.test'
     separate = 'com.exvius.offline.zhcn'
     if filename == 'AndroidManifest.xml':
         replacements = [(original + suffix, separate + suffix)
                         for suffix in ('', '.fileprovider', '.androidx-startup', '.localgame', '.save_restart')]
-        replacements.extend([('Exvius', '简中离线测试'), ('Exvius Offline', '简中测试版 · Ｅｘｖｉｕｓ')])
+        if release:
+            replacements.extend([('Exvius', 'ＦＦＢＥ简中'), ('Exvius Offline', '简中离线版 · Ｅｘｖｉｕｓ')])
+            # Pinned v0.2.11 binary XML: resource index 5 = android:debuggable.
+            flag = bytes.fromhex('05000000 ffffffff 08000012 ffffffff')
+            if contents.count(flag) != 1:
+                raise ValueError('Unexpected debuggable attribute in release manifest')
+            contents = contents.replace(flag, flag[:-4] + bytes(4))
+        else:
+            replacements.extend([('Exvius', '简中离线测试'), ('Exvius Offline', '简中测试版 · Ｅｘｖｉｕｓ')])
     elif filename == 'resources.arsc':
         replacements = [(original, separate)]
     else:
@@ -1058,8 +1075,8 @@ def build_apk(args):
     if digest not in (APK_HASH, APK_HASH_V027, APK_HASH_V0211):
         raise ValueError('Supply the published Exvius Offline v0.1.93, v0.2.7 or v0.2.11 APK')
     modern = digest != APK_HASH
-    if args.standalone_test and digest != APK_HASH_V0211:
-        raise ValueError('The standalone test package requires the v0.2.11 base APK')
+    if (args.standalone_test or args.zh_cn_release) and digest != APK_HASH_V0211:
+        raise ValueError('The standalone package requires the v0.2.11 base APK')
     if modern and not args.story_patch:
         raise ValueError('This build requires a matching story patch and the isolated Android launcher')
     if args.apk.resolve() == args.output.resolve():
@@ -1106,8 +1123,8 @@ def build_apk(args):
                 if apk_signing_entry(member.filename):
                     continue
                 contents = source.read(member)
-                if args.standalone_test:
-                    contents = standalone_identity(member.filename, contents)
+                if args.standalone_test or args.zh_cn_release:
+                    contents = standalone_identity(member.filename, contents, release=args.zh_cn_release)
                 if member.filename == LIB_ENTRY:
                     contents = patch_library(contents, options_text, navigation_text, args.story_column,
                                              battle_dialogue=args.battle_patch is not None, npc_names=npc_names,
@@ -1133,7 +1150,12 @@ def build_apk(args):
                 '--ks-pass', password, '--key-pass', password, '--v4-signing-enabled', 'false',
                 '--out', signed, aligned]
         subprocess.run(sign, check=True)
-        subprocess.run([args.java, '-jar', apksigner, 'verify', signed], check=True)
+        verify = [args.java, '-jar', apksigner, 'verify']
+        if args.zh_cn_release:
+            check_release_signer(subprocess.check_output(
+                [*verify, '--print-certs', signed], text=True, encoding='utf-8', errors='replace'))
+        else:
+            subprocess.run([*verify, signed], check=True)
         signed.replace(args.output)
     print(args.output.resolve())
 
@@ -1145,7 +1167,10 @@ def main():
     parser.add_argument('--build-tools', type=Path, required=True)
     parser.add_argument('--keystore', type=Path, required=True)
     parser.add_argument('--key-alias', required=True)
-    parser.add_argument('--standalone-test', action='store_true',
+    identity = parser.add_mutually_exclusive_group()
+    identity.add_argument('--zh-cn-release', action='store_true',
+                          help='Build the non-debuggable Chinese app with its pinned release signer')
+    identity.add_argument('--standalone-test', action='store_true',
                         help='Build a separate v0.2.11 test app that leaves existing installations untouched')
     parser.add_argument('--options-text', type=Path, help='Simplified Chinese Options translation catalog')
     parser.add_argument('--navigation-text', type=Path, help='Simplified Chinese navigation translation catalog')
