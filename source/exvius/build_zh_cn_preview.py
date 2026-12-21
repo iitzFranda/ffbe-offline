@@ -1116,6 +1116,8 @@ def rebuild_webview_dex(args, staging):
 
 
 RELEASE_CERT_SHA256 = '8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed'
+ZH_CN_VERSION_CODE = 9146
+ZH_CN_VERSION_NAME = '0.2.11-zhCN2'
 
 
 def check_release_signer(report):
@@ -1133,7 +1135,14 @@ def standalone_identity(filename, contents, release=False):
         replacements = [(original + suffix, separate + suffix)
                         for suffix in ('', '.fileprovider', '.androidx-startup', '.localgame', '.save_restart')]
         if release:
-            replacements.extend([('Exvius', 'ＦＦＢＥ简中'), ('Exvius Offline', '简中离线版 · Ｅｘｖｉｕｓ')])
+            replacements.extend([('Exvius', 'ＦＦＢＥ简中'), ('Exvius Offline', '简中离线版 · Ｅｘｖｉｕｓ'),
+                                 ('offline.2.11', ZH_CN_VERSION_NAME)])
+            # Only update the pinned base's typed android:versionCode attribute.
+            # Resource compatibility still uses the upstream build number.
+            version = bytes.fromhex('80000000 16000000 ffffffff 08000010') + struct.pack('<I', 9145)
+            if contents.count(version) != 1:
+                raise ValueError('Unexpected versionCode attribute in release manifest')
+            contents = contents.replace(version, version[:-4] + struct.pack('<I', ZH_CN_VERSION_CODE))
             # Pinned v0.2.11 binary XML: resource index 5 = android:debuggable.
             flag = bytes.fromhex('05000000 ffffffff 08000012 ffffffff')
             if contents.count(flag) != 1:

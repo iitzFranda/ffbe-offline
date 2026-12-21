@@ -91,14 +91,14 @@ python source/exvius/build_offline_bundle.py "$local/Exvius-r50-to-r54.zip" --pa
 
 The outer ZIP64 archive stores the original ZIPs in manifest order as `r54/<pack-id>.zip`. Transfer just one bundle to Downloads over a connection and filesystem supporting large files. Leave it zipped and keep space for the installed data and one temporary pack. The app uses Android’s document picker and the manifest inside the signed APK. It checks each required pack’s size and SHA-256 before extraction, tracks completed packs across restarts, and applies the bundled language patch after installation. It never imports a save or preferences from the source device. After the game starts successfully, the transfer ZIP can be removed from Downloads.
 
-### Side-by-side testing
-
 ### Chinese release signing
 
 For public builds use `--zh-cn-release` with the reviewed r54 inputs above, `--keystore`, `--key-alias` and the local signing password supplied via `FFBE_PREVIEW_SIGNING_PASSWORD`. Keep credentials and the encrypted key outside Git. Never generate a replacement on missing configuration. Verify the final APK with `apksigner verify --print-certs` before publishing.
 
 - Package: `com.exvius.offline.zhcn`. The build disables Android debugging and verifies the release certificate before writing the output.
 - Certificate SHA-256: `8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed`. Keep this identity and increase versionCode on future releases. Review binary manifest attributes and base hashes when updating upstream.
+- The second Chinese r54 release uses Android versionCode `9146` and versionName `0.2.11-zhCN2`. For each new release, update `ZH_CN_VERSION_CODE` and `ZH_CN_VERSION_NAME` in `source/exvius/build_zh_cn_preview.py`. The version code must exceed every previously published Chinese build. For the pinned v0.2.11 manifest, the replacement name must occupy the same 12 UTF-16 code units as `offline.2.11`. Verify both fields in the signed APK with `aapt2 dump badging`.
+- Keep the reviewed upstream base at build 9145 for r54 data compatibility checks. A Chinese-only APK update does not change the data revision or require a new ZIP. Compare the embedded `assets/preview-data-manifest.json` with the previous r54 release before publishing.
 - The original r54 standalone test used this identity. The legacy v0.2.7 preview uses a separate sandbox. Keep that installation for its saves. A new sandbox needs the full resource bundle or network download.
 - Reserve `--standalone-test` for development on isolated devices with a separate development key. It has the same package ID as the release. Do not distribute debug builds or sign them with the release key.
 

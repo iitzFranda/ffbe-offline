@@ -1,5 +1,6 @@
 import json
 from pathlib import Path
+import struct
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -9,7 +10,7 @@ from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 
 from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MAX_UI_FRAMES,
                                  RELEASE_CERT_SHA256, TEXT_MANAGER_GET_TEXT,
-                                 UNIT_TEXT_RANGES, UNIT_TEXT_TARGETS, assemble,
+                                 UNIT_TEXT_RANGES, UNIT_TEXT_TARGETS, ZH_CN_VERSION_CODE, ZH_CN_VERSION_NAME, assemble,
                                  assemble_block, check_release_signer, pack_sort_sprites, read_catalog, standalone_identity,
                                  ui_call_sites)
 
@@ -41,7 +42,7 @@ class SeparateInstallTests(unittest.TestCase):
         package = 'com.exvius.offline.test'
         fields = [package + suffix for suffix in ('', '.androidx-startup', '.fileprovider',
                                                    '.save_restart', '.localgame')]
-        fields.extend(['Exvius', 'Exvius Offline', 'Unrelated'])
+        fields.extend(['Exvius', 'Exvius Offline', 'Unrelated', 'offline.2.11'])
         manifest = ('\0'.join(fields) + '\0').encode('utf-16le')
         changed = standalone_identity('AndroidManifest.xml', manifest)
         self.assertEqual(len(changed), len(manifest))
@@ -49,13 +50,29 @@ class SeparateInstallTests(unittest.TestCase):
         self.assertEqual(result[:5], [name.replace('.test', '.zhcn') for name in fields[:5]])
         self.assertIn('简中测试版', result[6])
         self.assertEqual(result[7], 'Unrelated')
+        self.assertEqual(result[8], 'offline.2.11')
         flag = bytes.fromhex('05000000 ffffffff 08000012 ffffffff')
-        release = standalone_identity('AndroidManifest.xml', manifest + flag, release=True)
+        version = bytes.fromhex('80000000 16000000 ffffffff 08000010 b9230000')
+        source = manifest + version + flag
+        release = standalone_identity('AndroidManifest.xml', source, release=True)
+        self.assertEqual(len(release), len(source))
+        self.assertGreater(ZH_CN_VERSION_CODE, 9145)
+        self.assertIn(version[:-4] + struct.pack('<I', ZH_CN_VERSION_CODE), release)
+        self.assertNotIn(version, release)
+        self.assertEqual(standalone_identity('AndroidManifest.xml', source)[len(manifest):], version + flag)
         self.assertTrue(release.endswith(flag[:-4] + bytes(4)))
-        self.assertIn('简中离线版', release[:-16].decode('utf-16le'))
+        fields = release[:len(manifest)].decode('utf-16le').split('\0')
+        self.assertIn('简中离线版', fields[6])
+        self.assertEqual(fields[8], ZH_CN_VERSION_NAME)
         for extra in (b'', flag * 2):
-            with self.assertRaises(ValueError):
-                standalone_identity('AndroidManifest.xml', manifest + extra, release=True)
+            with self.assertRaisesRegex(ValueError, 'debuggable'):
+                standalone_identity('AndroidManifest.xml', manifest + version + extra, release=True)
+        for bad in (b'', version * 2, version[:-4] + struct.pack('<I', 9146)):
+            with self.assertRaisesRegex(ValueError, 'versionCode'):
+                standalone_identity('AndroidManifest.xml', manifest + bad + flag, release=True)
+        with self.assertRaisesRegex(ValueError, 'offline.2.11'):
+            standalone_identity('AndroidManifest.xml', source.replace('offline.2.11'.encode('utf-16le'),
+                                                                     'offline.2.12'.encode('utf-16le')), release=True)
         table = (package + '\0').encode('utf-16le')
         self.assertEqual(standalone_identity('resources.arsc', table),
                          'com.exvius.offline.zhcn\0'.encode('utf-16le'))
