@@ -17,6 +17,7 @@ public final class SaveRestartActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        synchronized (EditorGate.class) { EditorGate.profileHandoffs++; }
         installed = state != null && state.getBoolean("installed");
         main.postDelayed(() -> worker.execute(this::handoff), 300);
     }
@@ -26,6 +27,12 @@ public final class SaveRestartActivity extends Activity {
     }
 
     private void handoff() {
+        // The editor provider shares :save_restart. Keep the interval after the old process
+        // exits and before the new slot is selected exclusive to this handoff.
+        synchronized (EditorGate.class) { handoffExclusive(); }
+    }
+
+    private void handoffExclusive() {
         if (installed) { openGame(); return; }
         try {
             int pid = getIntent().getIntExtra("pid", -1);
@@ -77,5 +84,10 @@ public final class SaveRestartActivity extends Activity {
     }
 
     @Override public void onBackPressed() { /* Keep the controller visible until the file handoff is complete. */ }
-    @Override protected void onDestroy() { main.removeCallbacksAndMessages(null); worker.shutdown(); super.onDestroy(); }
+    @Override protected void onDestroy() {
+        main.removeCallbacksAndMessages(null);
+        worker.shutdown();
+        synchronized (EditorGate.class) { EditorGate.profileHandoffs--; }
+        super.onDestroy();
+    }
 }

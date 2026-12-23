@@ -97,10 +97,20 @@ For public builds use `--zh-cn-release` with the reviewed r54 inputs above, `--k
 
 - Package: `com.exvius.offline.zhcn`. The build disables Android debugging and verifies the release certificate before writing the output.
 - Certificate SHA-256: `8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed`. Keep this identity and increase versionCode on future releases. Review binary manifest attributes and base hashes when updating upstream.
-- The second Chinese r54 release uses Android versionCode `9146` and versionName `0.2.11-zhCN2`. For each new release, update `ZH_CN_VERSION_CODE` and `ZH_CN_VERSION_NAME` in `source/exvius/build_zh_cn_preview.py`. The version code must exceed every previously published Chinese build. For the pinned v0.2.11 manifest, the replacement name must occupy the same 12 UTF-16 code units as `offline.2.11`. Verify both fields in the signed APK with `aapt2 dump badging`.
+- The editor-enabled Chinese r54 build uses Android versionCode `9147` and versionName `0.2.11-zhCN3`. For each new release, update `ZH_CN_VERSION_CODE` and `ZH_CN_VERSION_NAME` in `source/exvius/build_zh_cn_preview.py`. The version code must exceed every previously published Chinese build. For the pinned v0.2.11 manifest, the replacement name must occupy the same 12 UTF-16 code units as `offline.2.11`. Verify both fields in the signed APK with `aapt2 dump badging`.
 - Keep the reviewed upstream base at build 9145 for r54 data compatibility checks. A Chinese-only APK update does not change the data revision or require a new ZIP. Compare the embedded `assets/preview-data-manifest.json` with the previous r54 release before publishing.
 - The original r54 standalone test used this identity. The legacy v0.2.7 preview uses a separate sandbox. Keep that installation for its saves. A new sandbox needs the full resource bundle or network download.
 - Reserve `--standalone-test` for development on isolated devices with a separate development key. It has the same package ID as the release. Do not distribute debug builds or sign them with the release key.
+
+### Direct save editing in Chinese build 9147
+
+Android 11 and later can use the signed companion editor 0.3.0. Only the Chinese release build exposes the separate `com.exvius.offline.zhcn.editor` provider. It uses the existing save handoff process and does not export the game's original providers. The editor checks the game package and certificate. Every provider call checks the caller's package, unique UID ownership and current signing certificate. Debug keys are intentionally rejected.
+
+The release builder reads `../ffbe-save-editor/build/r54-catalog.zip` by default. Pass `--editor-catalog <path>` if needed. It verifies and embeds only numeric item limits, unit level caps and XP tables. Regenerate the catalogue with the editor repo's `prepare_catalog.py`. Review both table hashes and the binary manifest layout when changing the base APK or data revision.
+
+The editor reads a projection of the active slot over a local pipe. Only a slot-bound revision token and a batch of numeric changes go back. The authoritative game process checks the limits, loadouts and unit IDs. The main process holds a file lock until it has stopped its activities. To prevent cached writes, the save handoff process retires the stopped game process on a confirmed change, rechecks the campaign digest and atomically replaces only that slot's campaign. It never accepts paths, slot choices or process IDs from the editor. Open the game again to load the result. Finish battles and save first. Each slot's last edit can be undone in the editor while the saved bytes are unchanged.
+
+Run the editor repo's `python tests/roundtrip.py` first. Then from this repository run `python -m unittest discover -s source/exvius -p test_editor_link.py -v` in PowerShell, or substitute `python3` in a macOS shell. Use a JDK on PATH and the same `ANDROID_JSON_JAR` as the editor. The cross-repo test requires the generated r54 catalogue and synthetic fixtures. It compares ZIP mode and direct editing and tests stale revisions, wrong slots, failed handoff and undo. On an isolated device verify the old-to-new upgrade, foreground exclusion, conflicting updates and in-game reload.
 
 ### Building a preview APK (legacy r39 example)
 

@@ -55,6 +55,7 @@ public final class SaveSlots {
         if (selected != 0 || isRestartProcess()) return;
         context = value.getApplicationContext();
         try {
+            EditorGate.watch(context);
             recoverDelete(context);
             SaveTransferActivity.recover(context);
             JSONObject catalogue = catalogue(context);
@@ -387,6 +388,8 @@ public final class SaveSlots {
     }
     static native byte[][] capture();
     static native boolean recognize(byte[] campaign);
+
+    static synchronized boolean isSwitching() { return restarting; }
 
     static void restart(Activity a, int destination, boolean create, boolean importing) {
         restart(a, destination, create, importing, false);

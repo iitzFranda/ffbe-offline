@@ -14,6 +14,7 @@ import tempfile
 import zipfile
 
 from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
+from editor_link import editor_manifest, editor_tables
 
 
 APK_HASH_V0211 = '86d540d1f4030e6321683a73f15a938acdc9f642559de9fa05cd36d866f1c1b3'
@@ -1034,6 +1035,8 @@ def rebuild_bootstrap_dex(args, staging, modern=False):
     replace = ['DataDownloadActivity', 'DataUpdates']
     if modern:
         replace.append('SaveSlots')
+    if args.zh_cn_release:
+        replace.append('SaveRestartActivity')
     for name in replace + (['RaidRanking'] if modern else []):
         (launcher / f'{name}.smali').unlink()
         for companion in launcher.glob(f'{name}$*.smali'):
@@ -1046,11 +1049,13 @@ def rebuild_bootstrap_dex(args, staging, modern=False):
         stripped_dex.write_bytes(output.read('classes.dex'))
 
     local = ANDROID_SOURCE / 'com/exvius/local'
+    sources = replace + (['EditorProvider'] if args.zh_cn_release else [])
     subprocess.run([args.javac, '--release', '8', '-encoding', 'UTF-8', '-classpath', args.android_jar,
                     '-sourcepath', ANDROID_SOURCE, '-d', classes,
-                    *(local / f'{name}.java' for name in replace)], check=True)
+                    *(local / f'{name}.java' for name in sources)], check=True)
     compiled = classes / 'com/exvius/local'
-    replacements = sorted(path for name in replace + ['BundledStoryPatch', 'OfflineBundle']
+    replacements = sorted(path for name in replace + ['BundledStoryPatch', 'OfflineBundle', 'EditorGate',
+                                                        'EditorProvider', 'EditorCampaign', 'EditorStore']
                           for path in compiled.glob(f'{name}*.class'))
     d8 = args.build_tools / 'lib/d8.jar'
     subprocess.run([args.java, '-cp', d8, 'com.android.tools.r8.D8', '--min-api', '24',
@@ -1116,8 +1121,8 @@ def rebuild_webview_dex(args, staging):
 
 
 RELEASE_CERT_SHA256 = '8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed'
-ZH_CN_VERSION_CODE = 9146
-ZH_CN_VERSION_NAME = '0.2.11-zhCN2'
+ZH_CN_VERSION_CODE = 9147
+ZH_CN_VERSION_NAME = '0.2.11-zhCN3'
 
 
 def check_release_signer(report):
@@ -1172,6 +1177,7 @@ def build_apk(args):
     modern = digest != APK_HASH
     if (args.standalone_test or args.zh_cn_release) and digest != APK_HASH_V0211:
         raise ValueError('The standalone package requires the v0.2.11 base APK')
+    editor_assets = editor_tables(args.editor_catalog) if args.zh_cn_release else {}
     if modern and not args.story_patch:
         raise ValueError('This build requires a matching story patch and the isolated Android launcher')
     if args.apk.resolve() == args.output.resolve():
@@ -1218,6 +1224,8 @@ def build_apk(args):
                 contents = source.read(member)
                 if args.standalone_test or args.zh_cn_release:
                     contents = standalone_identity(member.filename, contents, release=args.zh_cn_release)
+                    if args.zh_cn_release and member.filename == 'AndroidManifest.xml':
+                        contents = editor_manifest(contents)
                 if member.filename == LIB_ENTRY:
                     contents = patch_library(contents, options_text, navigation_text, args.story_column,
                                              battle_dialogue=args.battle_patch is not None, npc_names=npc_names,
@@ -1232,6 +1240,8 @@ def build_apk(args):
                         b'last-fused-battle.json.gz')):
                     raise ValueError(f'Unexpected ranked raid code in {member.filename}')
                 output.writestr(member, contents)
+            for path, data in editor_assets.items():
+                output.writestr(path, data, compress_type=zipfile.ZIP_DEFLATED)
             if args.story_patch:
                 output.writestr('assets/preview-data-manifest.json', json.dumps(manifest))
                 output.write(story_archive, 'assets/story-preview.zip')
@@ -1263,6 +1273,9 @@ def main():
     identity = parser.add_mutually_exclusive_group()
     identity.add_argument('--zh-cn-release', action='store_true',
                           help='Build the non-debuggable Chinese app with its pinned release signer')
+    parser.add_argument('--editor-catalog', type=Path,
+                        default=REPO_ROOT.parent / 'ffbe-save-editor/build/r54-catalog.zip',
+                        help='Verified r54 save editor catalog for the signed Chinese build')
     identity.add_argument('--standalone-test', action='store_true',
                         help='Build a separate v0.2.11 test app that leaves existing installations untouched')
     parser.add_argument('--options-text', type=Path, help='Simplified Chinese Options translation catalog')

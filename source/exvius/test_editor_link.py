@@ -1,0 +1,109 @@
+"""Cross-check editor deltas against file-mode output, using only generated test data."""
+
+import json
+import os
+from pathlib import Path
+import struct
+import subprocess
+import tempfile
+import unittest
+from zipfile import ZipFile
+
+from editor_link import AUTHORITY, EDITOR_PACKAGE, PROVIDER, editor_manifest, editor_tables
+
+
+HERE = Path(__file__).resolve().parent
+LOCAL = HERE.parent / 'memorial/android/src/main/java/com/exvius/local'
+EDITOR = HERE.parents[2] / 'ffbe-save-editor'
+CHECK = EDITOR / 'build/check-020'
+JAR = Path(os.getenv('ANDROID_JSON_JAR', EDITOR / 'build/release-010/android-json.jar')).resolve()
+CATALOG = EDITOR / 'build/r54-catalog.zip'
+
+
+class LinkTests(unittest.TestCase):
+    def test_binary_manifest_keeps_existing_nodes_and_appends_isolated_provider(self):
+        names = ['name', 'exported', 'process', 'authorities', 'http://schemas.android.com/apk/res/android',
+                 'application', 'provider', 'queries', 'package', ':save_restart']
+        data = bytearray()
+        offsets = []
+        for name in names:
+            offsets.append(len(data))
+            data.extend(struct.pack('<H', len(name)) + name.encode('utf-16-le') + bytes(2))
+        data.extend(bytes(-len(data) % 4))
+        start = 28 + len(names) * 4
+        sections = struct.pack('<HH6I', 1, 28, start + len(data), len(names), 0, 0, start, 0)
+        sections += struct.pack('<10I', *offsets) + data
+        original = struct.pack('<HHI', 0x180, 8, 8)
+        sections += original
+        for tag in ('queries', 'application'):
+            sections += struct.pack('<HH5I', 0x103, 16, 24, 0, 0xffffffff, 0xffffffff, names.index(tag))
+        patched = editor_manifest(struct.pack('<HHI', 3, 8, 8 + len(sections)) + sections)
+        self.assertEqual(len(patched), struct.unpack_from('<I', patched, 4)[0])
+        count = struct.unpack_from('<I', patched, 16)[0]
+        start = 8 + struct.unpack_from('<I', patched, 28)[0]
+        def read_name(off):
+            i = start + off
+            size, = struct.unpack_from('<H', patched, i)
+            return patched[i+2:i+2+2*size].decode('utf-16-le')
+        actual = [read_name(off) for off in struct.unpack_from(f'<{count}I', patched, 36)]
+        self.assertEqual(actual, names + [EDITOR_PACKAGE, PROVIDER, AUTHORITY])
+        pos = 8 + struct.unpack_from('<I', patched, 12)[0]
+        self.assertEqual(patched[pos:pos+8], original)
+        nodes = []
+        while pos < len(patched):
+            chunk, _, length = struct.unpack_from('<HHI', patched, pos)
+            self.assertGreaterEqual(length, 8)
+            if chunk == 0x102:
+                tag = actual[struct.unpack_from('<I', patched, pos+20)[0]]
+                attrs = {}
+                for ns, name, _, _, _, kind, value in struct.iter_unpack('<IIIHBBI', patched[pos+36:pos+length]):
+                    self.assertEqual(ns, 4)
+                    attrs[actual[name]] = actual[value] if kind == 3 else bool(value)
+                nodes.append((tag, attrs))
+            pos += length
+        self.assertEqual(nodes, [('package', {'name': EDITOR_PACKAGE}),
+                                 ('provider', {'name': PROVIDER, 'exported': True,
+                                               'process': ':save_restart', 'authorities': AUTHORITY})])
+        with self.assertRaisesRegex(ValueError, 'preexisting'):
+            editor_manifest(patched)
+
+    def test_incompatible_bases_rejected(self):
+        for data in (b'', b'not an android manifest', bytes(64)):
+            with self.assertRaises(ValueError):
+                editor_manifest(data)
+
+    def test_unreviewed_limits_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'test.zip'
+            with ZipFile(path, 'w') as z:
+                z.writestr('catalog.tsv', '21\t302000100\tname\ttext\t9999999\t\tbody\ticon\n')
+                z.writestr('levels.tsv', '')
+            with self.assertRaisesRegex(ValueError, 'reviewed'):
+                editor_tables(path)
+
+    @unittest.skipUnless(JAR.is_file() and CATALOG.is_file() and (CHECK / 'changes.json').is_file(),
+                         'Run the sibling save editor tests/roundtrip.py and set ANDROID_JSON_JAR')
+    def test_editor_game_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            home = Path(tmp)
+            for name, data in editor_tables(CATALOG).items():
+                (home / Path(name).name).write_bytes(data)
+            with ZipFile(CHECK / 'ExviusDemo.zip') as archive:
+                (home / 'input.json').write_bytes(archive.read('campaign.json'))
+            with ZipFile(CHECK / 'Edited.zip') as archive:
+                expected = json.loads(archive.read('campaign.json'))
+            (home / 'changes.json').write_bytes((CHECK / 'changes.json').read_bytes())
+            subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(JAR), '-d', tmp,
+                            str(LOCAL / 'EditorCampaign.java'), str(LOCAL / 'EditorStore.java'),
+                            str(HERE / 'tests/EditorStoreTest.java')], check=True)
+            subprocess.run(['java', '-ea', '-cp', tmp + os.pathsep + str(JAR),
+                            'com.exvius.local.EditorStoreTest', tmp], check=True)
+            projection = json.loads((home / 'projection.json').read_bytes())
+            self.assertEqual(set(projection), {'currencies', 'inventory', 'identity', 'rank', 'roster'})
+            self.assertEqual(set(projection['currencies']), {'lapis_free', 'lapis_paid', 'gil'})
+            self.assertNotIn('nv_ex_level', projection['roster'][0])
+            self.assertEqual(json.loads((home / 'output.json').read_bytes()), expected)
+
+
+if __name__ == '__main__':
+    unittest.main()
