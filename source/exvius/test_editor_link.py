@@ -1,5 +1,6 @@
 """Cross-check editor deltas against file-mode output, using only generated test data."""
 
+import ast
 import json
 import os
 from pathlib import Path
@@ -18,9 +19,44 @@ EDITOR = HERE.parents[2] / 'ffbe-save-editor'
 CHECK = EDITOR / 'build/check-020'
 JAR = Path(os.getenv('ANDROID_JSON_JAR', EDITOR / 'build/release-010/android-json.jar')).resolve()
 CATALOG = EDITOR / 'build/r54-catalog.zip'
+UNIT_TABLE = Path(os.getenv('FFBE_R54_UNITS', HERE.parents[2] /
+                  'local-assets/offline/r54/development/zh-units/verified-inputs/F_UNIT_MST.ndjson'))
+
+
+def server_constant(script, name):
+    tree = ast.parse((HERE.parent / 'server' / script).read_text('utf-8'))
+    return next(ast.literal_eval(node.value) for node in tree.body if isinstance(node, ast.Assign)
+                and any(isinstance(target, ast.Name) and target.id == name for target in node.targets))
 
 
 class LinkTests(unittest.TestCase):
+    @unittest.skipUnless(UNIT_TABLE.is_file() and (CHECK / 'material-rates.tsv').is_file(),
+                         'Generate editor test fixtures and provide the r54 unit master')
+    def test_enhancement_rates(self):
+        tokens = server_constant('exvius_actions_shops.py', 'POINT_TOKENS')
+        bonus = server_constant('player_state.py', 'MIX_RARITY_BONUS')
+        rates = [line.split('\t') for line in (CHECK / 'material-rates.tsv').read_text('utf-8').splitlines()]
+        self.assertEqual(len(rates), 37)
+        self.assertEqual(len({unit for _, unit, _ in rates}), 37)
+        self.assertEqual({token for token, _, _ in rates}, set(tokens))
+        with UNIT_TABLE.open(encoding='utf-8') as stream:
+            masters = {row['3HriTp6B']: row for row in map(json.loads, stream)}
+        for token, unit, rate in rates:
+            with self.subTest(unit=unit):
+                master = masters[unit]
+                self.assertEqual(master['2odVXyT8'], '1')
+                role = master['27GkYdEu']
+                values = [0] * len(tokens)
+                if role == '9':
+                    values[0] = int(master['N85uJT1d']) + bonus[int(master['9fW0TePj'])]
+                else:
+                    self.assertIn(role, ('12', '13'))
+                    index = 8 if role == '13' else 2
+                    values[index:index+6] = map(int, master['Y2X8d5R7'].split(','))
+                    if role == '12':
+                        values[1] = int(master['1Rf2VDoI'])
+                self.assertEqual([(t, v) for t, v in zip(tokens, values) if v], [(token, int(rate))])
+
     def test_binary_manifest_keeps_existing_nodes_and_appends_isolated_provider(self):
         names = ['name', 'exported', 'process', 'authorities', 'http://schemas.android.com/apk/res/android',
                  'application', 'provider', 'queries', 'package', ':save_restart']
@@ -81,7 +117,7 @@ class LinkTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, 'reviewed'):
                 editor_tables(path)
 
-    @unittest.skipUnless(JAR.is_file() and CATALOG.is_file() and (CHECK / 'changes.json').is_file(),
+    @unittest.skipUnless(JAR.is_file() and CATALOG.is_file() and (CHECK / 'material-changes.json').is_file(),
                          'Run the sibling save editor tests/roundtrip.py and set ANDROID_JSON_JAR')
     def test_editor_game_roundtrip(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -93,16 +129,30 @@ class LinkTests(unittest.TestCase):
             with ZipFile(CHECK / 'Edited.zip') as archive:
                 expected = json.loads(archive.read('campaign.json'))
             (home / 'changes.json').write_bytes((CHECK / 'changes.json').read_bytes())
+            (home / 'material-changes.json').write_bytes((CHECK / 'material-changes.json').read_bytes())
+            with ZipFile(CHECK / 'PointBanks.zip') as archive:
+                (home / 'populated.json').write_bytes(archive.read('campaign.json'))
             subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(JAR), '-d', tmp,
                             str(LOCAL / 'EditorCampaign.java'), str(LOCAL / 'EditorStore.java'),
                             str(HERE / 'tests/EditorStoreTest.java')], check=True)
             subprocess.run(['java', '-ea', '-cp', tmp + os.pathsep + str(JAR),
                             'com.exvius.local.EditorStoreTest', tmp], check=True)
             projection = json.loads((home / 'projection.json').read_bytes())
-            self.assertEqual(set(projection), {'currencies', 'inventory', 'identity', 'rank', 'roster'})
+            self.assertEqual(set(projection), {'currencies', 'inventory', 'identity', 'rank', 'roster', 'common_points'})
+            self.assertEqual(projection['common_points'], {})
             self.assertEqual(set(projection['currencies']), {'lapis_free', 'lapis_paid', 'gil'})
             self.assertNotIn('nv_ex_level', projection['roster'][0])
             self.assertEqual(json.loads((home / 'output.json').read_bytes()), expected)
+            original = json.loads((home / 'input.json').read_bytes())
+            material = json.loads((home / 'material-result.json').read_bytes())
+            with ZipFile(CHECK / 'Materials.zip') as archive:
+                self.assertEqual(material, json.loads(archive.read('campaign.json')))
+            with ZipFile(CHECK / 'Zeroed.zip') as archive:
+                self.assertEqual(json.loads((home / 'zeroed.json').read_bytes()), json.loads(archive.read('campaign.json')))
+            bank = material.pop('exvius_unit_points')['banks']['0']
+            self.assertEqual(len(bank), 14)
+            self.assertEqual(json.loads((home / 'material-preview.json').read_bytes())['common_points'], bank)
+            self.assertEqual(original, material, 'Material-only edits must preserve every other field')
 
 
 if __name__ == '__main__':

@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
+import java.util.Arrays;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
@@ -15,6 +16,12 @@ import org.json.JSONObject;
 /** r54's local editor protocol only accepts numeric deltas. The game owns the original document. */
 final class EditorCampaign {
     static final int MAX_CHANGES = 1024;
+    // Same order as POINT_TOKENS in exvius_actions_shops.py. Never accept an arbitrary
+    // JSON path, a unit-series bank or a unit instance through this namespace.
+    private static final String[] POINT_TOKENS = {
+        "XeRVw3s2", "jWS57HG3", "LD4UJaf0", "ui34MYgo", "5sNq90o6", "0xgsDY9E", "VSL4Wj9z",
+        "y7Z5AmhC", "h5s68EtJ", "eu2DXK4I", "8RUQtk4i", "8cj19yhb", "rjK5oB1H", "16NCtrGw"
+    };
     final JSONObject root;
     private final JSONObject wallet, inventory;
     private final JSONArray roster;
@@ -39,6 +46,26 @@ final class EditorCampaign {
         return row.isNull(key) ? new JSONArray() : row.getJSONArray(key);
     }
 
+    private JSONObject commonPoints(boolean create) throws JSONException {
+        JSONObject node = root;
+        for (String key : new String[]{"exvius_unit_points", "banks", "0"}) {
+            if (!node.has(key)) {
+                if (!create) return new JSONObject();
+                node.put(key, new JSONObject());
+            }
+            node = node.getJSONObject(key);
+        }
+        return node;
+    }
+
+    private void setPoints(String token, int value) throws IOException, JSONException {
+        if (!Arrays.asList(POINT_TOKENS).contains(token)) throw new IOException("Unknown material");
+        JSONObject bank = commonPoints(true);
+        number(bank, token, 0);
+        if (bank.opt(token) instanceof String) bank.put(token, Integer.toString(value));
+        else bank.put(token, value);
+    }
+
     /** Never expose auth, preferences, installation data, story progress or the save file itself. */
     byte[] preview() throws JSONException {
         JSONObject bag = new JSONObject();
@@ -55,6 +82,7 @@ final class EditorCampaign {
         return new JSONObject().put("identity", take(root.getJSONObject("identity"), "handle_name"))
             .put("rank", take(root.getJSONObject("rank"), "level"))
             .put("currencies", take(wallet, "lapis_free", "lapis_paid", "gil"))
+            .put("common_points", take(commonPoints(false), POINT_TOKENS))
             .put("inventory", bag).put("roster", units).toString().getBytes(StandardCharsets.UTF_8);
     }
 
@@ -153,6 +181,10 @@ final class EditorCampaign {
             String key = keys.next();
             if (!(changes.get(key) instanceof Integer)) throw new IOException("Only integers allowed");
             int value = number(changes, key, -1);
+            if (key.startsWith("points/")) {
+                setPoints(key.substring(7), value);
+                continue;
+            }
             if ("lapis_free".equals(key) || "gil".equals(key)) {
                 int paid = "lapis_free".equals(key) ? number(wallet, "lapis_paid", 0) : 0;
                 if (value > Math.max(number(wallet, key, 0), Integer.MAX_VALUE - paid))

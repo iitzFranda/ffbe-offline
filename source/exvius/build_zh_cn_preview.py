@@ -1121,8 +1121,8 @@ def rebuild_webview_dex(args, staging):
 
 
 RELEASE_CERT_SHA256 = '8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed'
-ZH_CN_VERSION_CODE = 9147
-ZH_CN_VERSION_NAME = '0.2.11-zhCN3'
+ZH_CN_VERSION_CODE = 9148
+ZH_CN_VERSION_NAME = '0.2.11-zhCN4'
 
 
 def check_release_signer(report):
