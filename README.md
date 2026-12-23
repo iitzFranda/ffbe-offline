@@ -4,17 +4,19 @@
 
 **Play Final Fantasy Brave Exvius offline on Android.**
 
-**[下载简体中文独立版 APK（v0.2.11 第 2 版 · 9146 · 约 156 MiB）](https://github.com/iitzFranda/ffbe-offline/releases/download/v0.2.11-zh-cn.2/exvius-offline-v0.2.11-zh-cn.2.apk)** · [版本说明及 SHA-256 校验值](https://github.com/iitzFranda/ffbe-offline/releases/tag/v0.2.11-zh-cn.2)
+**[下载简体中文独立版 APK（v0.2.11 第 3 版 · 9147 · 约 156 MiB）](https://github.com/iitzFranda/ffbe-offline/releases/download/v0.2.11-zh-cn.3/exvius-offline-v0.2.11-zh-cn.3.apk)** · [版本说明及 SHA-256 校验值](https://github.com/iitzFranda/ffbe-offline/releases/tag/v0.2.11-zh-cn.3)
+
+**[下载配套存档编辑器 v0.3.0（可选，约 19.6 MiB）](https://github.com/iitzFranda/ffbe-save-editor/releases/download/v0.3.0/lapis-editor-v0.3.0.apk)** · [编辑器版本说明](https://github.com/iitzFranda/ffbe-save-editor/releases/tag/v0.3.0)
 
 **已装 r54 简中独立版，且能进入游戏的玩家，直接覆盖安装即可。** 无需卸载、清除数据、重新导入 ZIP 或下载游戏资源。新版沿用原有包名 `com.exvius.offline.zhcn` 和签名。
 
-本次更新补充兵员、道具、装备、技能和相关教学的简中界面与说明，保留剧情和战斗对白补丁。首次安装默认简体中文，设置中可切换到 English。部分图标、教学插图和界面仍为英文。Raid 联网排行榜已停用。
+本次更新支持修改器直接读取和写入当前存档。保留兵员、道具、装备、技能汉化，以及剧情和战斗对白补丁。首次安装默认简体中文，设置中可切换到 English。部分图标、教学插图和界面仍为英文。Raid 联网排行榜已停用。
 
 **还在使用 v0.2.7 等早期预览版的玩家，请保留旧应用和存档。** 旧预览版与本版可并存，存档和资源各自独立。首次使用独立版需要完整资源，无法直接复用旧预览版的增量包。
 
-### 修改器直连（开发版）
+### 修改器直连（Android 11 及以上）
 
-直连需要游戏 **9147** 和存档编辑器 **0.3.0**。上方已发布的 9146 仍使用存档文件。两个应用可分别覆盖升级，继续使用已安装的 r54 资源。
+将游戏 **9147** 和存档编辑器 **0.3.0** 装在同一台手机的同一 Android 用户下。两个应用可分别覆盖升级。普通游玩无需安装修改器。
 
 回到游戏主页并等保存完成，切到修改器点「连接游戏」。改好后点右上角「写入」，核对角色和存档槽，再点「写入游戏」。游戏会结束后台的旧会话，点「返回游戏」重新载入即可。无需手动导出、导入，也无需 Root 或联网。未结算的战斗和未保存操作不会保留。游戏再次保存前可在修改器「账户信息」撤回上次写入。
 
@@ -50,7 +52,7 @@ This project is still being worked on. It is unofficial and is not affiliated wi
 
 
 
-The source tracks upstream **v0.2.11, Android build 9145** with data revision r54. The second Chinese release uses Android build **9146** and the same r54 resources.
+The source tracks upstream **v0.2.11, Android build 9145** with data revision r54. The third Chinese release uses Android build **9147** and the same r54 resources.
 
 Only install updates signed with the same key as the installed app to retain your save.
 
@@ -134,7 +136,9 @@ Daily login rewards use your local save and date.
 
 ## Install
 
-[Download the Simplified Chinese APK, build 9146](https://github.com/iitzFranda/ffbe-offline/releases/download/v0.2.11-zh-cn.2/exvius-offline-v0.2.11-zh-cn.2.apk). Install over the previous standalone r54 Chinese build to keep your save and installed data. No new resource download or import is needed if the game already runs. Keep the legacy v0.2.7 preview installed to retain its separate saves. A fresh standalone installation needs the full r54 ZIP or a network download.
+[Download the Simplified Chinese APK, build 9147](https://github.com/iitzFranda/ffbe-offline/releases/download/v0.2.11-zh-cn.3/exvius-offline-v0.2.11-zh-cn.3.apk). Install over the previous standalone r54 Chinese build to keep your save and installed data. No new resource download or import is needed if the game already runs. Keep the legacy v0.2.7 preview installed to retain its separate saves. A fresh standalone installation needs the full r54 ZIP or a network download.
+
+The optional [save editor v0.3.0](https://github.com/iitzFranda/ffbe-save-editor/releases/download/v0.3.0/lapis-editor-v0.3.0.apk) supports direct editing on Android 11 and later. Finish battles and wait for the game to save on the home screen before switching to the editor. Writing changes ends the background game session. Return to the game and enter from the title screen to load the updated save.
 
 ## Updates and offline play
 
