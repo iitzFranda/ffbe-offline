@@ -97,10 +97,18 @@ For public builds use `--zh-cn-release` with the reviewed r54 inputs above, `--k
 
 - Package: `com.exvius.offline.zhcn`. The build disables Android debugging and verifies the release certificate before writing the output.
 - Certificate SHA-256: `8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed`. Keep this identity and increase versionCode on future releases. Review binary manifest attributes and base hashes when updating upstream.
-- The editor-enabled Chinese r54 build uses Android versionCode `9148` and versionName `0.2.11-zhCN4`. For each new release, update `ZH_CN_VERSION_CODE` and `ZH_CN_VERSION_NAME` in `source/exvius/build_zh_cn_preview.py`. The version code must exceed every previously published Chinese build. For the pinned v0.2.11 manifest, the replacement name must occupy the same 12 UTF-16 code units as `offline.2.11`. Verify both fields in the signed APK with `aapt2 dump badging`.
+- The editor-enabled Chinese r54 build uses Android versionCode `9149` and versionName `0.2.11-zhCN5`. For each new release, update `ZH_CN_VERSION_CODE` and `ZH_CN_VERSION_NAME` in `source/exvius/build_zh_cn_preview.py`. The version code must exceed every previously published Chinese build. For the pinned v0.2.11 manifest, the replacement name must occupy the same 12 UTF-16 code units as `offline.2.11`. Verify both fields in the signed APK with `aapt2 dump badging`.
 - Keep the reviewed upstream base at build 9145 for r54 data compatibility checks. A Chinese-only APK update does not change the data revision or require a new ZIP. Compare the embedded `assets/preview-data-manifest.json` with the previous r54 release before publishing.
 - The original r54 standalone test used this identity. The legacy v0.2.7 preview uses a separate sandbox. Keep that installation for its saves. A new sandbox needs the full resource bundle or network download.
 - Reserve `--standalone-test` for development on isolated devices with a separate development key. It has the same package ID as the release. Do not distribute debug builds or sign them with the release key.
+
+### Simplified Chinese shop and summon screens in 9149
+
+Build the unit catalogue first, then follow `FFBE_localization/docs/zh-cn-shop.md` in the sibling localization checkout. Use the merged `unit-ui.json`, `mst-text.json` and `shop-captions.zip` for `--unit-ui`, `--mst-text` and `--ui-sprites`. The shop catalogue also reads the r54 ordering in `source/server/content/permanent_shops.json`. Keep the current language, navigation, quest, story, battle and editor inputs.
+
+The v0.2.11 ARM64 changes select translated display strings and approved pixel rectangles. They retain native prices, exchange limits, reward data, season IDs and button targets. The dropdown keeps the live counts. Translated step labels use the panel's system font fallback for Chinese glyphs. English mode keeps the stock font and artwork. Recheck the native call sites and the frame layout digest before adapting a different upstream release.
+
+For a local check, run `python -m unittest test_zh_cn_preview test_editor_link test_offline_bundle` with `source/exvius` on `PYTHONPATH`. In the emulator check a bundle list and details, material categories, a shop filter with a nonzero count, step rewards and the English round trip.
 
 ### Direct save editing in Chinese builds 9147 and later
 

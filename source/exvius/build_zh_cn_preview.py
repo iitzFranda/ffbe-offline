@@ -226,6 +226,21 @@ UNIT_TEXT_RANGES = (
     (0x026f5cb8, 0x0271ae74),  # Vision card details, equipment and enhancement.
 )
 UNIT_TEXT_TARGETS = {GAME_SCENE_GET_TEXT: 'options_get_text', TEXT_MANAGER_GET_TEXT: 'options_text_manager'}
+# The r54 shop and summon screens use the same two getters. Other calls in
+# these ranges load art, compute prices or handle transactions; leave them alone.
+SHOP_TEXT_RANGES = (
+    (0x01e63b38, 0x01e76094),  # Shop home, list, category and balance labels.
+    (0x0211d168, 0x021954a0),  # Summon list, ticket/step previews, confirmations and results.
+    (0x0229a0f8, 0x022b3dec),  # Town stores, vault and exchange.
+    (0x024c9664, 0x0251c2a0),  # Bundle details, exchange shops, slots and recovery.
+)
+SHOP_LITERAL = re.compile(r'(?:STEP [0-9]{1,2} ?/ ?[0-9]{1,2}|[0-9]{1,3}(?:\+[0-9]{1,2})? summons?)')
+SHOP_PROMPTS = frozenset((
+    "Rewards: ", "Season: ",
+    "This shop's limited stock is already full.",
+    "You need 10,000,000 Gil to refresh stock.",
+    "Spend 10,000,000 Gil to restore this shop's limited stock?",
+))
 UNIT_UI_CODE_RANGES = (
     (0x019cdbfc, 0x019ce4f8),  # Active unit sort criterion.
     (0x019d5218, 0x019d5558),  # Friend activity time display.
@@ -423,7 +438,8 @@ def read_catalog(path, max_bytes=1024, *, master=False):
     for key, value in text.items():
         # Commas in the engine's composite effect keys separate numeric operation IDs.
         template = master and EFFECT_TEMPLATE.fullmatch(key)
-        if len(key) > 96 or (not template and not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_. -]{0,95}', key)):
+        literal = not master and (SHOP_LITERAL.fullmatch(key) or key in SHOP_PROMPTS)
+        if len(key) > 96 or (not template and not literal and not re.fullmatch(r'[A-Za-z0-9_][A-Za-z0-9_. -]{0,95}', key)):
             raise ValueError(f'Invalid UI text key: {key}')
         if master and not (key.startswith('MST_') or FIELD_EFFECT.fullmatch(key)):
             raise ValueError(f'Invalid master text key: {key}')
@@ -521,6 +537,17 @@ UNIT_CAPTION_FRAME = re.compile(
 # the pair of languages.
 MAX_UI_FRAMES = 2048
 MAX_UI_SPRITE_BYTES = 512 * 1024 * 1024
+SHOP_LAYOUT_SHA256 = 'fde600bea88a38973f058be3dd1fc53d0159db36a280ed11c32e1c8d4350cf82'
+
+
+def shop_layout(frames):
+    """Only accept the reviewed set of shop labels, including native atlas rectangles and dimensions."""
+    selected = {k: row for k, row in frames.items() if isinstance(row, dict) and row.get('scope') == 'shop'}
+    if selected:
+        encoded = json.dumps(selected, sort_keys=True, separators=(',', ':')).encode('ascii')
+        if hashlib.sha256(encoded).hexdigest() != SHOP_LAYOUT_SHA256:
+            raise ValueError('Unexpected shop UI layout')
+    return selected
 
 
 def pack_sort_sprites(path):
@@ -560,6 +587,7 @@ def pack_sort_sprites(path):
         frames = json.loads(bundle.read('frames.json'))
         if not isinstance(frames, dict) or not 1 <= len(frames) <= MAX_UI_FRAMES:
             raise ValueError(f'Expected between 1 and {MAX_UI_FRAMES} UI frames')
+        shop_frames = shop_layout(frames)
         table = bytearray(struct.pack('<II', len(frames), 0))
         payload_base = len(table) + len(frames) * record.size
         pixels = bytearray()
@@ -647,11 +675,13 @@ def pack_sort_sprites(path):
                                 r'|title_animation|common_animation|rankingbattle_animation|equipgrow_animation|loading_txt'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name) \
-                    and not is_tutorial_page and not UNIT_CAPTION_FRAME.fullmatch(name):
+                    and not is_tutorial_page and name not in shop_frames and not UNIT_CAPTION_FRAME.fullmatch(name):
                 raise ValueError(f'Unsupported UI frame: {name}')
             left, top, width, height = frame['rect']
             atlas_width, atlas_height = frame['atlas']
             expected_size = (640, 755) if is_tutorial_page else fixed_frame_sizes.get(name)
+            if name in shop_frames:
+                expected_size = tuple(shop_frames[name]['rect'][2:])
             valid_size = (width, height) == expected_size if expected_size else 0 < width <= 512 and 0 < height <= 512
             if not (valid_size and 0 <= left and 0 <= top
                     and left + width <= atlas_width <= 4096 and top + height <= atlas_height <= 4096
@@ -754,8 +784,14 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             raise ValueError(f'{key} must contain exactly one %s placeholder')
 
     entry_labels = OPTIONS_ENTRY_LABELS + (NAVIGATION_ENTRY_LABELS if navigation_text else ())
+    shop = bool(digest == LIB_HASH_V0211 and unit_ui and 'SG_BUNDLE_LIMIT' in unit_ui)
     if unit_ui:
         entry_labels += ('unit_layout_caption', 'inventory_refresh_caption')
+    if shop:
+        entry_labels += ('shop_archive_caption', 'shop_step_caption', 'shop_link_caption', 'shop_filter_title',
+                         'shop_product_name', 'shop_product_description', 'shop_header', 'shop_stock_prompt')
+        if sort_sprites:
+            entry_labels += ('shop_disk_texture', 'shop_cached_texture', 'shop_banner_sprite')
     if text or sort_sprites:
         state_position = {LIB_HASH: 0x03de4000, LIB_HASH_V027: 0x03e80000, LIB_HASH_V0211: 0x03ea8000}[digest]
         state_header = next(offset for offset in load_headers if PROGRAM_HEADER.unpack_from(original, offset)[:4] ==
@@ -801,6 +837,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         options_code, data_label, options_data = options_source.partition('\noptions_caption_font:')
         if navigation_text:
             options_code += '\n' + read_assembly(NAVIGATION_ASSEMBLY)
+        if shop:
+            options_code += '\n' + read_assembly(ASSEMBLY.with_name('zh_cn_shop_arm64.s'))
         source = source.replace('@OPTIONS_CODE@', options_code)
         source = source.replace('@OPTIONS_DATA@', data_label + options_data)
     else:
@@ -868,7 +906,16 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         patched[offset:offset + 4] = assemble(assembler, code, address)
 
     if sort_sprites:
-        for address in (0x02144758, 0x02134798, 0x021347d8, 0x02589210):
+        texture_sites = (0x02144758, 0x02134798, 0x021347d8, 0x02589210)
+        if shop:
+            # Normal, step-up, ticket-only, anniversary, ad and confirmation layouts.
+            texture_sites += (
+                0x0212c9a8, 0x0212c9e8, 0x021372f0, 0x02137330, 0x0213a3f0, 0x0213a430,
+                0x02141518, 0x02141558, 0x021565a8, 0x021565e8, 0x02158840, 0x02158880,
+                0x0216ae74, 0x0216aeb4, 0x0218aa44, 0x0218aa84, 0x02187e20, 0x02187e64,
+                0x024f8bf8,  # Exchange listing. Leave its pressed-state highlight alone.
+            )
+        for address in texture_sites:
             offset = code_offset(text_segments, address, 4)
             if original[offset:offset + 4] != assemble(assembler, 'bl #0x01f39248', address):
                 raise ValueError(f'Unexpected catalogue texture call at {address:#x}')
@@ -900,7 +947,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         for address, offset, name in ui_call_sites(original, text_segments, ranges, targets):
             patched[offset:offset + 4] = assemble(assembler, f'bl #{ui_entries[name]:#x}', address)
         if unit_ui:
-            for address, offset, name in ui_call_sites(patched, text_segments, UNIT_TEXT_RANGES, UNIT_TEXT_TARGETS):
+            text_ranges = UNIT_TEXT_RANGES + (SHOP_TEXT_RANGES if shop else ())
+            for address, offset, name in ui_call_sites(patched, text_segments, text_ranges, UNIT_TEXT_TARGETS):
                 patched[offset:offset + 4] = assemble(assembler, f'bl #{ui_entries[name]:#x}', address)
             layout_target = {0x013621c0: 'unit_layout_caption'}
             for address, offset, name in ui_call_sites(original, text_segments, UNIT_UI_CODE_RANGES, layout_target):
@@ -914,6 +962,32 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             specific_sites.append((0x0220ed50, 'bl', 0x0137bc70, 'inventory_refresh_caption'))
             specific_sites.extend((address, 'bl', GAME_SCENE_GET_TEXT, 'options_get_text')
                                   for address in (0x020302ec, 0x02030758))
+        if shop:
+            specific_sites.extend((
+                (0x01e4d13c, 'bl', GAME_SCENE_GET_TEXT, 'options_get_text'),  # Home summon hint.
+                (0x0228ee3c, 'bl', GAME_SCENE_GET_TEXT, 'options_get_text'),  # Town summon hint.
+                (0x04222068, 'bl', 0x04218f50, 'shop_archive_caption'),
+                (0x04218028, 'bl', 0x01380970, 'shop_filter_title'),
+                (0x0421b298, 'bl', 0x03f1b5dc, 'shop_step_caption'),
+                (0x041fd574, 'bl', 0x01e7b8a4, 'shop_link_caption'),
+                (0x04211644, 'bl', 0x01e7b8a4, 'shop_link_caption'),
+                (0x04211eb8, 'bl', 0x01e7b8a4, 'shop_link_caption'),
+                (0x041f06b0, 'bl', 0x01e7b8a4, 'shop_link_caption'),
+                (0x041f1160, 'bl', 0x01345ae0, 'shop_stock_prompt'),
+                (0x041f1670, 'bl', 0x041ee64c, 'shop_product_name'),
+                (0x041f172c, 'bl', 0x041ee64c, 'shop_product_description'),
+                (0x041f17e8, 'bl', 0x041ee64c, 'shop_product_name'),
+                (0x041f1a30, 'bl', 0x01325f30, 'shop_header'),
+            ))
+            if navigation_text:
+                specific_sites.append((0x0420d4b4, 'bl', 0x04218f50, 'navigation_archive_filter'))
+            if sort_sprites:
+                specific_sites.extend((
+                    (0x04030350, 'bl', 0x0137d200, 'shop_disk_texture'),
+                    (0x0403d894, 'bl', 0x0137d200, 'shop_disk_texture'),
+                    (0x0403d880, 'bl', 0x0130fd10, 'shop_cached_texture'),
+                    (0x0211cc48, 'bl', 0x01384ec0, 'shop_banner_sprite'),
+                ))
         if options_text:
             specific_sites.extend((
                 (0x0233e9c8, 'b', LAYOUT_SPRITE_FROM_NAME, 'options_batch_named'),
@@ -1121,8 +1195,8 @@ def rebuild_webview_dex(args, staging):
 
 
 RELEASE_CERT_SHA256 = '8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed'
-ZH_CN_VERSION_CODE = 9148
-ZH_CN_VERSION_NAME = '0.2.11-zhCN4'
+ZH_CN_VERSION_CODE = 9149
+ZH_CN_VERSION_NAME = '0.2.11-zhCN5'
 
 
 def check_release_signer(report):

@@ -1,3 +1,4 @@
+import hashlib
 import json
 from pathlib import Path
 import struct
@@ -10,6 +11,7 @@ from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 
 from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MAX_UI_FRAMES,
                                  RELEASE_CERT_SHA256, TEXT_MANAGER_GET_TEXT,
+                                 SHOP_TEXT_RANGES, shop_layout,
                                  UNIT_TEXT_RANGES, UNIT_TEXT_TARGETS, ZH_CN_VERSION_CODE, ZH_CN_VERSION_NAME, assemble,
                                  assemble_block, check_release_signer, pack_sort_sprites, read_catalog, standalone_identity,
                                  ui_call_sites)
@@ -145,6 +147,45 @@ class UnitFrameTests(unittest.TestCase):
                 z.writestr("frames.json", json.dumps(dict.fromkeys(range(MAX_UI_FRAMES + 1))))
             with self.assertRaisesRegex(ValueError, "UI frames"):
                 pack_sort_sprites(path)
+
+
+class ShopDisplayTests(unittest.TestCase):
+    def test_extra_caption_keys_are_explicit_and_do_not_expand_the_master_key_syntax(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "catalog.json"
+            for key in ("STEP 1 / 7", "10+1 summons", "1 summon", "Season: ",
+                        "Spend 10,000,000 Gil to restore this shop's limited stock?"):
+                path.write_text(json.dumps({key: "测试"}), encoding="utf8")
+                self.assertEqual(read_catalog(path), {key: "测试"})
+                with self.assertRaises(ValueError):
+                    read_catalog(path, master=True)
+            for key in ("STEP 1 / 70/2", "foo/bar", "10+1 summons!", "MST_SHOP_NAME_2/3"):
+                path.write_text(json.dumps({key: "测试"}), encoding="utf8")
+                with self.assertRaises(ValueError):
+                    read_catalog(path)
+
+    def test_shop_scope_does_not_authorize_extra_frames_or_moved_pixel_bands(self):
+        self.assertEqual(shop_layout({"ordinary.png": {"atlas": [24, 24]}}), {})
+        fake = {"fake.png": {"scope": "shop", "atlas": [18, 9], "rect": [0, 0, 12, 6]}}
+        with self.assertRaisesRegex(ValueError, "shop UI layout"):
+            shop_layout(fake)
+        digest = hashlib.sha256(json.dumps(fake, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        with patch('build_zh_cn_preview.SHOP_LAYOUT_SHA256', digest):
+            self.assertEqual(shop_layout(fake), fake)
+            fake["fake.png"]["rect"][1] = 1
+            with self.assertRaisesRegex(ValueError, "shop UI layout"):
+                shop_layout(fake)
+
+    def test_shop_getters_only_redirect_text_and_preserve_non_text_calls(self):
+        assembler = Ks(KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN)
+        self.assertTrue(all(left[1] <= right[0] for left, right in zip(SHOP_TEXT_RANGES, SHOP_TEXT_RANGES[1:])))
+        for start, end in SHOP_TEXT_RANGES:
+            self.assertTrue(start % 4 == end % 4 == 0 and end > start)
+            targets = (TEXT_MANAGER_GET_TEXT, 0x01345ae0, GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME)
+            code = b''.join(assemble(assembler, f'bl #{target:#x}', start + i * 4)
+                            for i, target in enumerate(targets))
+            sites = list(ui_call_sites(code, [(0, start, len(code))], [(start, start + len(code))], UNIT_TEXT_TARGETS))
+            self.assertEqual(sites, [(start, 0, 'options_text_manager'), (start + 8, 8, 'options_get_text')])
 
 
 class AssemblyTests(unittest.TestCase):

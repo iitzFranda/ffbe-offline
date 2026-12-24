@@ -13,6 +13,30 @@ check_sort_frame_key:
 cmp x9, #5
 b.lo stock_sort_frame
 ldr w12, [x10]
+movz w11, #0x6873 // "shop"
+movk w11, #0x706f, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x7865 // "expt"
+movk w11, #0x7470, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6145 // "Earl"
+movk w11, #0x6c72, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6165 // "earl"
+movk w11, #0x6c72, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x6162 // "bann"
+movk w11, #0x6e6e, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
+movz w11, #0x616c // "labe"
+movk w11, #0x6562, lsl #16
+cmp w12, w11
+b.eq search_ui_frames
 and w13, w12, #0xffffff
 movz w11, #0x6272 // "rb_"
 movk w11, #0x005f, lsl #16
@@ -192,6 +216,11 @@ ldr w12, [x10, #4]
 movz w11, #0x6e6f // "onR_"
 movk w11, #0x5f52, lsl #16
 cmp w12, w11
+b.eq search_ui_frames
+and w13, w12, #0xffffff
+movz w11, #0x6e6f // "on_" in common_label and common_btn
+movk w11, #0x005f, lsl #16
+cmp w13, w11
 b.eq search_ui_frames
 b stock_sort_frame
 check_unit_quest_key:
@@ -493,6 +522,18 @@ b localize_named_texture
 // in the catalogue and update the native texture without changing its geometry.
 localize_catalog_texture:
 mov w8, #1
+b localize_named_texture
+
+// The standalone r54 Home artwork and local menu images are files, loaded
+// by TextureCache. Handle both a fresh image and a cached language switch.
+shop_disk_texture:
+mov w8, #2
+b localize_named_texture
+shop_cached_texture:
+mov w8, #3
+b localize_named_texture
+shop_banner_sprite:
+mov w8, #4
 localize_named_texture:
 stp x29, x30, [sp, #-80]!
 mov x29, sp
@@ -502,9 +543,34 @@ stp x23, x24, [sp, #48]
 str x25, [sp, #64]
 mov w25, w8
 mov x20, x1
+cmp w25, #4
+b.eq shop_banner_read
+cmp w25, #2
+b.eq shop_disk_read
+b.hi shop_cache_read
 bl #0x01f39248
+b texture_loaded
+shop_disk_read:
+bl #0x0137d200
+b texture_loaded
+shop_cache_read:
+bl #0x0130fd10
+b texture_loaded
+shop_banner_read:
+mov x21, x0
+bl #0x01384ec0 // Sprite::initWithFile - returns bool, unlike the texture calls.
+mov x19, x0
+tbz w19, #0, return_sort_frame
+mov x0, x21
+bl #0x02a85c6c // Sprite::getTexture
+cbz x0, return_sort_frame
+mov x24, x0
+b texture_key_from_path
+texture_loaded:
 mov x19, x0
 cbz x19, return_sort_frame
+mov x24, x0
+texture_key_from_path:
 ldrb w9, [x20]
 ldp x10, x11, [x20, #8]
 lsr x12, x9, #1
@@ -571,7 +637,6 @@ b use_texture_key
 use_vortex_title_key:
 adr x20, vortex_title_key
 use_texture_key:
-mov x24, x19
 b read_ui_tile_catalog
 
 // GachaDetailMst::getUseCostValue returns 1 for absent cost entries.
