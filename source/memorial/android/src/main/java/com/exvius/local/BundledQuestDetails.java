@@ -13,7 +13,7 @@ import java.nio.charset.StandardCharsets;
 import org.json.JSONException;
 import org.json.JSONObject;
 
-/** Supplies the v0.1.93 special quest page from the bundled offline text. */
+/** Supplies the special quest page from the bundled offline text. */
 public final class BundledQuestDetails {
     private static final String PATH = "/lapisProd/app/php/web/statics/spChallenge.php";
     private static final String KEY = "MST_SPCHALLENGE_";
@@ -40,12 +40,18 @@ public final class BundledQuestDetails {
             String description = lookup(localized, english, KEY + "DES_" + id);
             String guide = lookup(localized, english, KEY + "SYS_DES_" + id);
             if (!title.isEmpty()) content = "<h1>" + TextUtils.htmlEncode(title) + "</h1>";
-            if (!description.isEmpty()) content += "<p>" + format(description) + "</p>";
-            if (!guide.isEmpty() && !guide.equals(description)) content += "<p>" + format(guide) + "</p>";
+            if (!description.isEmpty() && (!chinese || (!description.equals(title) && !"N/A".equals(description)))) {
+                content += "<p>" + format(description) + "</p>";
+            }
+            if (!guide.isEmpty() && !guide.equals(description)
+                    && (!chinese || (!guide.equals(title) && !"N/A".equals(guide)))) {
+                content += "<p>" + format(guide) + "</p>";
+            }
         } catch (IOException | JSONException error) {
             Log.e("ExviusLocal", "Could not load bundled quest details", error);
         }
-        if (content.isEmpty()) content = "<p>Quest details are unavailable offline.</p>";
+        if (content.isEmpty()) content = chinese
+                ? "<p>暂无该任务的离线说明。</p>" : "<p>Quest details are unavailable offline.</p>";
 
         String html = "<!doctype html><html lang=\"" + (chinese ? "zh-CN" : "en") + "\">"
                 + "<meta charset=\"UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">"

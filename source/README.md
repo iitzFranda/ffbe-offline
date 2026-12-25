@@ -97,10 +97,18 @@ For public builds use `--zh-cn-release` with the reviewed r54 inputs above, `--k
 
 - Package: `com.exvius.offline.zhcn`. The build disables Android debugging and verifies the release certificate before writing the output.
 - Certificate SHA-256: `8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed`. Keep this identity and increase versionCode on future releases. Review binary manifest attributes and base hashes when updating upstream.
-- The editor-enabled Chinese r54 build uses Android versionCode `9149` and versionName `0.2.11-zhCN5`. For each new release, update `ZH_CN_VERSION_CODE` and `ZH_CN_VERSION_NAME` in `source/exvius/build_zh_cn_preview.py`. The version code must exceed every previously published Chinese build. For the pinned v0.2.11 manifest, the replacement name must occupy the same 12 UTF-16 code units as `offline.2.11`. Verify both fields in the signed APK with `aapt2 dump badging`.
+- The editor-enabled Chinese r54 build uses Android versionCode `9150` and versionName `0.2.11-zhCN6`. For each new release, update `ZH_CN_VERSION_CODE` and `ZH_CN_VERSION_NAME` in `source/exvius/build_zh_cn_preview.py`. The version code must exceed every previously published Chinese build. For the pinned v0.2.11 manifest, the replacement name must occupy the same 12 UTF-16 code units as `offline.2.11`. Verify both fields in the signed APK with `aapt2 dump badging`.
 - Keep the reviewed upstream base at build 9145 for r54 data compatibility checks. A Chinese-only APK update does not change the data revision or require a new ZIP. Compare the embedded `assets/preview-data-manifest.json` with the previous r54 release before publishing.
 - The original r54 standalone test used this identity. The legacy v0.2.7 preview uses a separate sandbox. Keep that installation for its saves. A new sandbox needs the full resource bundle or network download.
 - Reserve `--standalone-test` for development on isolated devices with a separate development key. It has the same package ID as the release. Do not distribute debug builds or sign them with the release key.
+
+### Expanded Simplified Chinese resources in 9150
+
+Follow `FFBE_localization/docs/zh-cn-official.md` in the sibling repository after preparing the 9149 inputs. Use the 9149 shop file for `--unit-ui`. From the new output directory pass `official-ui.json` to `--official-ui`, `mst-text.json` to `--mst-text`, `official-captions.zip` to `--ui-sprites`, `official-story.tar` to `--story-patch` and `quest-details.json` to `--quest-details`. Keep `--story-column 8` and the original battle, NPC, navigation, settings, resource bundle and editor options.
+
+The shared text resolver is restricted to the verified r54 native library and an explicit set of UI keys. The builder checks the frame layout signature. Chinese and English pixels are compressed separately. The native loader checks the geometry, inflates a single matching tile, uploads it and frees the buffer. Non-premultiplied textures accept only opaque pixels. The English resolver and resource fallback remain available.
+
+For acceptance, update an isolated device that already has r54 installed. Check the language setting after relaunch, open a special quest detail page, inspect challenge counts, visit the Mog Minister and compare the same exchange menu in English. Verify the original r54 pack manifest and the release certificate before distribution.
 
 ### Simplified Chinese shop and summon screens in 9149
 

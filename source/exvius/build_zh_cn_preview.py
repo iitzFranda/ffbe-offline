@@ -12,6 +12,7 @@ import subprocess
 import tarfile
 import tempfile
 import zipfile
+import zlib
 
 from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 from editor_link import editor_manifest, editor_tables
@@ -455,11 +456,17 @@ def read_catalog(path, max_bytes=1024, *, master=False):
     return text
 
 
-def encode_catalog(text):
+def encode_catalog(text, shared=()):
     # Each row stores two lengths followed by the key and its NUL-terminated value.
+    # The shared UI resolver only returns strings in the first len(shared)
+    # slots. The hash directory still covers all keys and is sorted separately.
+    if shared and not set(shared) <= text.keys():
+        raise ValueError("Missing shared UI labels")
     rows = bytearray()
     index = []
-    for ordinal, (key, value) in enumerate(sorted(text.items())):
+    ordered = sorted(text, key=lambda key: (key not in shared, key)) if shared else sorted(text)
+    for ordinal, key in enumerate(ordered):
+        value = text[key]
         key_bytes = key.encode('ascii')
         value_bytes = value.encode('utf-8')
         hashed = 0xcbf29ce484222325
@@ -535,8 +542,12 @@ UNIT_CAPTION_FRAME = re.compile(
 # The reader uses a 32-bit count and relative offsets. Bound both record count
 # and uncompressed size, since a tutorial page alone costs nearly 4 MiB for
 # the pair of languages.
-MAX_UI_FRAMES = 2048
+MAX_UI_FRAMES = 3072
 MAX_UI_SPRITE_BYTES = 512 * 1024 * 1024
+# Aggregate EN + CN pixels. The runtime inflates only one tile at a time.
+MAX_INFLATED_UI_BYTES = 1280 * 1024 * 1024
+MAX_UI_TILE_BYTES = 16 * 1024 * 1024
+OFFICIAL_LAYOUT_SHA256 = 'bb8a9f3f2d1a5ee96a9a151554c5e7e2c64488acb9f614cbbb653b87ecc705c9'
 SHOP_LAYOUT_SHA256 = 'fde600bea88a38973f058be3dd1fc53d0159db36a280ed11c32e1c8d4350cf82'
 
 
@@ -550,7 +561,16 @@ def shop_layout(frames):
     return selected
 
 
-def pack_sort_sprites(path):
+def official_layout(frames):
+    selected = {k: row for k, row in frames.items() if isinstance(row, dict) and row.get('scope') == 'official'}
+    if selected:
+        encoded = json.dumps(selected, sort_keys=True, separators=(',', ':')).encode('ascii')
+        if hashlib.sha256(encoded).hexdigest() != OFFICIAL_LAYOUT_SHA256:
+            raise ValueError('Unexpected official UI layout')
+    return selected
+
+
+def pack_sort_sprites(path, *, compressed=False):
     if path is None:
         return b''
     # Pixel rectangle, atlas size, payload offsets, then last uploaded GPU texture and locale.
@@ -588,9 +608,12 @@ def pack_sort_sprites(path):
         if not isinstance(frames, dict) or not 1 <= len(frames) <= MAX_UI_FRAMES:
             raise ValueError(f'Expected between 1 and {MAX_UI_FRAMES} UI frames')
         shop_frames = shop_layout(frames)
-        table = bytearray(struct.pack('<II', len(frames), 0))
+        official_frames = official_layout(frames)
+        approved = shop_frames | official_frames
+        table = bytearray(struct.pack('<II', len(frames), int(compressed)))
         payload_base = len(table) + len(frames) * record.size
         pixels = bytearray()
+        total = 0
         for name, frame in sorted(frames.items()):
             is_tutorial_page = tutorial_page.fullmatch(name) is not None
             if not re.fullmatch(r'(?:sort_[a-z0-9_]+|unit_equip_category_[a-z0-9_]+'
@@ -675,13 +698,13 @@ def pack_sort_sprites(path):
                                 r'|title_animation|common_animation|rankingbattle_animation|equipgrow_animation|loading_txt'
                                 r'|quest_unavailable_(?:ability|attack|item|limit|magic|special|summon)'
                                 r'|event_skip(?:button[12])?|event_pause-08)\.png', name) \
-                    and not is_tutorial_page and name not in shop_frames and not UNIT_CAPTION_FRAME.fullmatch(name):
+                    and not is_tutorial_page and name not in approved and not UNIT_CAPTION_FRAME.fullmatch(name):
                 raise ValueError(f'Unsupported UI frame: {name}')
             left, top, width, height = frame['rect']
             atlas_width, atlas_height = frame['atlas']
             expected_size = (640, 755) if is_tutorial_page else fixed_frame_sizes.get(name)
-            if name in shop_frames:
-                expected_size = tuple(shop_frames[name]['rect'][2:])
+            if name in approved:
+                expected_size = tuple(approved[name]['rect'][2:])
             valid_size = (width, height) == expected_size if expected_size else 0 < width <= 512 and 0 < height <= 512
             if not (valid_size and 0 <= left and 0 <= top
                     and left + width <= atlas_width <= 4096 and top + height <= atlas_height <= 4096
@@ -689,22 +712,32 @@ def pack_sort_sprites(path):
                 raise ValueError(f'Invalid pixel rectangle for {name}')
             name_offset = payload_base + len(pixels)
             pixels.extend(name.encode('ascii') + b'\0')
-            english_offset = payload_base + len(pixels)
-            if english_offset + width * height * 8 > MAX_UI_SPRITE_BYTES:
+            size = width * height * 4
+            total += size * 2
+            if size > MAX_UI_TILE_BYTES or total > MAX_INFLATED_UI_BYTES:
                 raise ValueError('UI frame catalog exceeds uncompressed size limit')
+            offsets = []
             for locale in ('en', 'cn'):
                 member = f'{locale}/{name}.rgba'
-                if bundle.getinfo(member).file_size != width * height * 4:
+                if bundle.getinfo(member).file_size != size:
                     raise ValueError(f'Invalid RGBA tile size: {member}')
-                pixels.extend(bundle.read(member))
+                raw = bundle.read(member)
+                offsets.append(payload_base + len(pixels))
+                if compressed:
+                    stream = zlib.compress(raw, 3)
+                    pixels.extend(struct.pack('<II', len(stream), size))
+                    pixels.extend(stream)
+                else:
+                    pixels.extend(raw)
+                if payload_base + len(pixels) > MAX_UI_SPRITE_BYTES:
+                    raise ValueError('UI frame catalog exceeds payload size limit')
             table.extend(record.pack(left, top, width, height, atlas_width, atlas_height,
-                                     name_offset, english_offset, english_offset + width * height * 4,
-                                     0, 0, 0))
+                                     name_offset, *offsets, 0, 0, 0))
     return table + pixels
 
 
 def patch_library(original, options_text=None, navigation_text=None, story_column=None, battle_dialogue=False,
-                  npc_names=None, mst_text=None, unit_ui=None, sort_sprites=b'', quest_details=False):
+                  npc_names=None, mst_text=None, unit_ui=None, sort_sprites=b'', quest_details=False, official_ui=None):
     digest = hashlib.sha256(original).hexdigest()
     if digest not in (LIB_HASH, LIB_HASH_V027, LIB_HASH_V0211):
         raise ValueError('The native library differs from the supported v0.1.93, v0.2.7 and v0.2.11 builds')
@@ -774,7 +807,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
     source = source.replace('@SUMMON_FREE_POSSESSION_ENTRY@', 'b skip_free_summon_possession' if sort_sprites else '')
     text = dict(options_text or {})
     for key, value in [*(navigation_text or {}).items(), *(npc_names or {}).items(), *(mst_text or {}).items(),
-                       *(unit_ui or {}).items()]:
+                       *(unit_ui or {}).items(), *(official_ui or {}).items()]:
         if key in text and text[key] != value:
             raise ValueError(f'Conflicting UI translations for {key}')
         text[key] = value
@@ -785,6 +818,10 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
 
     entry_labels = OPTIONS_ENTRY_LABELS + (NAVIGATION_ENTRY_LABELS if navigation_text else ())
     shop = bool(digest == LIB_HASH_V0211 and unit_ui and 'SG_BUNDLE_LIMIT' in unit_ui)
+    if official_ui:
+        if digest != LIB_HASH_V0211:
+            raise ValueError('The shared Chinese UI catalogue is pinned to r54')
+        entry_labels += ('official_main_text', 'official_formatted_text')
     if unit_ui:
         entry_labels += ('unit_layout_caption', 'inventory_refresh_caption')
     if shop:
@@ -802,7 +839,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         state_offset = (state_memsize + 7) & ~7
         # An initialization guard followed by one 24-byte libc++ string per key.
         index_offset = state_offset + 8 + 24 * len(text)
-        index, catalog = encode_catalog(text)
+        index, catalog = encode_catalog(text, official_ui or ())
         catalog_offset = index_offset + len(index)
         sort_offset = catalog_offset + len(catalog)
         if sort_sprites:
@@ -839,6 +876,11 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             options_code += '\n' + read_assembly(NAVIGATION_ASSEMBLY)
         if shop:
             options_code += '\n' + read_assembly(ASSEMBLY.with_name('zh_cn_shop_arm64.s'))
+        if official_ui:
+            limit = state_address + 8 + 24 * len(official_ui)
+            options_code += '\n' + (read_assembly(ASSEMBLY.with_name('zh_cn_official_arm64.s'))
+                                    .replace('@MAIN_UI_PAGE@', hex(limit & ~0xfff))
+                                    .replace('@MAIN_UI_OFFSET@', hex(limit & 0xfff)))
         source = source.replace('@OPTIONS_CODE@', options_code)
         source = source.replace('@OPTIONS_DATA@', data_label + options_data)
     else:
@@ -915,6 +957,21 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                 0x0216ae74, 0x0216aeb4, 0x0218aa44, 0x0218aa84, 0x02187e20, 0x02187e64,
                 0x024f8bf8,  # Exchange listing. Leave its pressed-state highlight alone.
             )
+        if official_ui:
+            texture_sites += (
+                0x01a46354, 0x01a464a8,  # Standalone UI files loaded by LayoutUtils.
+                0x01aa1710, 0x01fd6dec,  # Playback chapters and town entry titles.
+                0x02031494, 0x020314d0,  # Battle tutorial.
+                0x02168728, 0x02168794, 0x02168ae4, 0x02168b50,  # Ticket backgrounds.
+                0x021ac82c, 0x021af1d0, 0x021b0104, 0x021b0d38, 0x021b14ac, 0x021b1f9c, 0x021b2a48,
+                0x0225afd0, 0x0225d620, 0x02263110,  # Area map, towns and dungeons.
+                0x022b6404, 0x022b6470, 0x022b83e4, 0x022b8424, 0x022b8584, 0x022b85c4,
+                0x022b8890, 0x022bbab4, 0x022bce80,  # World selector.
+                0x022c4664, 0x022c4a5c,  # Daily login.
+                0x022dbb28, 0x022df72c, 0x022df74c, 0x022e86c0, 0x022e8d38, 0x022e8fc8,
+                0x022e925c, 0x022e9340,  # Library.
+                0x024c4cac, 0x025466a8, 0x025466d0, 0x0254af4c,  # Panel and daily quest rewards.
+            )
         for address in texture_sites:
             offset = code_offset(text_segments, address, 4)
             if original[offset:offset + 4] != assemble(assembler, 'bl #0x01f39248', address):
@@ -958,6 +1015,11 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             (0x01e8064c, 'bl', LAYOUT_SPRITE_FROM_NAME, back_hook),
             (0x01e80698, 'bl', LAYOUT_SPRITE_FROM_NAME, back_hook),
         ]
+        if official_ui:
+            specific_sites.extend((
+                (0x04228768, 'bl', 0x01a34728, 'official_main_text'),
+                (0x01a34a0c, 'bl', 0x0134ce60, 'official_formatted_text'),
+            ))
         if unit_ui:
             specific_sites.append((0x0220ed50, 'bl', 0x0137bc70, 'inventory_refresh_caption'))
             specific_sites.extend((address, 'bl', GAME_SCENE_GET_TEXT, 'options_get_text')
@@ -1195,8 +1257,8 @@ def rebuild_webview_dex(args, staging):
 
 
 RELEASE_CERT_SHA256 = '8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed'
-ZH_CN_VERSION_CODE = 9149
-ZH_CN_VERSION_NAME = '0.2.11-zhCN5'
+ZH_CN_VERSION_CODE = 9150
+ZH_CN_VERSION_NAME = '0.2.11-zhCN6'
 
 
 def check_release_signer(report):
@@ -1262,7 +1324,8 @@ def build_apk(args):
     npc_names = read_catalog(args.npc_names)
     mst_text = read_catalog(args.mst_text, max_bytes=8192, master=True)
     unit_ui = read_catalog(args.unit_ui)
-    sort_sprites = pack_sort_sprites(args.sort_sprites)
+    official_ui = read_catalog(args.official_ui)
+    sort_sprites = pack_sort_sprites(args.sort_sprites, compressed=bool(official_ui))
     if any(not re.fullmatch(r'MST_NPC_NAME_[0-9]+', name) for name in npc_names):
         raise ValueError('The dialogue NPC catalogue can only contain NPC name keys')
     zipalign = args.build_tools / ('zipalign.exe' if os.name == 'nt' else 'zipalign')
@@ -1304,7 +1367,7 @@ def build_apk(args):
                     contents = patch_library(contents, options_text, navigation_text, args.story_column,
                                              battle_dialogue=args.battle_patch is not None, npc_names=npc_names,
                                              mst_text=mst_text, unit_ui=unit_ui, sort_sprites=sort_sprites,
-                                             quest_details=args.quest_details is not None)
+                                             quest_details=args.quest_details is not None, official_ui=official_ui)
                 elif args.story_patch and member.filename == BOOTSTRAP_DEX:
                     contents = bootstrap_dex
                 elif (args.story_patch or args.quest_details) and member.filename == WEBVIEW_DEX:
@@ -1362,6 +1425,7 @@ def main():
     parser.add_argument('--mst-text', type=Path, help='Local Simplified Chinese master text catalogue')
     parser.add_argument('--quest-details', type=Path, help='Local bilingual special quest detail catalogue')
     parser.add_argument('--unit-ui', type=Path, help='Simplified Chinese unit detail and equipment captions')
+    parser.add_argument('--official-ui', type=Path, help='Verified r54 main UI strings eligible for shared lookup')
     parser.add_argument('--sort-sprites', '--ui-sprites', type=Path,
                         help='Local bundle of matched English and Chinese UI sprites')
     parser.add_argument('--android-jar', type=Path, help='Android SDK platform android.jar for rebuilding Java code')

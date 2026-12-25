@@ -10,394 +10,16 @@ short_sort_frame_key:
 lsr w9, w9, #1
 add x10, x1, #1
 check_sort_frame_key:
+// The table is sorted by ASCII basename. A binary search plus exact
+// frame/atlas validation replaces the growing hand-coded prefix list.
 cmp x9, #5
 b.lo stock_sort_frame
-ldr w12, [x10]
-movz w11, #0x6873 // "shop"
-movk w11, #0x706f, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x7865 // "expt"
-movk w11, #0x7470, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6145 // "Earl"
-movk w11, #0x6c72, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6165 // "earl"
-movk w11, #0x6c72, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6162 // "bann"
-movk w11, #0x6e6e, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x616c // "labe"
-movk w11, #0x6562, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-and w13, w12, #0xffffff
-movz w11, #0x6272 // "rb_"
-movk w11, #0x005f, lsl #16
-cmp w13, w11
-b.eq search_ui_frames
-movz w11, #0x6765 // "eg_"
-movk w11, #0x005f, lsl #16
-cmp w13, w11
-b.eq search_ui_frames
-movz w11, #0x6172 // "rare"
-movk w11, #0x6572, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6573 // "sett"
-movk w11, #0x7474, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6f73 // "sort"
-movk w11, #0x7472, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x7665 // "even"
-movk w11, #0x6e65, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x7365 // "esca"
-movk w11, #0x6163, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x696d // "midd"
-movk w11, #0x6464, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x696d // "mini"
-movk w11, #0x696e, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x616d // "mail"
-movk w11, #0x6c69, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6964 // "dic_"
-movk w11, #0x5f63, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x696d // "miss"
-movk w11, #0x7373, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6f68 // "home"
-movk w11, #0x656d, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x7073 // "sp_d"
-movk w11, #0x645f, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x7073 // "spd_"
-movk w11, #0x5f64, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x7173 // "sq_l"
-movk w11, #0x6c5f, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x7173 // "sq_n"
-movk w11, #0x6e5f, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6568 // "help"
-movk w11, #0x706c, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x7263 // "cre_"
-movk w11, #0x5f65, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6361 // "achi"
-movk w11, #0x6968, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6f6d // "mogm"
-movk w11, #0x6d67, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x616c // "larg"
-movk w11, #0x6772, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6170 // "part"
-movk w11, #0x7472, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6f6e // "norm"
-movk w11, #0x6d72, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x7261 // "aren"
-movk w11, #0x6e65, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6172 // "raid"
-movk w11, #0x6469, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6167 // "gach"
-movk w11, #0x6863, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x7573 // "summ"
-movk w11, #0x6d6d, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6f74 // "town"
-movk w11, #0x6e77, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x656d // "menu"
-movk w11, #0x756e, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6f77 // "worl"
-movk w11, #0x6c72, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6968 // "hint"
-movk w11, #0x746e, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6f6c // "load"
-movk w11, #0x6461, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6874 // "then"
-movk w11, #0x6e65, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6163 // "camp"
-movk w11, #0x706d, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x796d // "mypa"
-movk w11, #0x6170, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x7572 // "rule"
-movk w11, #0x656c, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6566 // "fell"
-movk w11, #0x6c6c, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6572 // "resu"
-movk w11, #0x7573, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6572 // "remo"
-movk w11, #0x6f6d, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6573 // "sear"
-movk w11, #0x7261, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6172 // "rank"
-movk w11, #0x6b6e, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-cmp x9, #8
-b.lo stock_sort_frame
-movz w11, #0x6f63 // "comm"
-movk w11, #0x6d6d, lsl #16
-cmp w12, w11
-b.ne check_unit_quest_key
-ldr w12, [x10, #4]
-movz w11, #0x6e6f // "onR_"
-movk w11, #0x5f52, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-and w13, w12, #0xffffff
-movz w11, #0x6e6f // "on_" in common_label and common_btn
-movk w11, #0x005f, lsl #16
-cmp w13, w11
-b.eq search_ui_frames
-b stock_sort_frame
-check_unit_quest_key:
-movz w11, #0x7571 // "ques"
-movk w11, #0x7365, lsl #16
-cmp w12, w11
-b.eq check_quest_frame_key
-movz w11, #0x6162 // "batt"
-movk w11, #0x7474, lsl #16
-cmp w12, w11
-b.eq check_battle_frame_key
-movz w11, #0x6e75 // "unit"
-movk w11, #0x7469, lsl #16
+add x11, x10, x9
+ldur w12, [x11, #-4]
+movz w11, #0x702e // ".png"
+movk w11, #0x676e, lsl #16
 cmp w12, w11
 b.ne stock_sort_frame
-ldr w12, [x10, #4]
-movz w11, #0x625f // "_bs_"
-movk w11, #0x5f73, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6c5f // "_lab"
-movk w11, #0x6261, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6c5f // "_lea"
-movk w11, #0x6165, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6c5f // "_lat"
-movk w11, #0x7461, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x695f // "_ite"
-movk w11, #0x6574, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x725f // "_rat"
-movk w11, #0x7461, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x725f // "_rar"
-movk w11, #0x7261, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x775f // "_wav"
-movk w11, #0x7661, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6c5f // "_lvu"
-movk w11, #0x7576, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x635f // "_cha"
-movk w11, #0x6168, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x735f // "_ski"
-movk w11, #0x696b, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6d5f // "_mag"
-movk w11, #0x6761, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x735f // "_spe"
-movk w11, #0x6570, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6e5f // "_not"
-movk w11, #0x746f, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x625f // "_btn"
-movk w11, #0x6e74, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x745f // "_tab"
-movk w11, #0x6261, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x655f // "_equ"
-movk w11, #0x7571, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x725f // "_res"
-movk w11, #0x7365, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x735f // "_sta"
-movk w11, #0x6174, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x6d5f // "_mul"
-movk w11, #0x6c75, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x705f // "_par"
-movk w11, #0x7261, lsl #16
-cmp w12, w11
-b.ne stock_sort_frame
-b search_ui_frames
-
-check_quest_frame_key:
-ldr w12, [x10, #4]
-movz w11, #0x5f74 // "t_ra"
-movk w11, #0x6172, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x5f74 // "t_cl"
-movk w11, #0x6c63, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x5f74 // "t_un"
-movk w11, #0x6e75, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x5f74 // "t_ta"
-movk w11, #0x6174, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x5f74 // "t_mi"
-movk w11, #0x696d, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x5f74 // "t_le"
-movk w11, #0x656c, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x5f74 // "t_wa"
-movk w11, #0x6177, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x5f74 // "t_no"
-movk w11, #0x6f6e, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x5f74 // "t_ne"
-movk w11, #0x656e, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x5f74 // "t_st"
-movk w11, #0x7473, lsl #16
-cmp w12, w11
-b.ne stock_sort_frame
-b search_ui_frames
-
-check_battle_frame_key:
-ldr w12, [x10, #4]
-movz w11, #0x656c // "le_a"
-movk w11, #0x615f, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x656c // "le_t"
-movk w11, #0x745f, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x656c // "le_c"
-movk w11, #0x635f, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x656c // "le_l"
-movk w11, #0x6c5f, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x656c // "le_u"
-movk w11, #0x755f, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x656c // "le_p"
-movk w11, #0x705f, lsl #16
-cmp w12, w11
-b.eq search_ui_frames
-movz w11, #0x656c // "lenu"
-movk w11, #0x756e, lsl #16
-cmp w12, w11
-b.ne stock_sort_frame
-
 search_ui_frames:
 stp x29, x30, [sp, #-80]!
 mov x29, sp
@@ -414,17 +36,26 @@ read_ui_tile_catalog:
 adrp x21, #@SORT_SPRITE_PAGE@
 add x21, x21, #@SORT_SPRITE_OFFSET@
 ldr w23, [x21]
-add x22, x21, #8
+mov w25, wzr
 find_sort_tile:
+cmp w25, w23
+b.hs return_sort_frame
+add w8, w23, w25
+lsr w8, w8, #1
+mov w9, #48
+madd x22, x8, x9, x21
+add x22, x22, #8
 ldr w1, [x22, #20]
 add x1, x21, x1
 mov x0, x20
 bl #0x0130e4b0 // strcmp
 cbz w0, matched_sort_tile
-add x22, x22, #48
-subs w23, w23, #1
-b.ne find_sort_tile
-b return_sort_frame
+add w8, w23, w25
+lsr w8, w8, #1
+cmp w0, #0
+csel w23, w8, w23, lt
+csinc w25, w25, w8, lt
+b find_sort_tile
 
 matched_sort_tile:
 adrp x9, #0x03977000
@@ -452,8 +83,6 @@ validate_ui_texture:
 ldr w8, [x24, #0x24] // Texture2D pixel format
 cmp w8, #2 // RGBA8888
 b.ne return_sort_frame
-ldrb w8, [x24, #0x44] // Texture2D premultiplied alpha flag
-cbz w8, return_sort_frame
 ldp w8, w9, [x24, #0x28] // Texture2D pixel dimensions
 ldrh w10, [x22, #16]
 ldrh w11, [x22, #18]
@@ -473,6 +102,61 @@ cmp w9, w25
 ccmp x10, x24, #0, eq
 b.ne return_sort_frame
 upload_sort_tile:
+// Keep the original raw format for older bundles. For r54's extended set,
+// inflate a single validated image only on a texture or language change.
+ldp w8, w9, [x22, #24]
+cmp w23, #0
+csel w8, w9, w8, ne
+add x20, x21, x8
+ldr w21, [x21, #4]
+cbnz w21, inflate_ui_tile
+ldrb w8, [x24, #0x44]
+cbz w8, return_sort_frame
+b upload_raw_tile
+inflate_ui_tile:
+ldp w9, w10, [x20]
+ldp s0, s1, [x22, #8]
+fcvtzu w11, s0
+fcvtzu w12, s1
+mul w11, w11, w12
+lsl w11, w11, #2
+cmp w10, w11
+b.ne return_sort_frame
+cbz w10, return_sort_frame
+mov w9, #0x1000000
+cmp w10, w9
+b.hi return_sort_frame
+str x10, [sp, #72]
+mov w0, w10
+bl #0x0135dda0 // malloc
+cbz x0, return_sort_frame
+ldr w3, [x20]
+add x2, x20, #8
+add x1, sp, #72
+mov x20, x0
+bl #0x0137a560 // uncompress
+cbnz w0, free_failed_tile
+ldr x9, [sp, #72]
+ldp s0, s1, [x22, #8]
+fcvtzu w10, s0
+fcvtzu w11, s1
+mul w10, w10, w11
+lsl w10, w10, #2
+cmp x9, x10
+b.ne free_failed_tile
+// Some offline category banners start as RGB PNGs. Cocos loads them as
+// non-premultiplied RGBA. Premultiplied pixels are interchangeable here
+// only if every alpha byte is fully opaque.
+ldrb w8, [x24, #0x44]
+cbnz w8, upload_raw_tile
+add x11, x20, #3
+check_opaque_ui_tile:
+ldrb w8, [x11], #4
+cmp w8, #255
+b.ne free_failed_tile
+subs x9, x9, #4
+b.ne check_opaque_ui_tile
+upload_raw_tile:
 // The atlas loader can leave eight-byte unpack alignment. These RGBA tiles
 // are tightly packed, including odd-width frames such as the battle reload.
 mov w0, #0x0cf5 // GL_UNPACK_ALIGNMENT
@@ -481,10 +165,7 @@ bl #0x01330f10 // glGetIntegerv
 mov w0, #0x0cf5
 mov w1, #4
 bl #0x01338110 // glPixelStorei
-ldp w8, w9, [x22, #24]
-cmp w23, #0
-csel w8, w9, w8, ne
-add x1, x21, x8
+mov x1, x20
 ldp s0, s1, [x22]
 ldp s2, s3, [x22, #8]
 fcvtzs w2, s0
@@ -493,13 +174,22 @@ fcvtzs w4, s2
 fcvtzs w5, s3
 mov x0, x24
 bl #0x02b1753c // Texture2D::updateWithData
-mov w20, w0
+str w0, [sp, #76]
 mov w0, #0x0cf5
 ldr w1, [sp, #72]
 bl #0x01338110 // glPixelStorei
-cbz w20, return_sort_frame
+cbz w21, check_upload_result
+mov x0, x20
+bl #0x01319830 // free
+check_upload_result:
+ldr w8, [sp, #76]
+cbz w8, return_sort_frame
 stp w23, w25, [x22, #32]
 str x24, [x22, #40]
+b return_sort_frame
+free_failed_tile:
+mov x0, x20
+bl #0x01319830
 return_sort_frame:
 mov x0, x19
 ldp x19, x20, [sp, #16]

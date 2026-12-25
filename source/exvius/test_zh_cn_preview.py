@@ -6,12 +6,14 @@ import tempfile
 import unittest
 from unittest.mock import patch
 import zipfile
+import zlib
 
 from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
+from verify_zh_cn_resources import check_frames, check_text
 
 from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MAX_UI_FRAMES,
                                  RELEASE_CERT_SHA256, TEXT_MANAGER_GET_TEXT,
-                                 SHOP_TEXT_RANGES, shop_layout,
+                                 SHOP_TEXT_RANGES, shop_layout, official_layout, encode_catalog,
                                  UNIT_TEXT_RANGES, UNIT_TEXT_TARGETS, ZH_CN_VERSION_CODE, ZH_CN_VERSION_NAME, assemble,
                                  assemble_block, check_release_signer, pack_sort_sprites, read_catalog, standalone_identity,
                                  ui_call_sites)
@@ -147,6 +149,82 @@ class UnitFrameTests(unittest.TestCase):
                 z.writestr("frames.json", json.dumps(dict.fromkeys(range(MAX_UI_FRAMES + 1))))
             with self.assertRaisesRegex(ValueError, "UI frames"):
                 pack_sort_sprites(path)
+
+
+class OfficialDisplayTests(unittest.TestCase):
+    def test_common_labels_have_an_exclusive_range_before_all_other_data(self):
+        keys = {"MST_UNIT_NAME_8": "兵员", "STEP 1 / 4": "第一阶", "Z_TEXT": "末尾", "A_TEXT": "开始"}
+        index, records = encode_catalog(keys, {"Z_TEXT", "A_TEXT"})
+        self.assertEqual(struct.unpack_from("<II", index), (4, 0))
+        names, hashes = {}, []
+        for hashed, offset, ordinal in struct.iter_unpack("<QII", index[8:]):
+            n, size = struct.unpack_from("<HH", records, offset)
+            name = records[offset+4:offset+4+n].decode()
+            names[ordinal] = name
+            hashes.append(hashed)
+            self.assertEqual(records[offset+4+n:offset+4+n+size].decode(), keys[name])
+        self.assertEqual({names[0], names[1]}, {"A_TEXT", "Z_TEXT"})
+        self.assertEqual(hashes, sorted(hashes))
+        with self.assertRaisesRegex(ValueError, "Missing shared"):
+            encode_catalog(keys, {"NO_SUCH_KEY"})
+
+    def test_compressed_lookup_offsets_order_and_both_locales_roundtrip(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            file = Path(tmp) / "ui.zip"
+            names = ["sort_z.png", "sort_a.png", "sort_99.png"]
+            rgba = {}
+            with zipfile.ZipFile(file, "w") as z:
+                z.writestr("frames.json", json.dumps({n: {"rect": [1, 2, 9, 7], "atlas": [20, 24]}
+                                                     for n in names}))
+                for idx, name in enumerate(names):
+                    for lang, color in (("en", 4), ("cn", 43)):
+                        rgba[lang, name] = bytes((idx, color, color+idx, 255)) * 63
+                        z.writestr(f"{lang}/{name}.rgba", rgba[lang, name])
+            binary = pack_sort_sprites(file, compressed=True)
+            with zipfile.ZipFile(file) as archive:
+                self.assertEqual(check_frames(b"header" + binary, 6, archive), 3)
+                with self.assertRaisesRegex(ValueError, "following"):
+                    check_frames(binary + b"!", 0, archive)
+                with self.assertRaisesRegex(ValueError, "pixel length"):
+                    check_frames(binary[:-1], 0, archive)
+            self.assertEqual(struct.unpack_from("<II", binary), (len(names), 1))
+            for idx, expected in enumerate(sorted(names)):
+                row = struct.unpack_from("<4f2H5IQ", binary, 8 + 48*idx)
+                self.assertEqual(row[:6], (1, 2, 9, 7, 20, 24))
+                self.assertEqual(binary[row[6]:].split(b"\0", 1)[0].decode(), expected)
+                self.assertEqual(row[9:], (0, 0, 0))
+                for lang, offset in zip(("en", "cn"), row[7:9]):
+                    stored, length = struct.unpack_from("<II", binary, offset)
+                    self.assertEqual(length, 252)
+                    self.assertEqual(zlib.decompress(binary[offset+8:offset+8+stored]), rgba[lang, expected])
+            for constant in ("MAX_UI_TILE_BYTES", "MAX_INFLATED_UI_BYTES", "MAX_UI_SPRITE_BYTES"):
+                with patch("build_zh_cn_preview." + constant, 100):
+                    with self.assertRaisesRegex(ValueError, "size limit"):
+                        pack_sort_sprites(file, compressed=True)
+
+    def test_installed_catalog_verifier_rejects_wrong_shared_key_order(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'text.json'
+            full = {'A': '兵员', 'B': '道具', 'C': '任务'}
+            shared = {'C': full['C']}
+            path.write_text(json.dumps(full), encoding='utf8')
+            index, rows = encode_catalog(full, shared)
+            payload = b'header' + index + rows
+            self.assertEqual(check_text(payload, [path], shared), (3, (len(payload)+7) & ~7))
+            with self.assertRaisesRegex(ValueError, 'directory or payload'):
+                check_text(payload, [path], {'A': full['A']})
+            with self.assertRaisesRegex(ValueError, 'Conflicting translations'):
+                check_text(payload, [path], {'C': '不同的任务'})
+
+    def test_approved_official_frame_cannot_be_moved_or_resized(self):
+        frame = {"confirm.png": {"atlas": [120, 80], "rect": [8, 10, 100, 40], "scope": "official"}}
+        self.assertEqual(official_layout({"other.png": {}}), {})
+        digest = hashlib.sha256(json.dumps(frame, sort_keys=True, separators=(',', ':')).encode()).hexdigest()
+        with patch("build_zh_cn_preview.OFFICIAL_LAYOUT_SHA256", digest):
+            self.assertEqual(official_layout(frame), frame)
+            frame["confirm.png"]["rect"][2] -= 1
+            with self.assertRaisesRegex(ValueError, "official UI layout"):
+                official_layout(frame)
 
 
 class ShopDisplayTests(unittest.TestCase):
