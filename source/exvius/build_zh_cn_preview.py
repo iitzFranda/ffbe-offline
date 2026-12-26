@@ -822,6 +822,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         if digest != LIB_HASH_V0211:
             raise ValueError('The shared Chinese UI catalogue is pinned to r54')
         entry_labels += ('official_main_text', 'official_formatted_text')
+    if digest == LIB_HASH_V0211 and text:
+        entry_labels += ('title_localize_label',)
     if unit_ui:
         entry_labels += ('unit_layout_caption', 'inventory_refresh_caption')
     if shop:
@@ -1057,6 +1059,11 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
             ))
             if 'LANGUAGE_NOTICE' in options_text:
                 specific_sites.append((0x02322c0c, 'bl', 0x01375d10, 'options_language_notice'))
+        if digest == LIB_HASH_V0211 and text:
+            specific_sites.extend(
+                (address, 'b', 0x04228ec0, 'title_localize_label')
+                for address in (0x04229224, 0x04229244, 0x04229284, 0x042292a4)
+            )
         if navigation_text:
             specific_sites.extend((address, 'bl', LAYOUT_SPRITE_FROM_NAME, 'navigation_footer_sprite')
                                   for address in FOOTER_SPRITE_SITES)

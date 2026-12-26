@@ -457,6 +457,41 @@ missing_ui_caption:
 mov x0, xzr
 ret
 
+// Title buttons keep their English std::string objects unless Simplified Chinese is active.
+title_localize_label:
+adrp x9, #0x03977000
+ldr x9, [x9, #0xb70]
+ldr w9, [x9, #0x160]
+cmp w9, #2
+b.ne title_keep_english
+adrp x9, #0x4419000
+add x10, x9, #0x630
+cmp x0, x10
+b.eq title_manage_saves
+add x10, x9, #0x648
+cmp x0, x10
+b.eq title_bug_report
+add x10, x9, #0x660
+cmp x0, x10
+b.eq title_new_game
+add x10, x9, #0x678
+cmp x0, x10
+b.eq title_continue
+title_keep_english:
+b #0x4228ec0
+title_manage_saves:
+adr x0, title_zh_manage_saves
+b #0x4228ec0
+title_bug_report:
+adr x0, title_zh_bug_report
+b #0x4228ec0
+title_new_game:
+adr x0, title_zh_new_game
+b #0x4228ec0
+title_continue:
+adr x0, title_zh_continue
+b #0x4228ec0
+
 options_caption_font:
 .asciz "sans-serif"
 options_unbound_key:
@@ -464,3 +499,16 @@ options_unbound_key:
 .byte 40
 .asciz "Options_Account_None"
 .byte 0, 0
+.balign 8
+title_zh_manage_saves:
+.byte 24, 0xe7, 0xae, 0xa1, 0xe7, 0x90, 0x86, 0xe5, 0xad, 0x98, 0xe6, 0xa1, 0xa3, 0
+.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+title_zh_bug_report:
+.byte 24, 0xe9, 0x97, 0xae, 0xe9, 0xa2, 0x98, 0xe5, 0x8f, 0x8d, 0xe9, 0xa6, 0x88, 0
+.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+title_zh_new_game:
+.byte 18, 0xe6, 0x96, 0xb0, 0xe6, 0xb8, 0xb8, 0xe6, 0x88, 0x8f, 0
+.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0
+title_zh_continue:
+.byte 12, 0xe7, 0xbb, 0xa7, 0xe7, 0xbb, 0xad, 0
+.byte 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0

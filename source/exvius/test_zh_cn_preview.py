@@ -293,6 +293,24 @@ class AssemblyTests(unittest.TestCase):
         self.assertEqual(code[12:16], assemble(assembler, call, origin + 12))
         self.assertEqual(code[16:20], assemble(assembler, page, origin + 16))
 
+    def test_title_menu_keeps_english_objects_and_adds_chinese_labels(self):
+        source = Path(__file__).with_name('zh_cn_options_arm64.s').read_text(encoding='utf-8')
+        self.assertIn('title_localize_label:', source)
+        self.assertIn('cmp w9, #2', source)
+        for label, text in (
+            ('title_zh_manage_saves', '管理存档'),
+            ('title_zh_bug_report', '问题反馈'),
+            ('title_zh_new_game', '新游戏'),
+            ('title_zh_continue', '继续'),
+        ):
+            encoded = text.encode('utf-8')
+            self.assertIn(label + ':', source)
+            self.assertEqual(len(encoded) * 2, {'管理存档': 24, '问题反馈': 24, '新游戏': 18, '继续': 12}[text])
+            self.assertLessEqual(len(encoded), 22)
+        builder = Path(__file__).with_name('build_zh_cn_preview.py').read_text(encoding='utf-8')
+        self.assertIn("entry_labels += ('title_localize_label',)", builder)
+        self.assertIn('0x04229224, 0x04229244, 0x04229284, 0x042292a4', builder)
+
 
 if __name__ == '__main__':
     unittest.main()
