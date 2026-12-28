@@ -295,18 +295,46 @@ class AssemblyTests(unittest.TestCase):
 
     def test_title_menu_keeps_english_objects_and_adds_chinese_labels(self):
         source = Path(__file__).with_name('zh_cn_options_arm64.s').read_text(encoding='utf-8')
-        self.assertIn('title_localize_label:', source)
-        self.assertIn('cmp w9, #2', source)
-        for label, text in (
+        _, marker, tail = source.partition('title_localize_label:')
+        self.assertTrue(marker)
+        routine, data_marker, _ = tail.partition('\noptions_caption_font:')
+        self.assertTrue(data_marker)
+        _, strings_marker, string_data = source.partition('\n.balign 8\ntitle_zh_manage_saves:')
+        self.assertTrue(strings_marker)
+
+        assembler = Ks(KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN)
+        origin = 0x04419800
+        snippet = 'title_localize_label:' + routine + '\n.balign 8\ntitle_zh_manage_saves:' + string_data
+        blob = assemble_block(assembler, snippet, origin)
+
+        # Verify the four 24-byte libc++ short std::string payloads at the aligned tail.
+        expected = (
             ('title_zh_manage_saves', '管理存档'),
             ('title_zh_bug_report', '问题反馈'),
             ('title_zh_new_game', '新游戏'),
             ('title_zh_continue', '继续'),
-        ):
+        )
+        strings_start = len(blob) - 24 * len(expected)
+        self.assertEqual((origin + strings_start) % 8, 0)
+        for index, (label, text) in enumerate(expected):
+            self.assertIn(label + ':', snippet)
             encoded = text.encode('utf-8')
-            self.assertIn(label + ':', source)
-            self.assertEqual(len(encoded) * 2, {'管理存档': 24, '问题反馈': 24, '新游戏': 18, '继续': 12}[text])
             self.assertLessEqual(len(encoded), 22)
+            slot = blob[strings_start + 24 * index:strings_start + 24 * (index + 1)]
+            self.assertEqual(slot[0], len(encoded) * 2)
+            self.assertEqual(slot[1:1 + len(encoded)], encoded)
+            self.assertEqual(slot[1 + len(encoded):], bytes(23 - len(encoded)))
+
+        # Verify language gating, English object checks, and return branches to 0x4228ec0.
+        self.assertIn('cmp w9, #2', routine)
+        for offset in ('#0x630', '#0x648', '#0x660', '#0x678'):
+            self.assertIn(offset, routine)
+        tail_branches = [
+            pos for pos in range(0, strings_start, 4)
+            if blob[pos:pos + 4] == assemble(assembler, 'b #0x4228ec0', origin + pos)
+        ]
+        self.assertEqual(len(tail_branches), 5)
+
         builder = Path(__file__).with_name('build_zh_cn_preview.py').read_text(encoding='utf-8')
         self.assertIn("entry_labels += ('title_localize_label',)", builder)
         self.assertIn('0x04229224, 0x04229244, 0x04229284, 0x042292a4', builder)
