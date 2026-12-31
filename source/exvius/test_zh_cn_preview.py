@@ -1,7 +1,9 @@
 import hashlib
+from io import BytesIO
 import json
 from pathlib import Path
 import struct
+import tarfile
 import tempfile
 import unittest
 from unittest.mock import patch
@@ -12,6 +14,7 @@ from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 from verify_zh_cn_resources import check_frames, check_text
 
 from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MAX_UI_FRAMES,
+                                 SHARED_TELLERS, pack_story_data,
                                  RELEASE_CERT_SHA256, TEXT_MANAGER_GET_TEXT,
                                  SHOP_TEXT_RANGES, shop_layout, official_layout, encode_catalog,
                                  UNIT_TEXT_RANGES, UNIT_TEXT_TARGETS, ZH_CN_VERSION_CODE, ZH_CN_VERSION_NAME, assemble,
@@ -20,6 +23,37 @@ from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MA
 
 
 class SeparateInstallTests(unittest.TestCase):
+    def test_only_the_reviewed_shared_tellers_enter_r54(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            data = b'0' * 1912004
+
+            def package(paths, revision):
+                bundle = root / 'scenes.tar'
+                with tarfile.open(bundle, 'w') as out:
+                    for name in paths:
+                        entry = tarfile.TarInfo(name)
+                        entry.size = len(data)
+                        out.addfile(entry, BytesIO(data))
+                return pack_story_data(bundle, root, revision=revision)
+
+            with self.assertRaisesRegex(ValueError, 'common speaker'):
+                package([SHARED_TELLERS], 54)
+            with patch('build_zh_cn_preview.SHARED_TELLERS_SHA256', hashlib.sha256(data).hexdigest()):
+                for revision in (39, 50, 55):
+                    with self.assertRaisesRegex(ValueError, 'Unexpected story'):
+                        package([SHARED_TELLERS], revision)
+                for paths in ([SHARED_TELLERS.replace('Ver94', 'Ver95')],
+                              [SHARED_TELLERS, SHARED_TELLERS],
+                              [SHARED_TELLERS.replace('/common/', '/common/../')]):
+                    with self.assertRaisesRegex(ValueError, 'Unexpected story'):
+                        package(paths, 54)
+                path, metadata = package([SHARED_TELLERS], 54)
+                self.assertIn('revision=54', metadata)
+                self.assertIn('unpackedSize=1912004', metadata)
+                with zipfile.ZipFile(path) as archive:
+                    self.assertEqual(archive.read('native/' + SHARED_TELLERS), data)
+
     def test_master_template_keys_and_unsigned_lengths(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'master.json'

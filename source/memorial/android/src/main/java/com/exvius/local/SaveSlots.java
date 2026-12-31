@@ -140,6 +140,18 @@ public final class SaveSlots {
     public static SharedPreferences gamePreferences(Context owner, String key) {
         return owner.getSharedPreferences(key.startsWith("keyF_") ? "gamedata" : storeName("gamedata", active()), 0);
     }
+    /** Look up the current slot on each dialog, including the first launch before a language is saved. */
+    public static boolean simplifiedChineseUi() {
+        final String key = "keylocalization_language";
+        try {
+            Activity a = activity();
+            if (!"com.exvius.offline.zhcn".equals(a.getPackageName())) return false;
+            String language = gamePreferences(a, key).getString(key, "");
+            return language == null || language.isEmpty() || "LANGUAGE_SIMPLIFIED_CHINESE".equals(language);
+        } catch (Exception unavailable) {
+            return false;
+        }
+    }
     public static SharedPreferences cocosPreferences(Context owner) {
         return owner.getSharedPreferences(storeName("Cocos2dxPrefsFile", active()), 0);
     }

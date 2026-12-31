@@ -16,6 +16,7 @@ import zlib
 
 from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 from editor_link import editor_manifest, editor_tables
+from offline_captions import DRAW_LABELS, bind_labels, localize_offline_dialogs, render_label_code
 
 
 APK_HASH_V0211 = '86d540d1f4030e6321683a73f15a938acdc9f642559de9fa05cd36d866f1c1b3'
@@ -29,6 +30,8 @@ BATTLE_TABLE = 'native/localized_texts/en/Ver127_dhR7sSxt.dat'
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ANDROID_SOURCE = REPO_ROOT / 'source/memorial/android/src/main/java'
 STORY_PACK_PATH = re.compile(r'common_lang/sd/(?:event|map)/(?:[A-Za-z0-9_-]+/)+[A-Za-z0-9_]+\.cpk')
+SHARED_TELLERS = 'common_lang/sd/common/Ver94_map_common_tutorial.cpk'
+SHARED_TELLERS_SHA256 = 'a419228c90683cc1df02ac999476eaaa1448973fd86edcf9b29e62c484393066'
 LIB_HASH = 'dc5ca54ba0fce486b52a2367aaf73a7d04ef6c69e269dcbc3b9baabc20f8d2aa'
 LIB_ENTRY = 'lib/arm64-v8a/libgame.so'
 ASSEMBLY = Path(__file__).with_name('zh_cn_preview_arm64.s')
@@ -824,6 +827,7 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         entry_labels += ('official_main_text', 'official_formatted_text')
     if digest == LIB_HASH_V0211 and text:
         entry_labels += ('title_localize_label',)
+        entry_labels += tuple(f'draw_label_{address:x}' for address, *_ in DRAW_LABELS)
     if unit_ui:
         entry_labels += ('unit_layout_caption', 'inventory_refresh_caption')
     if shop:
@@ -874,6 +878,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                           .replace('@UI_CATALOG_PAGE@', hex(catalog_address & ~0xfff))
                           .replace('@UI_CATALOG_OFFSET@', hex(catalog_address & 0xfff)))
         options_code, data_label, options_data = options_source.partition('\noptions_caption_font:')
+        if digest == LIB_HASH_V0211:
+            options_code += render_label_code(byte_directive)
         if navigation_text:
             options_code += '\n' + read_assembly(NAVIGATION_ASSEMBLY)
         if shop:
@@ -995,6 +1001,10 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
 
     if text:
         ui_entries = {name: patch_virtual + index * 4 for index, name in enumerate(entry_labels, start=len(entries))}
+        if digest == LIB_HASH_V0211:
+            bind_labels(original, patched, ui_entries,
+                        lambda address, length: code_offset(text_segments, address, length),
+                        lambda op, address: assemble(assembler, op, address))
         targets = {**UNIT_TEXT_TARGETS,
                    GAME_SPRITE_FROM_FRAME: 'options_sprite',
                    LAYOUT_SPRITE_FROM_FRAME: 'options_batch_frame', LAYOUT_SPRITE_FROM_NAME: 'options_batch_named'}
@@ -1137,8 +1147,13 @@ def pack_story_data(patch_tar, staging, battle_patch=None, revision=39):
         for member in source:
             if member.isdir() or (member.isfile() and member.name == 'report.json'):
                 continue
-            if not member.isfile() or not STORY_PACK_PATH.fullmatch(member.name) or member.name in names:
+            shared = revision == 54 and member.name == SHARED_TELLERS
+            if not member.isfile() or member.name in names or not (shared or STORY_PACK_PATH.fullmatch(member.name)):
                 raise ValueError(f'Unexpected story patch entry: {member.name}')
+            if shared:
+                with source.extractfile(member) as data:
+                    if member.size != 1912004 or hashlib.sha256(data.read()).hexdigest() != SHARED_TELLERS_SHA256:
+                        raise ValueError('Unexpected r54 common speaker table')
             names.add(member.name)
             unpacked_size += member.size
             with source.extractfile(member) as contents, output.open(f'native/{member.name}', 'w') as entry:
@@ -1180,6 +1195,7 @@ def rebuild_bootstrap_dex(args, staging, modern=False):
         replace.append('SaveSlots')
     if args.zh_cn_release:
         replace.append('SaveRestartActivity')
+        localize_offline_dialogs(launcher)
     for name in replace + (['RaidRanking'] if modern else []):
         (launcher / f'{name}.smali').unlink()
         for companion in launcher.glob(f'{name}$*.smali'):
@@ -1264,8 +1280,8 @@ def rebuild_webview_dex(args, staging):
 
 
 RELEASE_CERT_SHA256 = '8af46eaba7d7bb695b8c7cd2e173e010e13a612575cc3cef17d97a10825982ed'
-ZH_CN_VERSION_CODE = 9150
-ZH_CN_VERSION_NAME = '0.2.11-zhCN6'
+ZH_CN_VERSION_CODE = 9151
+ZH_CN_VERSION_NAME = '0.2.11-zhCN7'
 
 
 def check_release_signer(report):
