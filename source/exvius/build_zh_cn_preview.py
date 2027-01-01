@@ -603,11 +603,13 @@ UNIT_CAPTION_FRAME = re.compile(
 # the pair of languages.
 MAX_UI_FRAMES = 3072
 MAX_UI_SPRITE_BYTES = 512 * 1024 * 1024
-# Aggregate EN + CN pixels. The runtime inflates only one tile at a time.
-MAX_INFLATED_UI_BYTES = 1408 * 1024 * 1024
+# The r54 Vortex layout totals 1,536,497,256 bytes across both languages.
+# The runtime still inflates only one tile at a time, at most 16 MiB.
+MAX_INFLATED_UI_BYTES = 1472 * 1024 * 1024
 MAX_UI_TILE_BYTES = 16 * 1024 * 1024
 LEGACY_OFFICIAL_LAYOUT = 'cfb2b91417036c06c5b315383ad7f6e49db0fc08d93f8526499c89097cf17071'
-OFFICIAL_LAYOUT_SHA256 = '1a71f205163a78dcff4e892cb6db5a1879c1c53fbaa1d87ae19855f3864ba723'
+FOOTER_LAYOUT_SHA256 = '1a71f205163a78dcff4e892cb6db5a1879c1c53fbaa1d87ae19855f3864ba723'
+OFFICIAL_LAYOUT_SHA256 = 'c05d8f63b7972c6f88c654147dc722634617c9ff9b3df3c02f1cf214810175f8'
 FOOTER_FRAMES = frozenset(f'footer_btn_{button}_{state}.png'
                           for button in ('home', 'unit', 'item', 'shop', 'gacha', 'friend')
                           for state in ('off', 'on'))
@@ -628,7 +630,7 @@ def official_layout(frames):
     selected = {k: row for k, row in frames.items() if isinstance(row, dict) and row.get('scope') == 'official'}
     if selected:
         encoded = json.dumps(selected, sort_keys=True, separators=(',', ':')).encode('ascii')
-        if hashlib.sha256(encoded).hexdigest() not in (OFFICIAL_LAYOUT_SHA256, LEGACY_OFFICIAL_LAYOUT):
+        if hashlib.sha256(encoded).hexdigest() not in (OFFICIAL_LAYOUT_SHA256, FOOTER_LAYOUT_SHA256, LEGACY_OFFICIAL_LAYOUT):
             raise ValueError('Unexpected official UI layout')
     return selected
 
@@ -928,7 +930,7 @@ bl localized_scene_row
         entry_labels += ('shop_archive_caption', 'shop_step_caption', 'shop_link_caption', 'shop_filter_title',
                          'shop_product_name', 'shop_product_description', 'shop_header', 'shop_stock_prompt')
         if sort_sprites:
-            entry_labels += ('shop_disk_texture', 'shop_cached_texture', 'shop_banner_sprite')
+            entry_labels += ('shop_disk_texture', 'shop_cached_texture', 'shop_banner_sprite', 'vortex_cpk_texture')
     if text or sort_sprites:
         state_position = {LIB_HASH: 0x03de4000, LIB_HASH_V027: 0x03e80000, LIB_HASH_V0211: 0x03ea8000}[digest]
         state_header = next(offset for offset in load_headers if PROGRAM_HEADER.unpack_from(original, offset)[:4] ==
@@ -1157,6 +1159,10 @@ bl localized_scene_row
                     (0x0403d894, 'bl', 0x0137d200, 'shop_disk_texture'),
                     (0x0403d880, 'bl', 0x0130fd10, 'shop_cached_texture'),
                     (0x0211cc48, 'bl', 0x01384ec0, 'shop_banner_sprite'),
+                    # The same list can mix local PNGs and CPK-backed textures.
+                    # CPK lookups take a const char* rather than a C++ string.
+                    (0x04041460, 'bl', 0x01ef2154, 'vortex_cpk_texture'),
+                    (0x04041620, 'bl', 0x01ef2154, 'vortex_cpk_texture'),
                 ))
         if options_text:
             specific_sites.extend((

@@ -24,6 +24,23 @@ from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MA
 
 
 class SeparateInstallTests(unittest.TestCase):
+    def test_reviewed_cpk_texture_branch_accepts_plain_paths_only(self):
+        from build_zh_cn_preview import read_assembly
+        src = read_assembly(Path(__file__).with_name("zh_cn_sort_sprites_arm64.s"))
+        code = src.split("vortex_cpk_read:", 1)[1].split("shop_banner_read:", 1)[0]
+        constants = src[src.index("vortex_spd_prefix:"):]
+        origin = 0x04420000
+        assembler = Ks(KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN)
+        blob = assemble_block(assembler, code + "\nreturn_sort_frame:\nret\nread_ui_tile_catalog:\nret\n" +
+                              constants, origin)
+        self.assertEqual(blob[:4], assemble(assembler, "bl #0x01ef2154", origin))
+        self.assertIn(b"spd_\x00event_\x00global_spd_\x00", blob)
+        for size in (4, 6, 11):
+            self.assertIn(assemble(assembler, f"mov w2, #{size}", origin), blob)
+        for cmd, count in (("bl #0x01384260", 1), ("bl #0x01367210", 3)):
+            self.assertEqual(sum(blob[i:i+4] == assemble(assembler, cmd, origin+i)
+                                 for i in range(0, len(blob), 4)), count)
+
     def test_battle_edits_affect_only_display_parameters(self):
         def table(zh='', flag='1', english='3,"Mary","Stay!",4|100|1&5,"Guard!",1,2,-7#4,0'):
             col = english + ('~ZH_CN~' + zh if zh else '')

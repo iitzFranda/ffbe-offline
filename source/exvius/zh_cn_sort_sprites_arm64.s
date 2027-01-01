@@ -222,6 +222,9 @@ b localize_named_texture
 shop_cached_texture:
 mov w8, #3
 b localize_named_texture
+vortex_cpk_texture:
+mov w8, #5
+b localize_named_texture
 shop_banner_sprite:
 mov w8, #4
 localize_named_texture:
@@ -233,6 +236,8 @@ stp x23, x24, [sp, #48]
 str x25, [sp, #64]
 mov w25, w8
 mov x20, x1
+cmp w25, #5
+b.eq vortex_cpk_read
 cmp w25, #4
 b.eq shop_banner_read
 cmp w25, #2
@@ -246,6 +251,36 @@ b texture_loaded
 shop_cache_read:
 bl #0x0130fd10
 b texture_loaded
+// r54 checks CPKs before materializing a local menu image. Retain the
+// original Texture2D and its cache ownership on both the hit and miss paths.
+vortex_cpk_read:
+bl #0x01ef2154
+mov x19, x0
+cbz x19, return_sort_frame
+cbz x20, return_sort_frame
+mov x24, x19
+mov x0, x20
+mov w1, #47
+bl #0x01384260 // strrchr(path, '/')
+cbz x0, vortex_cpk_basename
+add x20, x0, #1
+vortex_cpk_basename:
+mov x0, x20
+adr x1, vortex_spd_prefix
+mov w2, #4
+bl #0x01367210 // strncmp
+cbz w0, read_ui_tile_catalog
+mov x0, x20
+adr x1, vortex_area_prefix
+mov w2, #6
+bl #0x01367210
+cbz w0, read_ui_tile_catalog
+mov x0, x20
+adr x1, vortex_global_prefix
+mov w2, #11
+bl #0x01367210
+cbz w0, read_ui_tile_catalog
+b return_sort_frame
 shop_banner_read:
 mov x21, x0
 bl #0x01384ec0 // Sprite::initWithFile - returns bool, unlike the texture calls.
@@ -371,3 +406,10 @@ ret
 .p2align 3
 free_summon_button_base:
 .ascii "gacha_btn_r_free"
+vortex_spd_prefix:
+.asciz "spd_"
+vortex_area_prefix:
+.asciz "event_"
+vortex_global_prefix:
+.asciz "global_spd_"
+.balign 4
