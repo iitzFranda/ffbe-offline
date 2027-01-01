@@ -14,6 +14,7 @@ from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 from verify_zh_cn_resources import check_frames, check_text
 
 from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MAX_UI_FRAMES,
+                                 FOOTER_FRAMES, complete_footer,
                                  SHARED_TELLERS, pack_story_data, read_scene_rows,
                                  RELEASE_CERT_SHA256, TEXT_MANAGER_GET_TEXT,
                                  SHOP_TEXT_RANGES, shop_layout, official_layout, encode_catalog,
@@ -285,6 +286,19 @@ class OfficialDisplayTests(unittest.TestCase):
             frame["confirm.png"]["rect"][2] -= 1
             with self.assertRaisesRegex(ValueError, "official UI layout"):
                 official_layout(frame)
+
+    def test_footer_replaces_captions_only_with_all_states_available(self):
+        self.assertFalse(complete_footer(None))
+        self.assertEqual(len(FOOTER_FRAMES), 12)
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "captions.zip"
+            for keys, want in [(FOOTER_FRAMES, True), (FOOTER_FRAMES - {"footer_btn_gacha_on.png"}, False)]:
+                meta = {k: {"scope": "official"} for k in keys}
+                encoded = json.dumps(meta, sort_keys=True, separators=(',', ':')).encode()
+                with zipfile.ZipFile(path, "w") as z:
+                    z.writestr("frames.json", encoded)
+                with patch("build_zh_cn_preview.OFFICIAL_LAYOUT_SHA256", hashlib.sha256(encoded).hexdigest()):
+                    self.assertEqual(complete_footer(path), want)
 
 
 class ShopDisplayTests(unittest.TestCase):

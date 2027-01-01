@@ -582,7 +582,11 @@ MAX_UI_SPRITE_BYTES = 512 * 1024 * 1024
 # Aggregate EN + CN pixels. The runtime inflates only one tile at a time.
 MAX_INFLATED_UI_BYTES = 1408 * 1024 * 1024
 MAX_UI_TILE_BYTES = 16 * 1024 * 1024
-OFFICIAL_LAYOUT_SHA256 = 'cfb2b91417036c06c5b315383ad7f6e49db0fc08d93f8526499c89097cf17071'
+LEGACY_OFFICIAL_LAYOUT = 'cfb2b91417036c06c5b315383ad7f6e49db0fc08d93f8526499c89097cf17071'
+OFFICIAL_LAYOUT_SHA256 = '1a71f205163a78dcff4e892cb6db5a1879c1c53fbaa1d87ae19855f3864ba723'
+FOOTER_FRAMES = frozenset(f'footer_btn_{button}_{state}.png'
+                          for button in ('home', 'unit', 'item', 'shop', 'gacha', 'friend')
+                          for state in ('off', 'on'))
 SHOP_LAYOUT_SHA256 = 'fde600bea88a38973f058be3dd1fc53d0159db36a280ed11c32e1c8d4350cf82'
 
 
@@ -600,9 +604,19 @@ def official_layout(frames):
     selected = {k: row for k, row in frames.items() if isinstance(row, dict) and row.get('scope') == 'official'}
     if selected:
         encoded = json.dumps(selected, sort_keys=True, separators=(',', ':')).encode('ascii')
-        if hashlib.sha256(encoded).hexdigest() != OFFICIAL_LAYOUT_SHA256:
+        if hashlib.sha256(encoded).hexdigest() not in (OFFICIAL_LAYOUT_SHA256, LEGACY_OFFICIAL_LAYOUT):
             raise ValueError('Unexpected official UI layout')
     return selected
+
+
+def complete_footer(path):
+    # The legacy pack includes only the two shop frames. Keep its native
+    # caption path unless the reviewed atlas covers every normal/glow state.
+    if not path:
+        return False
+    with zipfile.ZipFile(path) as source:
+        frames = official_layout(json.loads(source.read("frames.json")))
+    return FOOTER_FRAMES <= frames.keys()
 
 
 def pack_sort_sprites(path, *, compressed=False):
@@ -773,7 +787,7 @@ def pack_sort_sprites(path, *, compressed=False):
 
 def patch_library(original, options_text=None, navigation_text=None, story_column=None, battle_dialogue=False,
                   npc_names=None, mst_text=None, unit_ui=None, sort_sprites=b'', quest_details=False, official_ui=None,
-                  scene_rows=None):
+                  scene_rows=None, atlas_footer=False):
     digest = hashlib.sha256(original).hexdigest()
     if digest not in (LIB_HASH, LIB_HASH_V027, LIB_HASH_V0211):
         raise ValueError('The native library differs from the supported v0.1.93, v0.2.7 and v0.2.11 builds')
@@ -1133,8 +1147,9 @@ bl localized_scene_row
                 for address in (0x04229224, 0x04229244, 0x04229284, 0x042292a4)
             )
         if navigation_text:
-            specific_sites.extend((address, 'bl', LAYOUT_SPRITE_FROM_NAME, 'navigation_footer_sprite')
-                                  for address in FOOTER_SPRITE_SITES)
+            if not atlas_footer:
+                specific_sites.extend((address, 'bl', LAYOUT_SPRITE_FROM_NAME, 'navigation_footer_sprite')
+                                      for address in FOOTER_SPRITE_SITES)
             specific_sites.extend((address, 'bl', 0x0137bc70, 'navigation_summon_tab_frame')
                                   for address in SUMMON_TAB_FRAME_SITES)
             specific_sites.extend((
@@ -1408,6 +1423,7 @@ def build_apk(args):
     official_ui = read_catalog(args.official_ui)
     scene_rows = read_scene_rows(args.scene_rows)
     sort_sprites = pack_sort_sprites(args.sort_sprites, compressed=bool(official_ui))
+    atlas_footer = bool(official_ui) and complete_footer(args.sort_sprites)
     if any(not re.fullmatch(r'MST_NPC_NAME_[0-9]+', name) for name in npc_names):
         raise ValueError('The dialogue NPC catalogue can only contain NPC name keys')
     zipalign = args.build_tools / ('zipalign.exe' if os.name == 'nt' else 'zipalign')
@@ -1450,7 +1466,7 @@ def build_apk(args):
                                              battle_dialogue=args.battle_patch is not None, npc_names=npc_names,
                                              mst_text=mst_text, unit_ui=unit_ui, sort_sprites=sort_sprites,
                                              quest_details=args.quest_details is not None, official_ui=official_ui,
-                                             scene_rows=scene_rows)
+                                             scene_rows=scene_rows, atlas_footer=atlas_footer)
                 elif args.story_patch and member.filename == BOOTSTRAP_DEX:
                     contents = bootstrap_dex
                 elif (args.story_patch or args.quest_details) and member.filename == WEBVIEW_DEX:

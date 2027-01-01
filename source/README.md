@@ -110,6 +110,8 @@ The title draws its report and save controls independently of the game text tabl
 
 Provide `--scene-rows "$out/scene-rows.json"` alongside `--story-column 8`, the 9151 story TAR, the battle data and the usual UI inputs. The extra rows use the full unmodified UTF-8 script line as the lookup key. This includes the ID, English text and other language columns. The resolver checks the language and input bytes before assigning the display string. A miss leaves the existing selection and fallback available. The Global Chinese source can carry language-specific line breaks and pauses. Speaker, page and input controls stay aligned to the r54 script. Keep the local row dictionary out of Git.
 
+Build `navigation.json` using the sibling repository's `build_r54_routes.py` and pass it as `--navigation-text`. The updated sprite atlas contains all twelve footer frames, including the normal and glowing versions of the summon button. Only a complete and recognized set replaces the older child captions. On a new profile, capture several frames during the home summon hint. The caption should appear once throughout the pulse. Check the first and last rows in the Vortex list as well as the English fallback.
+
 The supplemental Dollhouse map packs contain a tenth display column, including puzzles where all the original SG columns were blank. Re-run `verify_zh_cn_resources.py` using 9150 as the previous APK. It verifies the embedded bilingual frame buffers, the complete lookup directory and values, the unchanged prior scenes, the new maps, the battle table and the r54 manifest. Read the separate row and scene counts as overlapping coverage.
 
 ### Expanded Simplified Chinese resources in 9150
