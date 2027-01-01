@@ -55,6 +55,21 @@ class SeparateInstallTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 check_battle(table(), invalid)
 
+    def test_elle_repair_never_relabels_other_soldiers_or_changes_timing(self):
+        source = '10^<name=300001>Hello<wait=60>there!<keywait>^^^^^^^'
+        corrected = '<name_npc=100002600>你好<wait=60>啊！<keywait>'
+        key = hashlib.sha256(source.encode('utf8')).hexdigest()[:16]
+        with tempfile.TemporaryDirectory() as tmp, patch('build_zh_cn_preview.ELLE_REPLIES', {key}):
+            path = Path(tmp) / 'scene-rows.json'
+            path.write_text(json.dumps({source: corrected}), encoding='utf8')
+            self.assertEqual(read_scene_rows(path), {source: corrected})
+            for row, text in ((source.replace('10^', '12^'), corrected),
+                              (source, corrected.replace('2600', '2700')),
+                              (source, corrected.replace('wait=60', 'wait=20'))):
+                path.write_text(json.dumps({row: text}), encoding='utf8')
+                with self.assertRaisesRegex(ValueError, 'markers'):
+                    read_scene_rows(path)
+
     def test_malformed_pause_only_permits_exact_reviewed_replacement(self):
         source = '10^<name=1>Hello<wait-30>there!<keywait>^^^^^^^'
         fixed = '<name=1>你<br>好！<wait=30><keywait>'

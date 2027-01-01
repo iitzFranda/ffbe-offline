@@ -474,8 +474,19 @@ SCENE_PAUSE_TYPOS = {
 }
 
 
-def reviewed_pause(row, original, translated, markers):
-    correction = SCENE_PAUSE_TYPOS.get(hashlib.sha256(row.encode('utf8')).hexdigest()[:16])
+# Only these six r54 SPR35 lines share a soldier's teller reference with
+# SPR34 while the local script names Elle. Retain the actual soldier's name.
+ELLE_REPLIES = {
+    '05fd4c5a25302513', 'f41a1e592d51f489', 'c7b069f6a6c55394',
+    '0f820b2f7a85bedc', 'c84e769e237b9bec', '6230bebef65e9ca7',
+}
+
+
+def reviewed_scene_marker(row, original, translated, markers):
+    key = hashlib.sha256(row.encode('utf8')).hexdigest()[:16]
+    correction = SCENE_PAUSE_TYPOS.get(key)
+    if key in ELLE_REPLIES:
+        correction = ('<name=300001>', '<name_npc=100002600>')
     if not correction or original.count(correction[0]) != 1:
         return False
     expected = original.replace(*correction)
@@ -508,7 +519,7 @@ def read_scene_rows(path):
             raise ValueError('Invalid scene row or display text for ' + parts[0][:16])
         changed = markers.findall(layout.sub('', parts[1])) != markers.findall(layout.sub('', text))
         if (re.search(r'[<>]', markers.sub('', text))
-                or (changed and not reviewed_pause(row, parts[1], text, markers))):
+                or (changed and not reviewed_scene_marker(row, parts[1], text, markers))):
             raise ValueError('Unexpected scene markers for ' + parts[0])
     return data
 
