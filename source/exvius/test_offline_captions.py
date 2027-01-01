@@ -1,13 +1,35 @@
 """Checks for the display paths used by the offline title and slot selector."""
 from __future__ import annotations
 
+import os
+from pathlib import Path
 import struct
+import subprocess
+import tempfile
 import unittest
 
 from keystone import Ks, KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN
 
 from build_zh_cn_preview import assemble, assemble_block, byte_directive
 from offline_captions import DRAW_LABELS, REPORT_LABELS, SAVE_LABELS, bind_labels, localize_literals, render_label_code
+
+
+HERE = Path(__file__).resolve().parent
+SDK = Path(os.getenv('ANDROID_HOME') or os.getenv('ANDROID_SDK_ROOT') or '.')
+PLATFORM = SDK / 'platforms/android-33/android.jar'
+JSON_JAR = Path(os.getenv('ANDROID_JSON_JAR', HERE.parents[2] / 'ffbe-save-editor/build/release-010/android-json.jar'))
+
+
+class ProfileCaptionTests(unittest.TestCase):
+    @unittest.skipUnless(PLATFORM.is_file() and JSON_JAR.is_file(), 'Requires android-33 and ANDROID_JSON_JAR')
+    def test_localize_only_a_placeholder(self):
+        source = HERE.parent / 'memorial/android/src/main/java'
+        with tempfile.TemporaryDirectory() as tmp:
+            subprocess.run(['javac', '--release', '8', '-encoding', 'UTF-8', '-cp', str(PLATFORM),
+                            '-sourcepath', str(source), '-d', tmp, str(source / 'com/exvius/local/SaveSlots.java'),
+                            str(HERE / 'tests/SlotLabelTest.java')], check=True)
+            cp = os.pathsep.join([tmp, str(JSON_JAR), str(PLATFORM)])
+            subprocess.run(['java', '-ea', '-cp', cp, 'com.exvius.local.SlotLabelTest'], check=True)
 
 
 def word(code, offset):

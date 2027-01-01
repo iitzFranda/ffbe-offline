@@ -197,10 +197,14 @@ public final class SaveSlots {
     }
     private static boolean blank(int cp) { return Character.isWhitespace(cp) || Character.isSpaceChar(cp); }
     static String playerName(byte[] campaign) throws Exception {
-        if (campaign == null) return "New save";
+        return campaignLabel(campaign, false, "New save");
+    }
+    static String campaignLabel(byte[] campaign, boolean awaitingName, String placeholder) throws Exception {
+        if (campaign == null) return placeholder;
         JSONObject root = new JSONObject(new String(campaign, StandardCharsets.UTF_8));
         String name = cleanName(root.getJSONObject("identity").getString("handle_name"));
-        return name.isEmpty() ? "New save" : name;
+        if (name.isEmpty() || (awaitingName && name.equals("Rain") && !hasPlayerName(campaign))) return placeholder;
+        return name;
     }
     static JSONObject row(JSONObject catalogue, int id) throws Exception {
         JSONArray rows = catalogue.getJSONArray("slots");
@@ -208,16 +212,14 @@ public final class SaveSlots {
         throw new IOException("Profile is unavailable");
     }
     static String profileName(Context c, JSONObject row) throws Exception {
+        return profileName(c, row, "New save");
+    }
+    static String profileName(Context c, JSONObject row, String placeholder) throws Exception {
         int id = row.getInt("id"); String label = cleanName(row.getString("label"));
         // MS1 wrote only these generated labels. They are not player-authored renames.
         if (!label.isEmpty() && (row.optBoolean("renamed", false) || !label.equals("Slot " + id))) return label;
-        String name = playerName(bytes(campaign(c, id)));
         boolean newlyCreated = row.optBoolean("awaiting_name", false) || (id > 1 && row.getString("label").equals("Slot " + id));
-        if (newlyCreated && name.equals("Rain")) {
-            byte[] bytes = bytes(campaign(c, id));
-            if (bytes == null || !hasPlayerName(bytes)) return "New save";
-        }
-        return name;
+        return campaignLabel(bytes(campaign(c, id)), newlyCreated, placeholder);
     }
     static String profileName(Context c, int id) throws Exception { return profileName(c, row(catalogue(c), id)); }
     static void rename(Context c, int id, String value) throws Exception {
@@ -229,19 +231,25 @@ public final class SaveSlots {
     }
     static JSONObject profileChoices(Context c) throws Exception {
         JSONObject catalogue = catalogue(c); JSONArray profiles = new JSONArray(), rows = catalogue.getJSONArray("slots");
+        // Only an unassigned caption is localized. Exports and imported names
+        // use playerName / profileName, never a translated filename.
+        String placeholder = simplifiedChineseUi() ? "新存档" : "New save";
         for (int i = 0; i < rows.length(); i++) {
             JSONObject saved = rows.getJSONObject(i); int id = saved.getInt("id");
-            profiles.put(new JSONObject().put("id", id).put("label", profileName(c, saved)));
+            profiles.put(new JSONObject().put("id", id).put("label", profileName(c, saved, placeholder)));
         }
         return new JSONObject().put("profiles", profiles).put("free", unused(catalogue));
     }
     static JSONObject dropdownModel(Context c) throws Exception {
         JSONObject choices = profileChoices(c); JSONArray profiles = choices.getJSONArray("profiles"), rows = new JSONArray();
+        String selectedLabel = null;
         for (int i = 0; i < profiles.length(); i++) {
             JSONObject profile = profiles.getJSONObject(i); int id = profile.getInt("id");
+            if (id == active()) selectedLabel = profile.getString("label");
             rows.put(new JSONObject().put("action", "switch").put("id", id).put("label", profile.getString("label")).put("active", id == active()));
         }
-        return new JSONObject().put("name", profileName(c, active())).put("rows", rows).put("new_id", choices.getInt("free"));
+        if (selectedLabel == null) throw new IOException("Profile is unavailable");
+        return new JSONObject().put("name", selectedLabel).put("rows", rows).put("new_id", choices.getInt("free"));
     }
 
     static JSONArray deleteChoices(Context c) throws Exception {
