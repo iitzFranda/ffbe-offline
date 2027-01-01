@@ -5,6 +5,7 @@ import hashlib
 from io import BytesIO
 import json
 from pathlib import Path
+import re
 import struct
 import tarfile
 from zipfile import ZipFile
@@ -68,12 +69,57 @@ def check_text(blob, paths, shared):
     return len(catalog), (pos+len(rows)+7) & ~7
 
 
-def check_story(current, previous, source):
+def battle_shape(op, command):
+    """Only the name and visible text may change in a localized command."""
+    if op == "31":
+        item = re.fullmatch(r'([0-9#&]+,)"([^"]+)"(,[-0-9,#]+)', command)
+        if item:
+            return "support", item[1], item[2].count("#"), item[3]
+    if op in ("1", "2"):
+        item = re.fullmatch(r'(\d+),("[^"]*"|[^,"]*),"(.*)"(,.*|)', command)
+        if item:
+            return "talk", item[1], bool(item[2].strip(' "')), item[4]
+        fields = command.split(",")
+        if (len(fields) in (3, 4, 5) and fields[0].isdecimal()
+                and fields[2] and not fields[2].isdecimal() and '"' not in command
+                and (len(fields) == 3 or fields[-1] == "1")
+                and (len(fields) != 5 or fields[2] == fields[3])):
+            return "plain", fields[0], bool(fields[1].strip()), len(fields)
+    return "constant", command
+
+
+def check_battle(previous, current):
+    field, token = "P_COMMAND_PARAM_LOCAL", "~ZH_CN~"
+    before, after = previous.splitlines(keepends=True), current.splitlines(keepends=True)
+    require(len(before) == len(after) > 0, "Battle row count changed")
+    for i, (a, b) in enumerate(zip(before, after), 1):
+        old, new = json.loads(a), json.loads(b)
+        left, right = old.pop(field).split("^"), new.pop(field).split("^")
+        require(old == new, f"Changed battle condition, flag or opcode on row {i}")
+        require(len(left) == len(right) == 2 and left[0] == left[1] and right[0] == right[1],
+                f"Unexpected languages on battle row {i}")
+        en, _, zh = left[0].partition(token)
+        source, _, updated = right[0].partition(token)
+        require(en == source and token not in updated, f"English battle command changed on row {i}")
+        prior, final = (zh or en).split("|"), (updated or source).split("|")
+        ops = old["P_COMMAND"].split(":")
+        require(len(prior) == len(final) == len(en.split("|")) <= len(ops), f"Changed command count on row {i}")
+        for op, cmd, revised in zip(ops, prior, final):
+            require(cmd == revised or battle_shape(op, cmd) == battle_shape(op, revised),
+                    f"Non-text battle parameter changed on row {i}")
+    return len(before)
+
+
+def check_story(current, previous, source, battle=None):
     names = current.namelist()
     require(len(names) == len(set(names)), "Duplicate entries in the story archive")
     earlier = set(previous.namelist())
     require(BATTLE_TABLE in earlier and earlier <= set(names), "Missing previous story or battle data")
     for key in earlier:
+        if key == BATTLE_TABLE and battle is not None:
+            require(current.read(key) == battle, "Different battle content from reviewed input")
+            check_battle(previous.read(key), battle)
+            continue
         require(current.read(key) == previous.read(key), "Unexpected change to " + key)
     expected = {BATTLE_TABLE}
     for entry in source:
@@ -106,7 +152,9 @@ def verify(args):
         with (ZipFile(BytesIO(apk.read("assets/story-preview.zip"))) as current,
               ZipFile(BytesIO(old.read("assets/story-preview.zip"))) as previous,
               tarfile.open(root / "official-story.tar") as original):
-            scenes, added = check_story(current, previous, original)
+            path = root / "r54-battle.dat"
+            battle = path.read_bytes() if path.is_file() else None
+            scenes, added = check_story(current, previous, original, battle)
         blob = apk.read(LIB_ENTRY)
         shared = json.loads((root / "official-ui.json").read_text(encoding="utf8"))
         paths = [args.options, args.navigation, args.unit_ui, args.npc_names, root / "mst-text.json"]
@@ -124,7 +172,7 @@ def verify(args):
             sha.update(block)
     return {"sha256": sha.hexdigest(), "packs": len(data["packs"]), "scenes": scenes,
             "added_scenes": added, "quest_entries": len(pages["zh-CN"]), "labels": labels - scene_rows,
-            "scene_rows": scene_rows,
+            "scene_rows": scene_rows, "reviewed_battle_rows": len(battle.splitlines()) if battle else 0,
             "frames": frames, "verified_pixel_buffers": frames * 2}
 
 

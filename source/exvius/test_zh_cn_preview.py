@@ -11,7 +11,7 @@ import zipfile
 import zlib
 
 from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
-from verify_zh_cn_resources import check_frames, check_text
+from verify_zh_cn_resources import check_battle, check_frames, check_text
 
 from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MAX_UI_FRAMES,
                                  FOOTER_FRAMES, complete_footer,
@@ -24,6 +24,20 @@ from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MA
 
 
 class SeparateInstallTests(unittest.TestCase):
+    def test_battle_edits_affect_only_display_parameters(self):
+        def table(zh='', flag='1', english='3,"Mary","Stay!",4|100|1&5,"Guard!",1,2,-7#4,0'):
+            col = english + ('~ZH_CN~' + zh if zh else '')
+            return json.dumps(dict(P_COMMAND_PARAM_LOCAL=col + '^' + col, P_SKIP_FLG=flag,
+                                   P_COMMAND='1:4:31', P_BATTLE_SCRIPT_INFO='1')).encode()
+        ok = '3,"玛莉","留下来！",4|100|1&5,"防守！",1,2,-7#4,0'
+        self.assertEqual(check_battle(table(), table(ok)), 1)
+        for invalid in (table(ok, flag='0'), table(ok, english='changed'), table(ok.replace('100', '150')),
+                        table(ok.replace('3,', '5,')), table(ok.replace(',4|', ',9|')),
+                        table(ok.replace('-7#4', '-6#4')), table(ok.replace('防守！', '防守！#撤退！')),
+                        table(ok.replace('留下来！', '走|开'))):
+            with self.assertRaises(ValueError):
+                check_battle(table(), invalid)
+
     def test_malformed_pause_only_permits_exact_reviewed_replacement(self):
         source = '10^<name=1>Hello<wait-30>there!<keywait>^^^^^^^'
         fixed = '<name=1>你<br>好！<wait=30><keywait>'
