@@ -90,6 +90,7 @@ b #0x013235a0
 // If the selected story column is missing (an unpatched pack), reuse the English
 // text so the scene falls back to the source language instead of showing the key.
 story_text_fallback:
+@SCENE_TEXT@
 cbnz x9, story_text_fallback_done
 ldrb w8, [sp, #0x38]
 ldp x10, x9, [sp, #0x40]
@@ -100,6 +101,11 @@ csel x1, x9, x1, ne
 csel x2, x11, x10, eq
 add x0, sp, #0x20
 bl #0x01325f30
+ldrb w8, [sp, #0x20]
+ldr x9, [sp, #0x28]
+lsr x10, x8, #1
+tst w8, #1
+csel x9, x10, x9, eq
 story_text_fallback_done:
 b #0x01a34fa0
 
@@ -110,6 +116,7 @@ sub sp, sp, #0x20
 stp x0, x2, [sp]
 stp x3, x30, [sp, #0x10]
 bl #0x01a36cd0
+@SCENE_TELLER@
 ldr x3, [sp, #0x10]
 ldrb w8, [x3]
 ldr x9, [x3, #8]

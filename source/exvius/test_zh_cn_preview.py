@@ -14,7 +14,7 @@ from keystone import KS_ARCH_ARM64, KS_MODE_LITTLE_ENDIAN, Ks
 from verify_zh_cn_resources import check_frames, check_text
 
 from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MAX_UI_FRAMES,
-                                 SHARED_TELLERS, pack_story_data,
+                                 SHARED_TELLERS, pack_story_data, read_scene_rows,
                                  RELEASE_CERT_SHA256, TEXT_MANAGER_GET_TEXT,
                                  SHOP_TEXT_RANGES, shop_layout, official_layout, encode_catalog,
                                  UNIT_TEXT_RANGES, UNIT_TEXT_TARGETS, ZH_CN_VERSION_CODE, ZH_CN_VERSION_NAME, assemble,
@@ -23,6 +23,32 @@ from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MA
 
 
 class SeparateInstallTests(unittest.TestCase):
+    def test_scene_key_includes_source_and_every_locale(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'scene-rows.json'
+            first = '300001^Hello^你好^^^^^^'
+            second = '300001^Hello^您好^^^^^^'
+            third = '210002^<name=100001><br>Wait!^<name=100001><br>等一下！^^^^^^'
+            pairs = {first: '你好', second: '您好', third: '<name=100001><br>等等！'}
+            path.write_text(json.dumps(pairs), encoding='utf8')
+            self.assertEqual(read_scene_rows(path), pairs)
+            self.assertFalse(read_scene_rows(None))
+            paths = [path]
+            index, content = encode_catalog(pairs)
+            blob = index + content
+            self.assertEqual(check_text(blob, paths, {})[0], 3)
+            for source in pairs:
+                self.assertIn(source.encode('utf8'), content)
+            for invalid in ({'MST_NAME_1': '错误'}, {first: ''}, {first: '甲^乙'},
+                            {third: '<name=100000><br>等等！'}, {third: '等等！'},
+                            {second: '错\x00误'}, {first: '字' * 3000}):
+                path.write_text(json.dumps(invalid), encoding='utf8')
+                with self.assertRaises(ValueError):
+                    read_scene_rows(path)
+            path.write_text('{"a": "甲", "a": "乙"}', encoding='utf8')
+            with self.assertRaisesRegex(ValueError, 'Duplicate'):
+                read_scene_rows(path)
+
     def test_only_the_reviewed_shared_tellers_enter_r54(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)

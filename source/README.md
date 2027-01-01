@@ -108,6 +108,10 @@ Use the same r54 inputs as 9150 with the changes documented in `FFBE_localizatio
 
 The title draws its report and save controls independently of the game text tables. `offline_captions.py` checks the r54 draw sites and scopes Android dialog labels to their owning methods. Switch languages through Options and restart. In both languages check the save selector, management choices and report dialog. Cancel the dialog without sending or saving a report. Preserve user-entered names, paths, actions, report contents and the explanation of data included in a report.
 
+Provide `--scene-rows "$out/scene-rows.json"` alongside `--story-column 8`, the 9151 story TAR, the battle data and the usual UI inputs. The extra rows use the full unmodified UTF-8 script line as the lookup key. This includes the ID, English text and other language columns. The resolver checks the language and input bytes before assigning the display string. A miss leaves the existing selection and fallback available. The Global Chinese source can carry language-specific line breaks and pauses. Speaker, page and input controls stay aligned to the r54 script. Keep the local row dictionary out of Git.
+
+The supplemental Dollhouse map packs contain a tenth display column, including puzzles where all the original SG columns were blank. Re-run `verify_zh_cn_resources.py` using 9150 as the previous APK. It verifies the embedded bilingual frame buffers, the complete lookup directory and values, the unchanged prior scenes, the new maps, the battle table and the r54 manifest. Read the separate row and scene counts as overlapping coverage.
+
 ### Expanded Simplified Chinese resources in 9150
 
 Follow `FFBE_localization/docs/zh-cn-official.md` in the sibling repository after preparing the 9149 inputs. Use the 9149 shop file for `--unit-ui`. From the new output directory pass `official-ui.json` to `--official-ui`, `mst-text.json` to `--mst-text`, `official-captions.zip` to `--ui-sprites`, `official-story.tar` to `--story-patch` and `quest-details.json` to `--quest-details`. Keep `--story-column 8` and the original battle, NPC, navigation, settings, resource bundle and editor options.

@@ -459,6 +459,36 @@ def read_catalog(path, max_bytes=1024, *, master=False):
     return text
 
 
+def read_scene_rows(path):
+    """Match the full r54 row, including its ID, original text and language columns."""
+    if path is None:
+        return {}
+    def unique(pairs):
+        result = dict(pairs)
+        if len(result) != len(pairs):
+            raise ValueError('Duplicate scene row')
+        return result
+
+    data = json.loads(path.read_text(encoding='utf8'), object_pairs_hook=unique)
+    if not isinstance(data, dict) or not data:
+        raise ValueError('Expected a nonempty scene dictionary')
+    markers = re.compile(r'<[^<>]*>|%(?:\d+\$)?[dsuf]|{\d+}')
+    # The matching Global Chinese column has its own line breaks and short
+    # pauses. Speaker, variable, speed, interaction and page controls must
+    # always follow the current English script, in order, including repeats.
+    layout = re.compile(r'<(?:br|wait=[0-9]{1,3})>')
+    for row, text in data.items():
+        parts = row.split('^')
+        if (not re.fullmatch('[0-9]+', parts[0]) or len(parts) not in (7, 8, 9, 10) or not parts[1]
+                or '\0' in row or len(row.encode('utf8')) > 65535 or not isinstance(text, str)
+                or not text.strip() or '\0' in text or '^' in text or len(text.encode('utf8')) > 8192):
+            raise ValueError('Invalid scene row or display text for ' + parts[0][:16])
+        if (markers.findall(layout.sub('', parts[1])) != markers.findall(layout.sub('', text))
+                or re.search(r'[<>]', markers.sub('', text))):
+            raise ValueError('Unexpected scene markers for ' + parts[0])
+    return data
+
+
 def encode_catalog(text, shared=()):
     # Each row stores two lengths followed by the key and its NUL-terminated value.
     # The shared UI resolver only returns strings in the first len(shared)
@@ -470,8 +500,10 @@ def encode_catalog(text, shared=()):
     ordered = sorted(text, key=lambda key: (key not in shared, key)) if shared else sorted(text)
     for ordinal, key in enumerate(ordered):
         value = text[key]
-        key_bytes = key.encode('ascii')
+        key_bytes = key.encode('utf8')
         value_bytes = value.encode('utf-8')
+        if not 0 < len(key_bytes) <= 0xffff or not 0 < len(value_bytes) <= 0xffff:
+            raise ValueError('Invalid text catalogue length')
         hashed = 0xcbf29ce484222325
         for byte in key_bytes:
             hashed = ((hashed ^ byte) * 0x100000001b3) & 0xffffffffffffffff
@@ -740,7 +772,8 @@ def pack_sort_sprites(path, *, compressed=False):
 
 
 def patch_library(original, options_text=None, navigation_text=None, story_column=None, battle_dialogue=False,
-                  npc_names=None, mst_text=None, unit_ui=None, sort_sprites=b'', quest_details=False, official_ui=None):
+                  npc_names=None, mst_text=None, unit_ui=None, sort_sprites=b'', quest_details=False, official_ui=None,
+                  scene_rows=None):
     digest = hashlib.sha256(original).hexdigest()
     if digest not in (LIB_HASH, LIB_HASH_V027, LIB_HASH_V0211):
         raise ValueError('The native library differs from the supported v0.1.93, v0.2.7 and v0.2.11 builds')
@@ -797,6 +830,25 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
                       f'mov w10, #{story_column}\n'
                       f'str w10, [x9, #0xe8]')
     source = source.replace('@STORY_COLUMN@', story_code)
+    if scene_rows and (digest != LIB_HASH_V0211 or story_column != 8 or not options_text):
+        raise ValueError('Scene rows require the r54 Chinese build and its existing story column')
+    # These are the unmodified input strings retained by the two r54 parsers.
+    # Restore length registers after lookup before checking the fallback path.
+    source = source.replace('@SCENE_TEXT@', '''
+add x0, sp, #0x20
+add x1, sp, #0x68
+bl localized_scene_row
+ldrb w8, [sp, #0x20]
+ldr x9, [sp, #0x28]
+lsr x10, x8, #1
+tst w8, #1
+csel x9, x10, x9, eq
+''' if scene_rows else '')
+    source = source.replace('@SCENE_TELLER@', '''
+ldr x0, [sp, #0x10]
+ldr x1, [sp]
+bl localized_scene_row
+''' if scene_rows else '')
     source = source.replace('@BATTLE_ENTRY@', 'b select_battle_dialogue' if battle_dialogue else '')
     battle_code = read_assembly(ASSEMBLY.with_name('zh_cn_battle_arm64.s')) if battle_dialogue else ''
     source = source.replace('@BATTLE_CODE@', battle_code)
@@ -814,6 +866,10 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         if key in text and text[key] != value:
             raise ValueError(f'Conflicting UI translations for {key}')
         text[key] = value
+    if scene_rows:
+        if text.keys() & scene_rows.keys():
+            raise ValueError('Scene key collides with the UI catalogue')
+        text.update(scene_rows)
     for key in ('TOWN_CONFIRM_JOIN', 'TAIL_OF_RECIPE_ITEM_NAME'):
         template = (navigation_text or {}).get(key)
         if template is not None and (template.count('%s') != 1 or template.count('%') != 1):
@@ -880,6 +936,8 @@ def patch_library(original, options_text=None, navigation_text=None, story_colum
         options_code, data_label, options_data = options_source.partition('\noptions_caption_font:')
         if digest == LIB_HASH_V0211:
             options_code += render_label_code(byte_directive)
+        if scene_rows:
+            options_code += '\n' + read_assembly(ASSEMBLY.with_name('zh_cn_scene_rows_arm64.s'))
         if navigation_text:
             options_code += '\n' + read_assembly(NAVIGATION_ASSEMBLY)
         if shop:
@@ -1348,6 +1406,7 @@ def build_apk(args):
     mst_text = read_catalog(args.mst_text, max_bytes=8192, master=True)
     unit_ui = read_catalog(args.unit_ui)
     official_ui = read_catalog(args.official_ui)
+    scene_rows = read_scene_rows(args.scene_rows)
     sort_sprites = pack_sort_sprites(args.sort_sprites, compressed=bool(official_ui))
     if any(not re.fullmatch(r'MST_NPC_NAME_[0-9]+', name) for name in npc_names):
         raise ValueError('The dialogue NPC catalogue can only contain NPC name keys')
@@ -1390,7 +1449,8 @@ def build_apk(args):
                     contents = patch_library(contents, options_text, navigation_text, args.story_column,
                                              battle_dialogue=args.battle_patch is not None, npc_names=npc_names,
                                              mst_text=mst_text, unit_ui=unit_ui, sort_sprites=sort_sprites,
-                                             quest_details=args.quest_details is not None, official_ui=official_ui)
+                                             quest_details=args.quest_details is not None, official_ui=official_ui,
+                                             scene_rows=scene_rows)
                 elif args.story_patch and member.filename == BOOTSTRAP_DEX:
                     contents = bootstrap_dex
                 elif (args.story_patch or args.quest_details) and member.filename == WEBVIEW_DEX:
@@ -1443,6 +1503,7 @@ def main():
     parser.add_argument('--story-column', type=int,
                         help='Zero-based text column (after the row ID) for map/event story text')
     parser.add_argument('--story-patch', type=Path, help='Local TAR containing patched story CPKs')
+    parser.add_argument('--scene-rows', type=Path, help='Local dictionary of exact r54 scene rows and display text')
     parser.add_argument('--battle-patch', type=Path, help='Local bilingual battle dialogue DAT')
     parser.add_argument('--npc-names', type=Path, help='Local Simplified Chinese dialogue NPC catalogue')
     parser.add_argument('--mst-text', type=Path, help='Local Simplified Chinese master text catalogue')

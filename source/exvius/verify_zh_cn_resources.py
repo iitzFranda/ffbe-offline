@@ -11,7 +11,7 @@ from zipfile import ZipFile
 import zlib
 
 from build_zh_cn_preview import (
-    BATTLE_TABLE, LIB_ENTRY, MAX_UI_FRAMES, MAX_UI_TILE_BYTES, encode_catalog, official_layout,
+    BATTLE_TABLE, LIB_ENTRY, MAX_UI_FRAMES, MAX_UI_TILE_BYTES, encode_catalog, official_layout, read_scene_rows,
 )
 
 
@@ -109,8 +109,13 @@ def verify(args):
             scenes, added = check_story(current, previous, original)
         blob = apk.read(LIB_ENTRY)
         shared = json.loads((root / "official-ui.json").read_text(encoding="utf8"))
-        labels, start = check_text(blob, [args.options, args.navigation, args.unit_ui,
-                                          args.npc_names, root / "mst-text.json"], shared)
+        paths = [args.options, args.navigation, args.unit_ui, args.npc_names, root / "mst-text.json"]
+        rows = root / "scene-rows.json"
+        scene_rows = 0
+        if rows.exists():
+            scene_rows = len(read_scene_rows(rows))
+            paths.append(rows)
+        labels, start = check_text(blob, paths, shared)
         with ZipFile(root / "official-captions.zip") as archive:
             frames = check_frames(blob, start, archive)
     sha = hashlib.sha256()
@@ -118,7 +123,8 @@ def verify(args):
         for block in iter(lambda: source.read(4 << 20), b""):
             sha.update(block)
     return {"sha256": sha.hexdigest(), "packs": len(data["packs"]), "scenes": scenes,
-            "added_scenes": added, "quest_entries": len(pages["zh-CN"]), "labels": labels,
+            "added_scenes": added, "quest_entries": len(pages["zh-CN"]), "labels": labels - scene_rows,
+            "scene_rows": scene_rows,
             "frames": frames, "verified_pixel_buffers": frames * 2}
 
 
