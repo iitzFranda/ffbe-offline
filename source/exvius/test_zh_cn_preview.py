@@ -24,6 +24,24 @@ from build_zh_cn_preview import (GAME_SCENE_GET_TEXT, GAME_SPRITE_FROM_FRAME, MA
 
 
 class SeparateInstallTests(unittest.TestCase):
+    def test_malformed_pause_only_permits_exact_reviewed_replacement(self):
+        source = '10^<name=1>Hello<wait-30>there!<keywait>^^^^^^^'
+        fixed = '<name=1>你<br>好！<wait=30><keywait>'
+        key = hashlib.sha256(source.encode('utf8')).hexdigest()[:16]
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / 'scene-rows.json'
+            path.write_text(json.dumps({source: fixed}), encoding='utf8')
+            with self.assertRaisesRegex(ValueError, 'markers'):
+                read_scene_rows(path)
+            with patch.dict('build_zh_cn_preview.SCENE_PAUSE_TYPOS', {key: ('<wait-30>', '<wait=30>')}):
+                self.assertEqual(read_scene_rows(path), {source: fixed})
+                for original, text in ((source.replace('10^', '11^'), fixed), (source, fixed.replace('30', '40')),
+                                       (source, fixed.replace('<wait=30>', '')), (source, fixed + '<wait=1>'),
+                                       (source, fixed.replace('<keywait>', '<page>'))):
+                    path.write_text(json.dumps({original: text}), encoding='utf8')
+                    with self.assertRaisesRegex(ValueError, 'markers'):
+                        read_scene_rows(path)
+
     def test_scene_key_includes_source_and_every_locale(self):
         with tempfile.TemporaryDirectory() as tmp:
             path = Path(tmp) / 'scene-rows.json'

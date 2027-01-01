@@ -459,6 +459,29 @@ def read_catalog(path, max_bytes=1024, *, master=False):
     return text
 
 
+# An r54 wait command lacking its equals sign is a non-layout marker. Accept
+# the corrected command only on its exact, previously reviewed source row.
+# The source key, all language columns and the order of commands stay intact.
+SCENE_PAUSE_TYPOS = {
+    'd62e6ceab0252259': ('<wait-20>', '<wait=20>'),
+    'efdee8ad4cc0d461': ('<wait-30>', '<wait=30>'),
+    '7d91ed83f0c42847': ('<wait110>', '<wait=110>'),
+    'a7aa32e8f7e5ca13': ('<wait120>', '<wait=120>'),
+    'e4b851b74646f82d': ('<wait40>', '<wait=40>'),
+    '58eb7b4d72ef31e6': ('<wait40>', '<wait=40>'),
+    '18a966d9b6e7d8d2': ('<wait100>', '<wait=100>'),
+    'b1c1083726e8b9a9': ('<wait0=110>', '<wait=110>'),
+}
+
+
+def reviewed_pause(row, original, translated, markers):
+    correction = SCENE_PAUSE_TYPOS.get(hashlib.sha256(row.encode('utf8')).hexdigest()[:16])
+    if not correction or original.count(correction[0]) != 1:
+        return False
+    expected = original.replace(*correction)
+    return markers.findall(expected.replace('<br>', '')) == markers.findall(translated.replace('<br>', ''))
+
+
 def read_scene_rows(path):
     """Match the full r54 row, including its ID, original text and language columns."""
     if path is None:
@@ -483,8 +506,9 @@ def read_scene_rows(path):
                 or '\0' in row or len(row.encode('utf8')) > 65535 or not isinstance(text, str)
                 or not text.strip() or '\0' in text or '^' in text or len(text.encode('utf8')) > 8192):
             raise ValueError('Invalid scene row or display text for ' + parts[0][:16])
-        if (markers.findall(layout.sub('', parts[1])) != markers.findall(layout.sub('', text))
-                or re.search(r'[<>]', markers.sub('', text))):
+        changed = markers.findall(layout.sub('', parts[1])) != markers.findall(layout.sub('', text))
+        if (re.search(r'[<>]', markers.sub('', text))
+                or (changed and not reviewed_pause(row, parts[1], text, markers))):
             raise ValueError('Unexpected scene markers for ' + parts[0])
     return data
 
